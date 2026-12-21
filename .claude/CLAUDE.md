@@ -1,4 +1,4 @@
-# Nachtschicht 30 – Regeln für alle Agents
+# Nachtschicht 100 – Regeln für alle Agents
 
 ## Format
 - Hochformat 1080x1920, 30 fps, Folgen 60–100 Sekunden.

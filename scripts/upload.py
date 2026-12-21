@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nachtschicht 30 - Upload (laeuft nur in GitHub Actions, Zugangsdaten nur aus Secrets).
+"""Nachtschicht 100 - Upload (laeuft nur in GitHub Actions, Zugangsdaten nur aus Secrets).
 
 Liest upload/video.mp4 und upload/meta.json. Laedt auf YouTube (Shorts) und optional TikTok (Buffer).
 Oeffentlich nur, wenn SERIE_LIVE=true, sonst privat. Bricht ab, wenn der Kanal nicht der erwartete ist.

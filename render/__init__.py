@@ -1,1 +1,1 @@
-"""Renderer der Serie Nachtschicht 30: Szenen-JSON -> Video (cairo, OpenCV, ffmpeg)."""
+"""Renderer der Serie Nachtschicht 100: Szenen-JSON -> Video (cairo, OpenCV, ffmpeg)."""

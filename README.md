@@ -1,4 +1,4 @@
-# Nachtschicht 30 – automatische Story-Videos
+# Nachtschicht 100 – automatische Story-Videos
 
 Vollautomatische deutsche Regeln-Horror-Serie in dunkler 2D-Silhouetten-Optik (Hochformat 1080x1920). Läuft ohne PC auf GitHub Actions.
 

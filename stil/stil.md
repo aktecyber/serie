@@ -30,7 +30,7 @@ Entscheidung auf Grundlage der vidIQ-Recherche vom 21.12.2026 (TikTok/Reels, deu
 
 ## Overlays
 - `regel_karte`: großer Zettel mit Regelnummer und rotem Balken, ploppt auf.
-- `zaehler`: "NACHT 07/30" oben.
+- `zaehler`: "NACHT 07/100" oben.
 - `funk`: Wellenlinie bei Funkverkehr, dazu Rauschen.
 - `wahl_rad`: Auswahl-Rad als Einstieg und für Abstimmungs-Sequenz am Ende.
 - `text`: einzelne Wörter oder kurze Sätze als Bildtext.

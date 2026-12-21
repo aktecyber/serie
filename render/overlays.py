@@ -44,7 +44,7 @@ class Overlay:
 
 
 class Zaehler(Overlay):
-    def __init__(self, nr, von=30):
+    def __init__(self, nr, von=100):
         self.spr = T.sprite([[(f"NACHT {nr:02d}/{von}", P.TEXT)]], 54, stroke=4)
         s, c = surface(36, 36, alpha=True)
         src(c, P.DANGER)

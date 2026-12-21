@@ -1,4 +1,4 @@
-# Aufgabe: Nachtanalyse Nachtschicht 30 (taeglich, geplante Claude-Aufgabe)
+# Aufgabe: Nachtanalyse Nachtschicht 100 (taeglich, geplante Claude-Aufgabe)
 
 Du arbeitest allein. Ergebnis sind Dateien und ein Commit. `.claude/CLAUDE.md` gilt.
 1. Repo `aktecyber/serie` pullen. Lies `votes/published.json`, `votes/latest.json`, `feedback/latest.md`, `wissen/*.md`.

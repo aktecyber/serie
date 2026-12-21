@@ -1,8 +1,8 @@
 {
-  "series": "Nachtschicht 30",
+  "series": "Nachtschicht 100",
   "episode": 0,
   "title": "DEMO nur zum Testen des Renderers",
-  "nacht": {"nr": 7, "von": 30},
+  "nacht": {"nr": 7, "von": 100},
   "scenes": [
     {"id": "s01", "background": "hof_nebel", "characters": [{"sprite": "mika", "x": 0.45}],
      "overlays": [{"type": "text", "text": "Zähle nie die Stufen"}],

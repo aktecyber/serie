@@ -119,7 +119,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
     # 3) Video: Bilder an ffmpeg schicken
     fx = Fx()
     nacht = ep.get("nacht")
-    zaehler = O.Zaehler(nacht["nr"], nacht.get("von", 30)) if nacht else None
+    zaehler = O.Zaehler(nacht["nr"], nacht.get("von", 100)) if nacht else None
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
            "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-", "-i", str(wav),
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "3500k", "-bufsize", "7M",

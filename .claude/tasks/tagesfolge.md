@@ -1,4 +1,4 @@
-# Aufgabe: Tagesfolge Nachtschicht 30 (taeglich, laeuft als geplante Claude-Aufgabe)
+# Aufgabe: Tagesfolge Nachtschicht 100 (taeglich, laeuft als geplante Claude-Aufgabe)
 
 Du arbeitest allein, niemand schaut zu. Entscheide selbst, frage nicht nach. Ergebnis ist immer eine Datei oder ein Commit.
 Halte `.claude/CLAUDE.md` ein (oeffentliches Repo: keine Zugangsdaten, keine Sprechtexte kommender Folgen in Logs).
