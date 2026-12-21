@@ -1,0 +1,48 @@
+name: Aktion
+
+# Stellt die letzte Folge auf privat, wenn die Claude-Morgenaufgabe den Branch "aktion" mit aktion/aktion.json pusht.
+# Loescht nie ein Video. Zugangsdaten nur aus Secrets.
+on:
+  push:
+    branches: [aktion]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aktion
+  cancel-in-progress: false
+
+jobs:
+  privat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aktion
+      - name: Aktuelle Veröffentlichungsliste von main holen
+        run: |
+          git fetch origin main
+          mkdir -p votes
+          git show origin/main:votes/published.json > votes/published.json
+      - name: Ausführen
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_EXPECTED_CHANNEL_ID: ${{ secrets.YOUTUBE_EXPECTED_CHANNEL_ID }}
+        run: |
+          pip install -q requests
+          python scripts/video_aktion.py
+      - name: Eintrag nach main übernehmen
+        run: |
+          git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
+          cp votes/published.json /tmp/published.json
+          git checkout -q -f main && git pull -q --rebase origin main
+          cp /tmp/published.json votes/published.json
+          git add votes/published.json
+          git diff --cached --quiet || (git commit -q -m "Folge auf privat gestellt" && git push origin main)
+      - name: Branch aufräumen
+        if: always()
+        run: git push origin --delete aktion || true

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Produktion einer Folge in einem Schritt: pruefen, rendern, Video an den Upload uebergeben.
 
-  python3 scripts/produce.py story/episodes/EP01.json veroeffentlichung/EP01.json [--no-push]
+  python3 scripts/produce.py story/episodes/EP01.json veroeffentlichung/EP01.json [--no-push] [--nur-uebergabe]
 
 - prueft die Folge (scripts/validate_scene.py) und die Veroeffentlichungsdaten
 - rendert nach out/EPxx.mp4 (Stimme Kokoro, Lautheit, Groessenlimit-Pruefung)
 - legt Video + meta.json auf den Branch "upload" (loest den Upload-Workflow aus), ausser --no-push
+- --nur-uebergabe: rendert nicht neu, nutzt das vorhandene out/EPxx.mp4 (nach --no-push und Pruefung)
 Gibt keinen Sprechtext aus (das Repo ist oeffentlich, Spoiler-Schutz).
 """
 import argparse
@@ -39,6 +40,7 @@ def main():
     ap.add_argument("episode")
     ap.add_argument("meta")
     ap.add_argument("--no-push", action="store_true")
+    ap.add_argument("--nur-uebergabe", action="store_true")
     a = ap.parse_args()
     ep_path, meta_path = ROOT / a.episode, ROOT / a.meta
     ep = json.loads(ep_path.read_text(encoding="utf-8"))
@@ -53,9 +55,13 @@ def main():
     run([sys.executable, "scripts/validate_scene.py", a.episode])
     out = ROOT / "out" / f"EP{int(ep['episode']):02d}.mp4"
     out.parent.mkdir(exist_ok=True)
-    r = subprocess.run([sys.executable, "scripts/render_episode.py", a.episode, "--out", str(out)], cwd=ROOT)
-    if r.returncode != 0 or not out.exists():
-        raise SystemExit("Rendern fehlgeschlagen")
+    if a.nur_uebergabe:
+        if not out.exists():
+            raise SystemExit("--nur-uebergabe: out/EPxx.mp4 fehlt, erst ohne diese Option rendern")
+    else:
+        r = subprocess.run([sys.executable, "scripts/render_episode.py", a.episode, "--out", str(out)], cwd=ROOT)
+        if r.returncode != 0 or not out.exists():
+            raise SystemExit("Rendern fehlgeschlagen")
 
     st = probe(out)
     v = next(s for s in st if s["codec_type"] == "video")

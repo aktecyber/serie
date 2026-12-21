@@ -1,4 +1,4 @@
-# Aufgabe: Tagesfolge Nachtschicht 100 (taeglich, laeuft als geplante Claude-Aufgabe)
+# Aufgabe: Tagesfolge Nachtschicht 100 (Vorlage; wird ueber `.claude/tasks/morgen.md` genutzt, dort gelten die Aenderungen)
 
 Du arbeitest allein, niemand schaut zu. Entscheide selbst, frage nicht nach. Ergebnis ist immer eine Datei oder ein Commit.
 Halte `.claude/CLAUDE.md` ein (oeffentliches Repo: keine Zugangsdaten, keine Sprechtexte kommender Folgen in Logs).
@@ -21,7 +21,7 @@ Halte `.claude/CLAUDE.md` ein (oeffentliches Repo: keine Zugangsdaten, keine Spr
 - Pflichtaufbau: Hook (max. 10 Woerter, spricht den Zuschauer an), Regel der Nacht (Regelkarte), Test der Regel, eine falsche Faehrte (Zuschauer vermutet etwas, das nicht stimmt), Cliffhanger, Abstimmung mit zwei Optionen. 150-260 gesprochene Woerter. `|` im Sprechtext = Spannungspause (0,75 s).
 - Nur Figuren und Orte aus der Bibel und `schema/backgrounds.json`. Neue Figuren zuerst in die Bibel eintragen (nur Oeffentliches).
 - Datei `story/episodes/EPnn.json` (Format siehe `schema/scene_format.md`; Figuren immer mit `x`, `hoehe` weglassen). Pruefen: `python3 scripts/validate_scene.py story/episodes/EPnn.json`.
-- Datei `veroeffentlichung/EPnn.json`: `titel` (kein Spoiler), `beschreibung` (Kurzinhalt ohne Aufloesung, die zwei Optionen als "A: ..." und "B: ...", Satz "Fiktive Horror-Serie, komplett KI-generiert (Grafik und Stimme). Stimme: Thorsten-Voice (CC0).", 5 Hashtags), `tags`, `kommentar` (Abstimmungsaufruf, "Schreibt A oder B"), `publish_at` (heute 18:30 Europa/Berlin als UTC-ISO, z. B. 2026-12-22T17:30:00Z).
+- Datei `veroeffentlichung/EPnn.json`: `titel` (kein Spoiler), `beschreibung` (Kurzinhalt ohne Aufloesung, die zwei Optionen als "A: ..." und "B: ...", Satz "Fiktive Horror-Serie, komplett KI-generiert (Grafik und Stimme). Stimme: Thorsten-Voice (CC0).", 5 Hashtags), `tags`, `kommentar` (Abstimmungsaufruf, "Schreibt A oder B"), `publish_at` (heute 09:00 Europa/Berlin als UTC-ISO, z. B. 2026-12-22T08:00:00Z, Berechnung siehe morgen.md).
 
 ## 3. Produzieren und Uebergeben
 - `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json`
