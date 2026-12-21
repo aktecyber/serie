@@ -33,4 +33,13 @@ jobs:
               print("Analytics-API: OK")
           except urllib.error.HTTPError as e:
               print("Analytics-API: HTTP", e.code, json.loads(e.read()).get("error", {}).get("message", "")[:160])
+          q2 = urllib.parse.urlencode({"ids": "channel==" + os.environ["CH"], "startDate": "2026-12-01", "endDate": "2026-12-21",
+                                       "metrics": "audienceWatchRatio", "dimensions": "elapsedVideoTimeRatio",
+                                       "filters": "video==nXFHKWSuMRk"})
+          try:
+              x = json.load(urllib.request.urlopen(urllib.request.Request("https://youtubeanalytics.googleapis.com/v2/reports?" + q2,
+                                     headers={"Authorization": "Bearer " + r["access_token"]})))
+              print("Retention-Abfrage: OK, Zeilen:", len(x.get("rows", [])))
+          except urllib.error.HTTPError as e:
+              print("Retention-Abfrage: HTTP", e.code, json.loads(e.read()).get("error", {}).get("message", "")[:160])
           PY
