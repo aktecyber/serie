@@ -31,3 +31,9 @@
 ## Grenzen
 - Hook (`voice` der ersten Szene): höchstens 10 Wörter.
 - Gesamte Sprechtext: 150–450 Wörter (ca. 60–180 Sekunden).
+
+# Optionale Szenenfelder (Renderer)
+- `tempo`: ruhig | normal | schnell (Schnittlaenge 3,0 / 2,4 / 1,5 s)
+- `licht`: unruhig (Flackern)
+- `sprecher`: mika | brandt (Stimmfilter)
+- Folgenfeld `nacht`: Zaehler "NACHT nn/30" oben im Bild

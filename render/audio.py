@@ -1,0 +1,140 @@
+"""Ton: Sprachausgabe (Piper), Nachbearbeitung (ffmpeg), Drone und Soundeffekte (selbst erzeugt)."""
+import os
+import subprocess
+import sys
+import wave
+import zlib
+from pathlib import Path
+
+import numpy as np
+
+SR = 44100
+VOICE_CHAIN = {
+    "mika": "highpass=f=70,aecho=0.8:0.55:45:0.18,acompressor=threshold=-18dB:ratio=3",
+    "brandt": ("asetrate=24700,aresample=44100,atempo=0.89,highpass=f=320,lowpass=f=3200,"
+               "acompressor=threshold=-20dB:ratio=4,volume=1.1"),
+}
+
+
+def default_model():
+    return os.environ.get("PIPER_MODEL", "assets/voice/de_DE-thorsten-high.onnx")
+
+
+def speak(text, out_wav, model=None, length_scale=1.08):
+    """Text -> WAV mit Piper. Gibt True zurück, wenn es geklappt hat."""
+    model = model or default_model()
+    if not Path(model).exists():
+        return False
+    try:
+        r = subprocess.run(
+            [sys.executable, "-m", "piper", "-m", model, "-f", str(out_wav),
+             "--length-scale", str(length_scale)],
+            input=text.encode("utf-8"), capture_output=True, timeout=300)
+        return r.returncode == 0 and Path(out_wav).exists()
+    except Exception:
+        return False
+
+
+def filter_voice(in_wav, out_wav, speaker="mika"):
+    chain = VOICE_CHAIN.get(speaker, VOICE_CHAIN["mika"])
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(in_wav), "-af", chain,
+                        "-ar", str(SR), "-ac", "1", str(out_wav)], capture_output=True)
+    return r.returncode == 0
+
+
+def read_wav(path):
+    with wave.open(str(path), "rb") as w:
+        n, ch = w.getnframes(), w.getnchannels()
+        data = np.frombuffer(w.readframes(n), dtype=np.int16).astype(np.float32) / 32768.0
+        if ch > 1:
+            data = data.reshape(-1, ch).mean(axis=1)
+        return data
+
+
+def write_wav(path, data):
+    pcm = (np.clip(data, -1, 1) * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(pcm.tobytes())
+
+
+def duration(path):
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+# ---- selbst erzeugte Klänge (keine fremden Dateien) -------------------------------------------
+def _t(d):
+    return np.arange(int(SR * d)) / SR
+
+
+def drone(d, seed=3):
+    rng = np.random.default_rng(seed)
+    t = _t(d)
+    lfo = 0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t)
+    x = (np.sin(2 * np.pi * 55.0 * t) * 0.5 + np.sin(2 * np.pi * 82.4 * t + 1) * 0.3
+         + np.sin(2 * np.pi * 110.5 * t + 2) * 0.2) * lfo
+    noise = rng.standard_normal(len(t)).astype(np.float32)
+    k = np.ones(400) / 400.0
+    noise = np.convolve(noise, k, mode="same") * 6.0
+    return (x * 0.5 + noise * 0.25).astype(np.float32)
+
+
+def _env(t, decay):
+    return np.exp(-t * decay)
+
+
+def sfx(name):
+    rng = np.random.default_rng(zlib.crc32(name.encode()) % 1000)
+    if name == "klopfen":
+        out = np.zeros(int(SR * 1.8), dtype=np.float32)
+        for k in range(3):
+            t = _t(0.25)
+            hit = np.sin(2 * np.pi * (95 - 30 * t) * t) * _env(t, 22) + rng.standard_normal(len(t)) * 0.15 * _env(t, 60)
+            i = int(SR * 0.5 * k)
+            out[i:i + len(hit)] += hit
+        return out * 0.9
+    if name == "schlag":
+        t = _t(1.4)
+        return (np.sin(2 * np.pi * (60 - 20 * np.minimum(t, 0.5)) * t) * _env(t, 3.5)
+                + rng.standard_normal(len(t)) * 0.3 * _env(t, 18)).astype(np.float32)
+    if name == "rauschen":
+        t = _t(1.2)
+        n = rng.standard_normal(len(t))
+        n = n - np.convolve(n, np.ones(8) / 8, mode="same")
+        return (n * 0.35 * np.minimum(1, t * 20) * np.minimum(1, (1.2 - t) * 8)).astype(np.float32)
+    if name == "tropfen":
+        t = _t(0.3)
+        return (np.sin(2 * np.pi * (1100 - 1800 * t) * t) * _env(t, 18) * 0.6).astype(np.float32)
+    if name == "whoosh":
+        t = _t(0.9)
+        n = rng.standard_normal(len(t))
+        n = np.convolve(n, np.ones(30) / 30, mode="same") * 5
+        return (n * np.sin(np.pi * t / 0.9) ** 2 * 0.6).astype(np.float32)
+    if name == "knarren":
+        t = _t(1.6)
+        f = 180 + 60 * np.sin(2 * np.pi * 3.2 * t) + 40 * np.sin(2 * np.pi * 7.1 * t)
+        return (np.sign(np.sin(np.cumsum(2 * np.pi * f / SR))) * 0.18 * np.sin(np.pi * t / 1.6)).astype(np.float32)
+    return None
+
+
+def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_level=1.0):
+    """voice_clips: [(start_s, ndarray)], sfx_events: [(start_s, name)]."""
+    n = int(SR * total) + SR
+    track = np.zeros(n, dtype=np.float32)
+    track += drone(total + 1) * drone_level
+    for start, name in sfx_events:
+        s = sfx(name)
+        if s is None:
+            continue
+        i = int(start * SR)
+        track[i:i + len(s)] += s[:max(0, n - i)] * sfx_level
+    for start, clip in voice_clips:
+        i = int(start * SR)
+        track[i:i + len(clip)] += clip[:max(0, n - i)] * voice_level
+    peak = np.max(np.abs(track))
+    if peak > 0.98:
+        track = track / peak * 0.98
+    return track[:int(SR * total)]

@@ -1,0 +1,27 @@
+{
+  "series": "Nachtschicht 30",
+  "episode": 0,
+  "title": "DEMO nur zum Testen des Renderers",
+  "nacht": {"nr": 7, "von": 30},
+  "scenes": [
+    {"id": "s01", "background": "hof_nebel", "characters": [{"sprite": "mika", "x": 0.45}],
+     "overlays": [{"type": "text", "text": "Zähle nie die Stufen"}],
+     "voice": "Zähle nie die Stufen. Niemals.", "sfx": ["schlag"], "seconds": 4, "licht": "unruhig"},
+    {"id": "s02", "background": "schaltraum", "characters": [{"sprite": "mika", "x": 0.4}],
+     "overlays": [{"type": "regel_karte", "nummer": 7, "text": "Zähle nie die Stufen im Schacht."}],
+     "voice": "Auf dem Pult lag wieder ein Zettel. Regel sieben.", "seconds": 5},
+    {"id": "s03", "background": "funkbuero", "characters": [{"sprite": "mika", "x": 0.55, "blick": "links"}],
+     "overlays": [{"type": "funk", "label": "FUNK"}],
+     "voice": "Mika, hören Sie mich? Gehen Sie bitte nicht in den Keller.", "sprecher": "brandt",
+     "sfx": ["rauschen"], "seconds": 5},
+    {"id": "s04", "background": "flur", "characters": [{"sprite": "mika", "x": 0.5}],
+     "voice": "Ich ging trotzdem. Das Licht im Flur begann zu zittern.", "sfx": ["knarren"], "seconds": 5,
+     "tempo": "schnell", "licht": "unruhig"},
+    {"id": "s05", "background": "schacht_unten", "characters": [{"sprite": "mika", "x": 0.35}, {"sprite": "rohr4", "x": 0.8}],
+     "voice": "Unten stand Wasser. Und etwas sah mich an.", "sfx": ["tropfen"], "seconds": 5, "licht": "unruhig"},
+    {"id": "s06", "background": "rohrkeller", "characters": [{"sprite": "mika", "x": 0.4}, {"sprite": "rohr4", "x": 0.75}],
+     "overlays": [{"type": "wahl_rad", "optionen": ["Lauf", "Bleib"], "gewinner": 1, "titel": "Was tust du?"}],
+     "voice": "Lauf. Oder bleib stehen. Ihr entscheidet.", "seconds": 6}
+  ],
+  "cta": {"question": "Was tut Mika?", "options": ["A: Er rennt zur Leiter", "B: Er bleibt stehen"]}
+}
