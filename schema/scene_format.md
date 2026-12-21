@@ -26,7 +26,11 @@
 - Optional: `characters`, `overlays`, `sfx`.
 
 ## Overlay-Typen
-`text`, `regel_karte`, `zaehler`, `funk`, `wahl_rad`. Der Renderer implementiert sie nach und nach (siehe `stil/stil.md`).
+`text`, `regel_karte`, `funk`, `wahl_rad`, dazu:
+- `zahl`: grosse Einsatz-Zahl, z. B. `{"type":"zahl","wert":"03:12","zeile":"Um drei Uhr zwoelf"}`
+- `funk_display`: Anzeige des Funkgeraets, `{"type":"funk_display","zeit":"03:12","kennung":"Leitstelle","akku":0.2,"signal":2}`
+- `nachricht`: Handy-Nachricht, `{"type":"nachricht","absender":"Leitstelle","text":"Alles in Ordnung bei Ihnen?"}`
+Der Zaehler "NACHT nn/100" kommt automatisch ueber das Folgenfeld `nacht`.
 
 ## Grenzen
 - Hook (`voice` der ersten Szene): höchstens 10 Wörter.
@@ -37,3 +41,5 @@
 - `licht`: unruhig (Flackern)
 - `sprecher`: mika | brandt (Stimmfilter)
 - Folgenfeld `nacht`: Zaehler "NACHT nn/100" oben im Bild
+
+- `kamera`: weit | normal | nah | tief | schwenk (Zoom, Hoehe und Schwenk der Kamera in der Szene; sinnvoll wechseln)

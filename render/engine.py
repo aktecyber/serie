@@ -38,16 +38,26 @@ def compose_plate(bg_name, characters):
     return plate, floor
 
 
-def shots_for(scene_id, dur, tempo, fig_x, faktor=1.0):
+KAMERA = {            # (Zoom-Zusatz, Hoehe cy, Schwenk in px)
+    "weit": (-0.02, 0.50, 40),
+    "normal": (0.0, 0.50, 90),
+    "nah": (0.30, 0.38, 60),
+    "tief": (0.12, 0.62, 80),
+    "schwenk": (0.06, 0.50, 260),
+}
+
+
+def shots_for(scene_id, dur, tempo, fig_x, faktor=1.0, kamera="normal"):
+    kz, ky, pan = KAMERA.get(kamera, KAMERA["normal"])
     seg = SHOT_LEN.get(tempo, SHOT_LEN["normal"]) * faktor
     n = max(1, int(round(dur / seg)))
     rng = random.Random(zlib.crc32(scene_id.encode()))
     shots = []
     for i in range(n):
-        z0 = 1.02 + rng.random() * 0.06
+        z0 = 1.02 + kz + rng.random() * 0.06
         z1 = z0 + (0.07 + rng.random() * 0.06) * (1 if rng.random() < 0.7 else -0.6)
-        cx = (fig_x if fig_x is not None else PW / 2) + rng.uniform(-90, 90) + (PW / 2 - (fig_x or PW / 2)) * 0.3
-        cy = PH * (0.50 + rng.uniform(-0.03, 0.04))
+        cx = (fig_x if fig_x is not None else PW / 2) + rng.uniform(-pan, pan) + (PW / 2 - (fig_x or PW / 2)) * 0.3
+        cy = PH * (ky + rng.uniform(-0.03, 0.04))
         shots.append((dur * i / n, dur * (i + 1) / n, max(z0, 1.0), max(z1, 1.0), cx, cy))
     return shots
 
@@ -136,7 +146,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
             chars = sc.get("characters", [])
             plate, _ = compose_plate(sc["background"], chars)
             fig_x = chars[0].get("x", 0.5) * PW if chars else None
-            shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x, look["schnittlaenge_faktor"])
+            shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x, look["schnittlaenge_faktor"], sc.get("kamera", "normal"))
             if "_cta" in sc:
                 overs = [O.Cta(sc["_cta"]["question"], sc["_cta"]["options"])]
                 caps = None

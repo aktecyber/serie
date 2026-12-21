@@ -102,6 +102,107 @@ class Funk(Overlay):
         cv2.polylines(frame, [pts], False, (0x47, 0xB3, 0xFF), 3, cv2.LINE_AA)
 
 
+class Zahl(Overlay):
+    """Grosse Einsatz-Zahl (Uhrzeit, Zaehler) mit rotem Balken und Zeile darunter."""
+
+    def __init__(self, wert, zeile="", y=330):
+        self.zahl = T.sprite([[(str(wert), P.TEXT)]], 230, stroke=12)
+        self.zeile = T.sprite([[(str(zeile).upper(), P.LIGHT)]], 64, stroke=5) if zeile else None
+        w = self.zahl.shape[1]
+        s, c = surface(w, 22, alpha=True)
+        rect(c, 0, 0, w, 16, P.DANGER)
+        self.bar = to_array(s)
+        self.y = y
+
+    def draw(self, frame, t, dur):
+        k = ease_out_back(t / 0.28)
+        shake = int(6 * math.exp(-t / 0.15) * math.sin(t * 90))
+        spr = _scaled(self.zahl, 0.6 + 0.4 * k)
+        h, w = spr.shape[:2]
+        f = ease_out(t / 0.12) * (1.0 if dur - t > 0.3 else max(0.0, (dur - t) / 0.3))
+        x = (OW - w) // 2 + shake
+        T.blend(frame, spr, x, self.y, f)
+        T.blend(frame, self.bar, (OW - self.bar.shape[1]) // 2 + shake, self.y + h - 12, f)
+        if self.zeile is not None:
+            T.blend(frame, self.zeile, (OW - self.zeile.shape[1]) // 2, self.y + h + 14, f * ease_out((t - 0.25) / 0.25))
+
+
+class FunkDisplay(Overlay):
+    """Anzeige des Funkgeraets: Uhrzeit, Akku, Signalbalken, Pegel, Kennung."""
+
+    def __init__(self, zeit="03:12", kennung="LEITSTELLE", akku=0.6, signal=3):
+        self.w, self.h = 780, 330
+        self.kennung = T.sprite([[(str(kennung).upper(), P.ICE)]], 46, stroke=0)
+        self.zeit = T.sprite([[(str(zeit), P.LIGHT)]], 120, stroke=0)
+        self.akku, self.signal = akku, signal
+        s, c = surface(self.w, self.h, alpha=True)
+        src(c, "#02050A", 0.92)
+        c.rectangle(0, 0, self.w, self.h)
+        c.fill()
+        src(c, P.ICE, 0.9)
+        c.set_line_width(6)
+        c.rectangle(3, 3, self.w - 6, self.h - 6)
+        c.stroke()
+        self.base = to_array(s)
+
+    def draw(self, frame, t, dur):
+        f = ease_out(t / 0.25) * (1.0 if dur - t > 0.3 else max(0.0, (dur - t) / 0.3))
+        panel = self.base.copy()
+        T.blend(panel, self.kennung, 28, 20)
+        T.blend(panel, self.zeit, 28, 70, 1.0)
+        # Signalbalken
+        for i in range(4):
+            on = i < self.signal
+            col = (0x47, 0xB3, 0xFF) if on else (0x40, 0x40, 0x40)
+            cv2.rectangle(panel, (self.w - 190 + i * 30, 70 - i * 12), (self.w - 170 + i * 30, 70 + 8), col, -1)
+        # Akku (blinkt, wenn schwach)
+        blink = self.akku > 0.25 or int(t * 3) % 2 == 0
+        cv2.rectangle(panel, (self.w - 120, 110), (self.w - 30, 150), (0xA0, 0xA0, 0xA0), 3)
+        cv2.rectangle(panel, (self.w - 118, 112), (self.w - 118 + int(86 * self.akku), 148),
+                      (0x47, 0xB3, 0xFF) if blink and self.akku > 0.25 else (0x37, 0x26, 0xD7), -1)
+        # Pegel
+        rng = np.random.default_rng(int(t * 12))
+        for i in range(28):
+            hgt = int(10 + 50 * rng.random() * (0.5 + 0.5 * math.sin(t * 7 + i * 0.5) ** 2))
+            x = 28 + i * 26
+            cv2.rectangle(panel, (x, 300 - hgt), (x + 16, 300), (0x47, 0xB3, 0xFF), -1)
+        T.blend(frame, panel, (OW - self.w) // 2, 330, f)
+
+
+class Nachricht(Overlay):
+    """Handy-Nachricht (nachgestellt, ohne echte Marken) mit Absender und Text."""
+
+    def __init__(self, absender, text):
+        w = 860
+        head = T.sprite([[(str(absender).upper(), P.LIGHT)]], 56, stroke=0)
+        lines = T.wrap(str(text), 60, w - 120)
+        body = T.sprite([[(ln, "#14161C")] for ln in lines], 60, stroke=0, align="left", line_gap=1.12)
+        h = 40 + head.shape[0] + 10 + body.shape[0] + 50
+        s, c = surface(w, h, alpha=True)
+        src(c, "#0E1626", 0.96)
+        c.rectangle(0, 0, w, h)
+        c.fill()
+        src(c, P.ICE, 0.8)
+        c.set_line_width(5)
+        c.rectangle(2, 2, w - 4, h - 4)
+        c.stroke()
+        bub_y = 40 + head.shape[0] + 10
+        src(c, P.PAPER)
+        c.rectangle(40, bub_y - 6, w - 80, body.shape[0] + 24)
+        c.fill()
+        base = to_array(s)
+        T.blend(base, head, 40, 28)
+        T.blend(base, body, 56, bub_y + 4)
+        self.spr = base
+
+    def draw(self, frame, t, dur):
+        k = ease_out_back(t / 0.3)
+        spr = _scaled(self.spr, 0.75 + 0.25 * k)
+        h, w = spr.shape[:2]
+        f = ease_out(t / 0.15) * (1.0 if dur - t > 0.3 else max(0.0, (dur - t) / 0.3))
+        T.blend(frame, spr, (OW - w) // 2, 320 + int(40 * (1 - k)), f)
+
+
 class TextOverlay(Overlay):
     def __init__(self, text, y=560):
         lines = T.wrap(str(text).upper(), 104, OW - 2 * SAFE)
@@ -200,6 +301,8 @@ class Cta(Overlay):
             rect(c, 0, 0, 110, h, P.DANGER if label == "A" else P.LIGHT)
             card = to_array(s)
             let = T.sprite([[(label, "#04070D")]], 92, stroke=0)
+            self.komm = getattr(self, "komm", {})
+            self.komm[label] = T.sprite([[(f"KOMMENTIERE {label}", P.DANGER if label == "A" else P.LIGHT)]], 46, stroke=4)
             T.blend(card, let, 55 - let.shape[1] // 2, (h - let.shape[0]) // 2 - 6)
             T.blend(card, body, 140, (h - body.shape[0]) // 2)
             self.cards.append(card)
@@ -213,7 +316,10 @@ class Cta(Overlay):
         for i, card in enumerate(self.cards):
             k = ease_out((t - 0.35 - 0.2 * i) / 0.3)
             T.blend(frame, card, SAFE + int(60 * (1 - k)), y, k)
-            y += card.shape[0] + 40
+            lab = self.komm["AB"[i]]
+            pulse = 0.65 + 0.35 * (0.5 + 0.5 * math.sin(t * 6 + i * 1.6))
+            T.blend(frame, lab, (OW - lab.shape[1]) // 2, y + card.shape[0] + 4, k * pulse)
+            y += card.shape[0] + 40 + lab.shape[0]
         T.blend(frame, self.hint, (OW - self.hint.shape[1]) // 2, y + 20, ease_out((t - 1.0) / 0.4))
 
 
@@ -223,6 +329,13 @@ def build(spec):
         return RegelKarte(spec.get("nummer", 1), spec.get("text", ""))
     if typ == "funk":
         return Funk(spec.get("label", "FUNK"))
+    if typ == "zahl":
+        return Zahl(spec.get("wert", "03:12"), spec.get("zeile", ""), spec.get("y", 330))
+    if typ == "funk_display":
+        return FunkDisplay(spec.get("zeit", "03:12"), spec.get("kennung", "LEITSTELLE"),
+                           float(spec.get("akku", 0.6)), int(spec.get("signal", 3)))
+    if typ == "nachricht":
+        return Nachricht(spec.get("absender", "UNBEKANNT"), spec.get("text", ""))
     if typ == "text":
         return TextOverlay(spec.get("text", ""), spec.get("y", 560))
     if typ == "wahl_rad":

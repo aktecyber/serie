@@ -44,6 +44,21 @@ class RenderTests(unittest.TestCase):
         captions.CaptionTrack(words).draw(a, 1.0, 1280, 124)
         captions.CaptionTrack(words).draw(b, 1.0, 900, 124)
         self.assertFalse((a == b).all())
+    def test_new_overlays_draw(self):
+        import numpy as np
+        from render import overlays as O
+        for spec in ({"type": "zahl", "wert": "03:12", "zeile": "Test"},
+                     {"type": "funk_display", "zeit": "03:12"},
+                     {"type": "nachricht", "absender": "X", "text": "Hallo"}):
+            fr = np.zeros((1920, 1080, 3), np.uint8)
+            O.build(spec).draw(fr, 1.0, 3.0)
+            self.assertGreater(int(fr.sum()), 0)
+
+    def test_camera_variants_differ(self):
+        a = engine.shots_for("x", 3, "normal", 500, 1.0, "nah")
+        b = engine.shots_for("x", 3, "normal", 500, 1.0, "weit")
+        self.assertGreater(a[0][2], b[0][2])
+
 
 if __name__ == "__main__":
     unittest.main()

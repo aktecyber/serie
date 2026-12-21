@@ -11,6 +11,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+OVERLAYS = {"text", "regel_karte", "funk", "wahl_rad", "zahl", "funk_display", "nachricht"}
+KAMERAS = {"weit", "normal", "nah", "tief", "schwenk"}
+
+
 def words(text: str) -> int:
     return len(text.replace("|", " ").split())
 
@@ -53,6 +57,11 @@ def validate(path: Path) -> list[str]:
         secs = scene.get("seconds")
         if not isinstance(secs, (int, float)) or not 2 <= secs <= 20:
             errors.append(f"{sid}: seconds muss 2-20 sein")
+        for ov in scene.get("overlays", []) or []:
+            if ov.get("type") not in OVERLAYS:
+                errors.append(f"{sid}: Overlay-Typ '{ov.get('type')}' unbekannt")
+        if scene.get("kamera", "normal") not in KAMERAS:
+            errors.append(f"{sid}: kamera '{scene.get('kamera')}' unbekannt")
         total_words += words(scene.get("voice", ""))
         if i == 0 and words(scene.get("voice", "")) > 10:
             errors.append(f"{sid}: Hook hat mehr als 10 Woerter")
