@@ -1,4 +1,20 @@
 {
-  "video_id": null,
-  "episode": 0
+  "video_id": "nXFHKWSuMRk",
+  "episode": 1,
+  "episodes": [
+    {
+      "episode": 1,
+      "video_id": "nXFHKWSuMRk",
+      "options": [
+        "A",
+        "B"
+      ],
+      "privacy": "private",
+      "time": "2026-12-21T13:44:34Z"
+    }
+  ],
+  "options": [
+    "A",
+    "B"
+  ]
 }
