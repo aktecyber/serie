@@ -13,43 +13,75 @@
       "characters": [
         {
           "sprite": "mika",
-          "x": 0.42,
-          "hoehe": 0.62
+          "x": 0.5,
+          "hoehe": 0.62,
+          "pose": "geht"
         }
       ],
       "overlays": [
         {
-          "type": "text",
-          "text": "REGEL EINS",
-          "stil": "warnung"
+          "type": "zahl",
+          "wert": "22:00",
+          "zeile": "Schichtbeginn"
         }
       ],
       "voice": "Heute Nacht darf ich nicht antworten, wenn mich jemand ruft.",
-      "seconds": 4,
-      "tempo": "ruhig"
+      "seconds": 8,
+      "kamera": "weit"
     },
     {
       "id": "s02",
+      "background": "dorf_strasse",
+      "characters": [
+        {
+          "sprite": "menge",
+          "x": 0.55,
+          "hoehe": 0.5,
+          "n": 8
+        },
+        {
+          "sprite": "mika",
+          "x": 0.2,
+          "hoehe": 0.62,
+          "pose": "zeigt"
+        }
+      ],
+      "overlays": [],
+      "voice": "Unten im Dorf stehen die Leute still und sehen zum Werk hinauf.",
+      "seconds": 8,
+      "kamera": "normal"
+    },
+    {
+      "id": "s03",
       "background": "eingang_tor",
       "characters": [
         {
           "sprite": "mika",
           "x": 0.4,
-          "hoehe": 0.62
+          "hoehe": 0.62,
+          "pose": "steht"
         }
       ],
       "overlays": [],
-      "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Dreißig Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
-      "seconds": 9
+      "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Hundert Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
+      "seconds": 8,
+      "kamera": "nah",
+      "requisiten": [
+        {
+          "typ": "tuer_spalt",
+          "x": 0.72
+        }
+      ]
     },
     {
-      "id": "s03",
+      "id": "s04",
       "background": "schaltraum",
       "characters": [
         {
           "sprite": "mika",
-          "x": 0.55,
-          "hoehe": 0.62
+          "x": 0.3,
+          "hoehe": 0.62,
+          "pose": "greift"
         }
       ],
       "overlays": [
@@ -59,122 +91,194 @@
           "text": "Antworte nicht, wenn das Funkgerät deinen Namen sagt."
         }
       ],
-      "voice": "Auf dem Schaltpult liegt ein Zettel. Regel eins: Antworte nicht, wenn das Funkgerät deinen Namen sagt. | Ich lache. Wer sollte mich hier draußen rufen?",
-      "seconds": 11
-    },
-    {
-      "id": "s04",
-      "background": "funkbuero",
-      "characters": [
+      "voice": "Auf dem Schaltpult liegt ein Zettel. Regel eins: Antworte nicht, wenn das Funkgerät deinen Namen sagt.",
+      "seconds": 8,
+      "kamera": "nah",
+      "requisiten": [
         {
-          "sprite": "mika",
-          "x": 0.5,
-          "hoehe": 0.62
+          "typ": "zettel",
+          "x": 0.7,
+          "hoch": 420
         }
-      ],
-      "overlays": [
-        {
-          "type": "funk",
-          "label": "FUNK"
-        }
-      ],
-      "voice": "Guten Abend, Nachtwächter. Alles in Ordnung bei Ihnen? Ich melde mich um drei Uhr wieder.",
-      "seconds": 7,
-      "sprecher": "brandt"
+      ]
     },
     {
       "id": "s05",
-      "background": "flur",
+      "background": "schaltraum",
       "characters": [
         {
           "sprite": "mika",
-          "x": 0.45,
-          "hoehe": 0.62
+          "x": 0.5,
+          "hoehe": 0.62,
+          "pose": "steht"
         }
       ],
       "overlays": [],
-      "voice": "Bis zwei Uhr bleibt alles still. Ich gehe meine Runde durch den Flur. Nur das Tropfen der Rohre begleitet mich. Ich zähle die Schritte, damit ich nicht an den Zettel denke.",
-      "seconds": 11,
-      "tempo": "ruhig"
+      "voice": "Ich lache. Wer sollte mich hier draußen rufen?",
+      "seconds": 8,
+      "kamera": "normal"
     },
     {
       "id": "s06",
-      "background": "pumpenhalle",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.5,
-          "hoehe": 0.62
-        }
-      ],
-      "overlays": [],
-      "voice": "Um drei Uhr zwölf knackt das Funkgerät an meinem Gürtel.",
-      "seconds": 5,
-      "licht": "unruhig",
-      "tempo": "schnell"
-    },
-    {
-      "id": "s07",
       "background": "funkbuero",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.5,
-          "hoehe": 0.62
-        }
-      ],
-      "overlays": [
-        {
-          "type": "funk",
-          "label": "FUNK"
-        }
-      ],
-      "voice": "Mika? | Mika, bitte antworten Sie.",
-      "seconds": 6,
-      "sprecher": "brandt",
-      "licht": "unruhig"
-    },
-    {
-      "id": "s08",
-      "background": "rohrkeller",
       "characters": [
         {
           "sprite": "mika",
           "x": 0.35,
-          "hoehe": 0.62
-        },
+          "hoehe": 0.62,
+          "pose": "lauscht"
+        }
+      ],
+      "overlays": [
         {
-          "sprite": "rohr4",
-          "x": 0.78,
-          "hoehe": 0.55
+          "type": "funk_display",
+          "zeit": "22:30",
+          "kennung": "Leitstelle",
+          "akku": 0.8,
+          "signal": 3
+        }
+      ],
+      "voice": "Guten Abend, Nachtwächter. Alles in Ordnung bei Ihnen? Ich melde mich um drei Uhr wieder.",
+      "seconds": 8,
+      "kamera": "normal",
+      "sprecher": "brandt",
+      "requisiten": [
+        {
+          "typ": "funkgeraet",
+          "x": 0.7
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "background": "flur",
+      "characters": [
+        {
+          "sprite": "mika",
+          "x": 0.6,
+          "hoehe": 0.62,
+          "pose": "geht"
         }
       ],
       "overlays": [],
-      "voice": "Das ist ihre Stimme. Aber sie sagt sonst nie meinen Namen. Und sie kommt nicht aus dem Funkgerät. | Sie kommt aus Rohr vier.",
-      "seconds": 12,
-      "tempo": "schnell",
-      "licht": "unruhig"
+      "voice": "Bis zwei Uhr bleibt alles still. Ich gehe meine Runde durch den Flur. Nur das Tropfen der Rohre begleitet mich.",
+      "seconds": 8,
+      "kamera": "schwenk",
+      "tempo": "schnell"
+    },
+    {
+      "id": "s08",
+      "background": "wasserturm",
+      "characters": [
+        {
+          "sprite": "mika",
+          "x": 0.3,
+          "hoehe": 0.62,
+          "pose": "hockt"
+        }
+      ],
+      "overlays": [],
+      "voice": "Draußen ragt der Wasserturm wie ein Finger in den Nebel. Ich zähle meine Schritte, damit ich nicht an den Zettel denke.",
+      "seconds": 8,
+      "kamera": "tief",
+      "requisiten": [
+        {
+          "typ": "leuchte",
+          "x": 0.75
+        }
+      ]
     },
     {
       "id": "s09",
+      "background": "pumpenhalle",
+      "characters": [
+        {
+          "sprite": "mika",
+          "x": 0.3,
+          "hoehe": 0.62,
+          "pose": "weicht"
+        }
+      ],
+      "overlays": [
+        {
+          "type": "zahl",
+          "wert": "03:12",
+          "zeile": "Um drei Uhr zwölf"
+        }
+      ],
+      "voice": "Um drei Uhr zwölf knackt das Funkgerät an meinem Gürtel.",
+      "seconds": 8,
+      "kamera": "nah",
+      "licht": "unruhig",
+      "tempo": "schnell"
+    },
+    {
+      "id": "s10",
+      "background": "leitstelle",
+      "characters": [
+        {
+          "sprite": "brandt",
+          "x": 0.6,
+          "hoehe": 0.6
+        }
+      ],
+      "overlays": [
+        {
+          "type": "nachricht",
+          "absender": "Leitstelle",
+          "text": "Mika, bitte antworten Sie."
+        }
+      ],
+      "voice": "Mika? | Mika, bitte antworten Sie.",
+      "seconds": 8,
+      "kamera": "tief",
+      "sprecher": "brandt",
+      "licht": "unruhig"
+    },
+    {
+      "id": "s11",
       "background": "rohrkeller",
       "characters": [
         {
           "sprite": "mika",
           "x": 0.3,
           "hoehe": 0.62,
-          "blick": "links"
+          "pose": "zittert"
         },
         {
           "sprite": "rohr4",
-          "x": 0.72,
-          "hoehe": 0.6
+          "x": 0.76,
+          "hoehe": 0.8
+        }
+      ],
+      "overlays": [],
+      "voice": "Das ist ihre Stimme. Aber sie sagt sonst nie meinen Namen. Und sie kommt nicht aus dem Funkgerät. | Sie kommt aus Rohr vier.",
+      "seconds": 8,
+      "kamera": "normal",
+      "tempo": "langsam",
+      "licht": "unruhig"
+    },
+    {
+      "id": "s12",
+      "background": "rohrkeller",
+      "characters": [
+        {
+          "sprite": "mika",
+          "x": 0.3,
+          "hoehe": 0.62,
+          "pose": "lauscht"
+        },
+        {
+          "sprite": "rohr4",
+          "x": 0.78,
+          "hoehe": 0.8
         }
       ],
       "overlays": [],
       "voice": "Dann klopft es von innen gegen das Metall. Langsam. Gleichmäßig. Und immer näher an meinem Ohr.",
       "seconds": 8,
-      "tempo": "schnell",
+      "kamera": "nah",
+      "tempo": "langsam",
       "licht": "unruhig"
     }
   ],
