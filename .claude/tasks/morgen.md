@@ -2,7 +2,7 @@
 
 Du arbeitest allein, niemand schaut zu. Entscheide selbst, frage nicht nach. Ergebnis ist immer eine Datei oder ein Commit.
 Halte `.claude/CLAUDE.md` ein (oeffentliches Repo: keine Zugangsdaten, keine Sprechtexte kommender Folgen in Logs).
-Enthaelt der Auftrag das Wort **PROBELAUF**, gilt Abschnitt 8 und nichts wird hochgeladen oder veraendert ausser `data/probelauf.json`.
+Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **nur Abschnitt 8**: nichts wird hochgeladen oder veraendert ausser `data/probelauf.json`, und die Flag-Datei wird am Ende geloescht (`git rm`, committen, pushen). Das gilt vor allen anderen Pruefungen, auch vor 0.4.
 
 ## 0. Vorbereiten
 1. Repo `aktecyber/serie` sicherstellen (falls nicht vorhanden: add_repo mit access "push", dann klonen). `git pull --rebase origin main`.

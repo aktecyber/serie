@@ -22,8 +22,8 @@ jobs:
         run: |
           VID=$(python3 -c "import json;print(json.load(open('votes/published.json')).get('video_id') or '')")
           if [ -z "$VID" ]; then echo "Noch keine Folge online."; exit 0; fi
-          python3 scripts/fetch_comments.py --video-id "$VID" --options "A,B" --out votes/latest.json
           python3 scripts/fetch_stats.py --video-id "$VID" --out data/stats.json
+          python3 scripts/fetch_comments.py --video-id "$VID" --options "A,B" --out votes/latest.json || echo "Kommentare nicht lesbar (Video evtl. privat)"
           git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
-          git add votes/latest.json data/stats.json
+          git add data/stats.json; [ -f votes/latest.json ] && git add votes/latest.json
           git diff --cached --quiet || (git commit -m "Abstimmung und Statistik aktualisiert" && git pull -q --rebase origin main && git push origin main)
