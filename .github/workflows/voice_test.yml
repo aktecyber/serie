@@ -1,0 +1,34 @@
+name: Stimmen-Test
+
+# Nur manuell. Erzeugt Hoerproben mehrerer deutscher Stimmen als Download (Artifact).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proben:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Systempakete
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - name: Python-Pakete
+        run: |
+          pip install -q piper-tts huggingface_hub soundfile numpy
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "git+https://github.com/semidark/misaki.git@6d252a2e02f3b030f22f56686f1a73786c16ffc8"
+          pip install -q "git+https://github.com/semidark/kokoro.git"
+        continue-on-error: true
+      - name: Proben erzeugen
+        run: python scripts/voice_test.py voice_samples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stimmen-proben
+          path: voice_samples/
+          retention-days: 3
