@@ -341,12 +341,52 @@ def leitstelle(c):
     return 1830
 
 
+
+def wasserturm(c):
+    """Wasserturm hinter dem Werk: Leiter, Gelaender, Mond."""
+    _sky(c, 1500, "#04070D", "#18263F")
+    glow(c, 980, 330, 260, P.ICE, 0.25)
+    ellipse(c, 980, 330, 60, 60, "#D6DEEE", 0.45)
+    rect(c, 470, 520, 360, 300, "#05080F")                  # Behaelter
+    poly(c, [(450, 520), (650, 400), (850, 520)], "#04070D")
+    for x in (500, 640, 780):                               # Stuetzen
+        rect(c, x - 10, 820, 20, 860, "#03060C")
+    for y in range(900, 1650, 90):                          # Leiter
+        rect(c, 560, y, 160, 8, "#03060C")
+    rect(c, 560, 820, 8, 860, "#03060C")
+    rect(c, 712, 820, 8, 860, "#03060C")
+    rect(c, 470, 800, 360, 10, "#03060C")
+    glow(c, 650, 860, 220, P.DANGER, 0.12)
+    _ground(c, 1680, "#0A101C", "#03060C")
+    fogband(c, 1500, 300, 0.18)
+    return 1760
+
+
+def lagerkeller(c):
+    """Lagerkeller: Regale, Kisten, eine nackte Lampe."""
+    vgrad(c, 0, 0, PW, PH, "#0D1626", "#04070D")
+    for i in range(3):
+        rect(c, 80 + i * 380, 600, 300, 12, "#03060C")
+        rect(c, 80 + i * 380, 900, 300, 12, "#03060C")
+        rect(c, 80 + i * 380, 1200, 300, 12, "#03060C")
+        rect(c, 80 + i * 380, 600, 12, 700, "#03060C")
+        rect(c, 368 + i * 380, 600, 12, 700, "#03060C")
+        for k in range(3):
+            rect(c, 110 + i * 380 + k * 90, 810, 70, 90, "#0A1220")
+            rect(c, 130 + i * 380 + k * 90, 1110, 70, 90, "#101C30")
+    rect(c, 640, 380, 10, 260, "#03060C")
+    _lamp(c, 645, 650, 500, 0.5)
+    _ground(c, 1700, "#0A101C", "#03060C")
+    fogband(c, 1600, 260, 0.1)
+    return 1780
+
+
 REGISTRY = {
     "hof_nebel": hof_nebel, "eingang_tor": eingang_tor, "flur": flur,
     "schaltraum": schaltraum, "funkbuero": funkbuero, "kantine": kantine,
     "pumpenhalle": pumpenhalle, "rohrkeller": rohrkeller,
     "schacht_oben": schacht_oben, "schacht_unten": schacht_unten,
-    "dorf_strasse": dorf_strasse, "mikas_zimmer": mikas_zimmer, "leitstelle": leitstelle,
+    "dorf_strasse": dorf_strasse, "mikas_zimmer": mikas_zimmer, "leitstelle": leitstelle, "wasserturm": wasserturm, "lagerkeller": lagerkeller,
 }
 
 _cache = {}

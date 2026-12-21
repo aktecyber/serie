@@ -65,3 +65,38 @@ class GuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MusterTest(unittest.TestCase):
+    def _ep(self, nr, orte, neu=True, props_=("handy",)):
+        sc = []
+        for i, o in enumerate(orte):
+            d = {"id": f"s{i}", "background": o, "voice": "a b c", "seconds": 5,
+                 "characters": [{"sprite": "mika", "x": 0.5, "pose": ["steht", "geht", "rennt", "hockt", "zeigt"][i % 5]}],
+                 "kamera": ["weit", "normal", "nah"][i % 3]}
+            if i < len(props_):
+                d["requisiten"] = [{"typ": props_[i]}]
+            d["overlays"] = [{"type": "zahl", "wert": "1"}] if i < 3 else []
+            if i == 0:
+                d["characters"].append({"sprite": "menge", "x": 0.5, "n": 5})
+            sc.append(d)
+        e = {"series": "x", "episode": nr, "title": "t", "scenes": sc, "cta": {"options": ["a", "b"]}}
+        if neu:
+            e["neu"] = ["Ort: wasserturm"]
+        return e
+
+    def test_muster_and_neuheit(self):
+        import json, tempfile
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import validate_scene as V
+        orte = ["hof_nebel", "flur", "schaltraum", "funkbuero", "rohrkeller", "wasserturm"]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "EP02.json"
+            ok = self._ep(2, orte, props_=("handy", "zettel", "kerze"))
+            self.assertEqual(V.muster_fehler(ok, p), [])
+            self.assertTrue(any("neu" in e for e in V.muster_fehler(self._ep(2, orte, neu=False, props_=("handy", "zettel", "kerze")), p)))
+            self.assertTrue(any("Requisiten" in e for e in V.muster_fehler(self._ep(2, orte, props_=("handy",)), p)))
+            Path(d, "EP01.json").write_text(json.dumps(self._ep(1, orte, props_=("handy", "zettel", "kerze"))))
+            fehler = V.muster_fehler(ok, p)
+            self.assertTrue(any("Orte, die in der Vorfolge" in e for e in fehler))

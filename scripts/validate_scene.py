@@ -12,10 +12,71 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 OVERLAYS = {"text", "regel_karte", "funk", "wahl_rad", "zahl", "funk_display", "nachricht"}
-PROPS = {"funkgeraet", "handy", "zettel", "tuer_spalt", "leuchte"}
+PROPS = {"funkgeraet", "handy", "zettel", "tuer_spalt", "leuchte", "schluessel", "foto", "kerze"}
 POSEN = {"steht", "geht", "rennt", "hockt", "zeigt", "weicht", "lauscht", "zittert", "greift"}
 FIGUREN = {"mika", "brandt", "dorf", "menge", "rohr4"}
 KAMERAS = {"weit", "normal", "nah", "tief", "schwenk"}
+
+
+def _pool():
+    bg = set(json.loads((ROOT / "schema" / "backgrounds.json").read_text(encoding="utf-8"))["backgrounds"])
+    return bg
+
+
+def _inventar(data: dict) -> dict:
+    inv = {"erste": None, "orte": set(), "props": set(), "overlays": set(), "figuren": set(), "posen": set(), "kameras": set(), "menge": 0}
+    for s in data.get("scenes", []):
+        inv["orte"].add(s.get("background"))
+        inv["kameras"].add(s.get("kamera", "normal"))
+        for ch in s.get("characters", []) or []:
+            inv["figuren"].add(ch.get("sprite"))
+            if ch.get("sprite") == "menge":
+                inv["menge"] += 1
+            if ch.get("sprite") != "rohr4":
+                inv["posen"].add(ch.get("pose", "steht"))
+        for p in s.get("requisiten", []) or []:
+            inv["props"].add(p.get("typ"))
+        for o in s.get("overlays", []) or []:
+            inv["overlays"].add(o.get("type"))
+    inv["erste"] = (data.get("scenes") or [{}])[0].get("background")
+    return inv
+
+
+def muster_fehler(data: dict, path: Path) -> list[str]:
+    """Bildmuster (stil/stellschrauben.json, Abschnitt muster) und Neuheit gegenueber der Vorfolge. Ab Folge 2."""
+    sys.path.insert(0, str(ROOT))
+    from render import look
+    m = look.muster()
+    inv = _inventar(data)
+    err = []
+    n_req = sum(len(s.get("requisiten", []) or []) for s in data.get("scenes", []))
+    n_over = sum(1 for s in data.get("scenes", []) for o in s.get("overlays", []) or [] if o.get("type") != "text")
+    checks = [(len(inv["orte"]), m["orte_min"], "verschiedene Orte"), (n_req, m["requisiten_min"], "Requisiten"),
+              (len(inv["posen"]), m["posen_min"], "verschiedene Posen"), (len(inv["kameras"]), m["kameras_min"], "Kameraarten"),
+              (n_over, m["einblendungen_min"], "Einblendungen"), (inv["menge"], m["menge_min"], "Szenen mit Menge")]
+    for have, need, what in checks:
+        if have < need:
+            err.append(f"Muster: {have} {what}, verlangt sind mindestens {need}")
+    if not isinstance(data.get("neu"), list) or not [x for x in data["neu"] if str(x).strip()]:
+        err.append("Neuheit: Feld 'neu' fehlt (Liste mit mindestens einem neuen Element der Geschichte)")
+    prev = path.parent / f"EP{int(data.get('episode', 0)) - 1:02d}.json"
+    if prev.exists():
+        try:
+            pv = _inventar(json.loads(prev.read_text(encoding="utf-8")))
+        except (OSError, ValueError):
+            pv = None
+        if pv:
+            frei = _pool() - pv["orte"]
+            need = min(m["neue_orte_min"], len(frei))
+            neu = len(inv["orte"] - pv["orte"])
+            if neu < need:
+                err.append(f"Neuheit: nur {neu} Orte, die in der Vorfolge nicht vorkamen, verlangt sind {need}")
+            erste = data["scenes"][0].get("background") if data.get("scenes") else None
+            if erste is not None and erste == pv["erste"]:
+                err.append("Neuheit: erste Szene spielt am selben Ort wie die erste der Vorfolge")
+            if inv["props"] and inv["props"] <= pv["props"] and (PROPS - pv["props"]):
+                err.append("Neuheit: kein Requisit, das in der Vorfolge nicht vorkam")
+    return err
 
 
 def words(text: str) -> int:
@@ -79,6 +140,8 @@ def validate(path: Path) -> list[str]:
 
     if scenes and not 145 <= total_words <= 230:
         errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 145-230")
+    if scenes and isinstance(data.get("episode"), int) and data["episode"] >= 2:
+        errors += muster_fehler(data, path)
     return errors
 
 

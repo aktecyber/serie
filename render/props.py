@@ -4,7 +4,7 @@ import math
 from . import palette as P
 from .draw import cone, ellipse, glow, poly, rect, src
 
-TYPEN = {"funkgeraet", "handy", "zettel", "tuer_spalt", "leuchte"}
+TYPEN = {"funkgeraet", "handy", "zettel", "tuer_spalt", "leuchte", "schluessel", "foto", "kerze"}
 
 
 def _flackern(q):
@@ -44,3 +44,20 @@ def draw_prop(c, spec, floor_y, plate_w, q=0):
         ellipse(c, x, y - 190, 40, 24, "#03060C", 1.0)
         glow(c, x, y - 180, 380, P.LIGHT, 0.5 * fl)
         cone(c, x, y - 180, math.pi / 2, 0.6, 900, P.LIGHT, 0.3 * fl)
+    elif typ == "schluessel":
+        ellipse(c, x - 30, y - 30, 26, 26, "#03060C")
+        ellipse(c, x - 30, y - 30, 10, 10, P.LIGHT, 0.7)
+        rect(c, x - 6, y - 34, 90, 10, "#03060C")
+        rect(c, x + 60, y - 34, 10, 34, "#03060C")
+        rect(c, x + 40, y - 34, 8, 22, "#03060C")
+        glow(c, x + 20, y - 30, 150, P.LIGHT, 0.25 * fl)
+    elif typ == "foto":
+        poly(c, [(x - 60, y), (x + 60, y), (x + 54, y - 84), (x - 54, y - 84)], P.PAPER, 0.92)
+        poly(c, [(x - 46, y - 8), (x + 46, y - 8), (x + 42, y - 76), (x - 42, y - 76)], "#2A3B55")
+        ellipse(c, x - 12, y - 52, 12, 12, "#0B1220")
+        rect(c, x - 22, y - 40, 20, 30, "#0B1220")
+        glow(c, x, y - 40, 150, P.ICE, 0.15)
+    elif typ == "kerze":
+        rect(c, x - 10, y - 70, 20, 70, P.PAPER, 0.9)
+        ellipse(c, x, y - 82, 7, 14 * fl, P.LIGHT, 0.95)
+        glow(c, x, y - 82, 360, P.LIGHT, 0.55 * fl)

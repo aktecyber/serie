@@ -49,4 +49,6 @@ Der Zaehler "NACHT nn/100" kommt automatisch ueber das Folgenfeld `nacht`.
 - Posen (Mika, Brandt, Dorf): `steht, geht, rennt, hockt, zeigt, weicht, lauscht, zittert, greift`. Pro Szene passende Pose setzen, in aufeinanderfolgenden Szenen wechseln.
 - `menge`: Reihe von Dorf-Silhouetten, `n` (3-10), `breite`. `rohr4`: Umriss, wiegt sich.
 - `requisiten`: Liste `{"typ": funkgeraet|handy|zettel|tuer_spalt|leuchte, "x": 0..1, "hoch": Pixel ueber Boden}`, mit eigenem Leuchten.
-- Neue Orte: `dorf_strasse`, `mikas_zimmer`, `leitstelle`.
+- Orte (13+): `dorf_strasse`, `mikas_zimmer`, `leitstelle`, `wasserturm`, `lagerkeller` und die alten. Requisiten zusaetzlich: `schluessel`, `foto`, `kerze`.
+- Pflichtfeld ab Folge 2: `"neu": ["..."]`, mindestens ein neues Element der Geschichte in dieser Folge (Ort, Figur, Requisit, Regel).
+- Der Validator erzwingt das Bildmuster aus `stil/stellschrauben.json` (Abschnitt `muster`) und Neuheit gegenueber der Vorfolge (neue Orte, neues Requisit, anderer Anfangsort).

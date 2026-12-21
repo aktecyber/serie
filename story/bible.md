@@ -9,7 +9,7 @@ Einzige Quelle für Figuren und Regeln der Welt. Öffentlich: hier steht nur, wa
 - Format: 80–130 Sekunden je Folge (ca. 145–230 gesprochene Wörter), Fortsetzung durch Abstimmung im Kommentar.
 
 ## Welt
-- Ort: das stillgelegte Wasserwerk Nordhang, abseits eines Dorfes. Außen Hof und Nebel, innen Schaltraum, Pumpenhalle, Rohrkeller, Schächte, Flur, Kantine, Funkbüro. Dazu Dorfstraße, Mikas Zimmer und die Leitstelle (nur Andeutung).
+- Ort: das stillgelegte Wasserwerk Nordhang, abseits eines Dorfes. Außen Hof und Nebel, innen Schaltraum, Pumpenhalle, Rohrkeller, Schächte, Flur, Kantine, Funkbüro. Dazu Dorfstraße, Mikas Zimmer, die Leitstelle (nur Andeutung), der Wasserturm hinter dem Werk und der Lagerkeller.
 - Zeitrahmen: 100 Nächte, jede Schicht von 22:00 bis 06:00 Uhr. Jede Folge ist eine Nacht (Zähler "NACHT 07/100" im Bild).
 - Grundregel der Welt: Jeden Abend liegt auf dem Schaltpult ein Zettel mit einer neuen Regel. Wer eine Regel bricht, spürt es in derselben Nacht.
 - Mika kann das Werk vor 06:00 Uhr nicht verlassen (die Tür lässt sich nicht öffnen).

@@ -224,16 +224,20 @@ def ambience(total, seed=5, drips=True):
     return track
 
 
-def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_level=1.0):
+def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_level=1.0, ton=None):
     """voice_clips: [(start_s, ndarray)], sfx_events: [(start_s, name)]."""
     n = int(SR * total) + SR
     track = np.zeros(n, dtype=np.float32)
     track += drone(total + 1) * drone_level
-    track += ambience(total)[:n] * 1.0
+    ton = ton or {}
+    track += ambience(total)[:n] * ton.get("raumton", 1.0)
+    sfx_level *= ton.get("effekte", 1.0)
     for start, name in sfx_events:
         s = sfx(name)
         if s is None:
             continue
+        if name in ("bass", "herzschlag"):
+            s = s * ton.get("bass", 1.0)
         i = int(start * SR)
         track[i:i + len(s)] += s[:max(0, n - i)] * sfx_level
     for start, clip in voice_clips:

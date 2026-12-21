@@ -133,7 +133,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
             events.append((starts[i] + 0.1, "bass"))
         if i == len(scenes) - 2:
             events.append((starts[i] + 0.2, "herzschlag"))
-    track = A.mix(total, clips, events)
+    track = A.mix(total, clips, events, ton=LOOK.ton())
     wav = work / "mix.wav"
     A.write_wav(wav, track)
     wav_n = work / "mix_norm.wav"

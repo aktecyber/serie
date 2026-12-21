@@ -31,3 +31,39 @@ def load(path=None):
             v = d
         out[k] = min(max(v, lo), hi)
     return out
+
+
+MUSTER = {"orte_min": 5, "requisiten_min": 3, "posen_min": 4, "kameras_min": 3,
+          "einblendungen_min": 3, "menge_min": 1, "neue_orte_min": 2}
+TON = {"raumton": (1.0, 0.0, 2.0), "effekte": (1.0, 0.3, 1.6), "bass": (1.0, 0.0, 1.6)}
+
+
+def _section(name, path=None):
+    p = Path(path) if path else ROOT / "stil" / "stellschrauben.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8")).get(name, {})
+    except (OSError, ValueError):
+        return {}
+
+
+def muster(path=None):
+    raw, out = _section("muster", path), {}
+    for k, d in MUSTER.items():
+        e = raw.get(k) if isinstance(raw.get(k), dict) else {}
+        try:
+            v = int(e.get("wert", d))
+        except (TypeError, ValueError):
+            v = d
+        out[k] = min(max(v, int(e.get("min", 0))), int(e.get("max", 99)))
+    return out
+
+
+def ton(path=None):
+    raw, out = _section("ton", path), {}
+    for k, (d, lo, hi) in TON.items():
+        try:
+            v = float((raw.get(k) or {}).get("wert", d))
+        except (TypeError, ValueError):
+            v = d
+        out[k] = min(max(v, lo), hi)
+    return out
