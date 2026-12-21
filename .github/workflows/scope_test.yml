@@ -1,0 +1,36 @@
+name: Berechtigungen prüfen
+
+# Zeigt nur, welche Berechtigungen (Scopes) der gespeicherte YouTube-Zugang hat. Gibt keine Zugangsdaten aus.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scopes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Scopes und Analytics-Test
+        env:
+          CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          RT: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CH: ${{ secrets.YOUTUBE_EXPECTED_CHANNEL_ID }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          d = urllib.parse.urlencode({"client_id": os.environ["CID"], "client_secret": os.environ["CSEC"],
+                                      "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode()
+          r = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", d)))
+          print("Scopes:", r.get("scope"))
+          q = urllib.parse.urlencode({"ids": "channel==" + os.environ["CH"], "startDate": "2026-12-01",
+                                      "endDate": "2026-12-21", "metrics": "views"})
+          try:
+              urllib.request.urlopen(urllib.request.Request("https://youtubeanalytics.googleapis.com/v2/reports?" + q,
+                                     headers={"Authorization": "Bearer " + r["access_token"]}))
+              print("Analytics-API: OK")
+          except urllib.error.HTTPError as e:
+              print("Analytics-API: HTTP", e.code, json.loads(e.read()).get("error", {}).get("message", "")[:160])
+          PY
