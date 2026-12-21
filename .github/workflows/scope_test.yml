@@ -25,6 +25,11 @@ jobs:
                                       "refresh_token": os.environ["RT"], "grant_type": "refresh_token"}).encode()
           r = json.load(urllib.request.urlopen(urllib.request.Request("https://oauth2.googleapis.com/token", d)))
           print("Scopes:", r.get("scope"))
+          ch = json.load(urllib.request.urlopen(urllib.request.Request(
+              "https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true",
+              headers={"Authorization": "Bearer " + r["access_token"]})))
+          print("Kanaele des Zugangs:", [(i["id"], i["snippet"]["title"]) for i in ch.get("items", [])])
+          print("Erwarteter Kanal in Liste:", os.environ["CH"] in [i["id"] for i in ch.get("items", [])])
           q = urllib.parse.urlencode({"ids": "channel==" + os.environ["CH"], "startDate": "2026-12-01",
                                       "endDate": "2026-12-21", "metrics": "views"})
           try:
