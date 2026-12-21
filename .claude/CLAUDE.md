@@ -1,4 +1,4 @@
-# Pixel-Serie – Regeln für alle Agents
+# Nachtschicht 30 – Regeln für alle Agents
 
 ## Format
 - Hochformat 1080x1920, 30 fps, Folgen 60–180 Sekunden.

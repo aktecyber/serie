@@ -1,12 +1,32 @@
 # Story-Bibel
 
-Noch leer. Wird gefüllt, sobald Thema und Serienname feststehen.
+Einzige Quelle für Figuren und Regeln der Welt. Öffentlich: hier steht nur, was Zuschauer ohnehin erfahren. Geheimnisse der Handlung werden erst mit der jeweiligen Folge festgelegt und in `story/recap.md` nachgetragen.
 
-## Festlegen
-- Serienname:
-- Thema / Welt:
-- Hauptfigur (Name, Ziel, Schwäche):
-- Gegenspieler / Hindernis:
-- 3–5 Nebenfiguren:
-- Ton (z. B. ernst, witzig, spannend):
-- Ende der Serie (großer Bogen):
+## Serie
+- Serienname (Arbeitstitel): **Nachtschicht 30**
+- Sprache: Deutsch
+- Genre / Ton: Regeln-Horror, ernst und dicht, wenig Schockeffekt, viel Andeutung. Ich-Erzähler, kurze Sätze.
+- Format: 60–90 Sekunden je Folge (ca. 170–230 gesprochene Wörter), Fortsetzung durch Abstimmung im Kommentar.
+
+## Welt
+- Ort: das stillgelegte Wasserwerk Nordhang, abseits eines Dorfes. Außen Hof und Nebel, innen Schaltraum, Pumpenhalle, Rohrkeller, Schächte, Flur, Kantine, Funkbüro.
+- Zeitrahmen: 30 Nächte, jede Schicht von 22:00 bis 06:00 Uhr. Jede Folge ist eine Nacht (Zähler "NACHT 07/30" im Bild).
+- Grundregel der Welt: Jeden Abend liegt auf dem Schaltpult ein Zettel mit einer neuen Regel. Wer eine Regel bricht, spürt es in derselben Nacht.
+- Mika kann das Werk vor 06:00 Uhr nicht verlassen (die Tür lässt sich nicht öffnen).
+- Funk: Das Funkgerät ist der einzige Kontakt nach draußen und gehört zu Frau Brandt.
+- Abstimmung: Am Ende jeder Folge zwei Wege (A oder B). Der meistgelikte Kommentar entscheidet die nächste Nacht.
+
+## Figuren
+- **Mika** (Ich-Erzähler, Nachtwächter): nimmt die Stelle an, weil er Geld braucht. Ziel: alle 30 Nächte überstehen. Schwäche: Neugier, er will immer wissen, was hinter einer Tür ist.
+- **Frau Brandt** (Stimme im Funk, Leitstelle): ruhig, freundlich, sagt nie ganz die Wahrheit. Ziel unbekannt.
+- **Rohr 4** (Gegenspieler): etwas, das im Werk lebt. Wird nie ganz gezeigt, nur Umriss, Augenlicht oder Geräusch.
+- Weitere Figuren kommen nur nach Eintrag hier.
+
+## Erzählregeln
+- Jede Folge: Hook (höchstens 10 Wörter), Regel der Nacht, ein Ereignis, das sie testet, Cliffhanger, Abstimmung.
+- Rohr 4 wird nicht erklärt. Eine Regel wird nie zurückgenommen.
+- Folgen knüpfen an `story/recap.md` an. Die Abstimmung der letzten Folge wird umgesetzt, auch wenn sie schlecht für Mika ausgeht.
+- Keine Figuren, Orte oder Szenen aus fremden Serien, Spielen oder Geschichten. Keine echten Personen, Firmen oder Marken.
+
+## Ende der Serie
+Offen. Der große Bogen wird über die Abstimmungen und den Recap entwickelt.

@@ -8,9 +8,9 @@
   "scenes": [
     {
       "id": "s01",
-      "background": "bedroom_night",
-      "characters": [{"sprite": "hero", "x": 0.5, "anim": "idle"}],
-      "overlays": [{"type": "text", "text": "Etwas Wichtiges"}],
+      "background": "schaltraum",
+      "characters": [{"sprite": "mika", "x": 0.5, "anim": "idle"}],
+      "overlays": [{"type": "regel_karte", "nummer": 1, "text": "Antworte nie, wenn das Funkgerät deinen Namen sagt."}],
       "voice": "Gesprochener Satz in dieser Szene.",
       "sfx": ["ping"],
       "seconds": 5
@@ -26,7 +26,7 @@
 - Optional: `characters`, `overlays`, `sfx`.
 
 ## Overlay-Typen
-`text`, `scoreboard`, `chat`, `check`, `counter`, `popup`. Der Renderer implementiert sie nach und nach.
+`text`, `regel_karte`, `zaehler`, `funk`, `wahl_rad`. Der Renderer implementiert sie nach und nach (siehe `stil/stil.md`).
 
 ## Grenzen
 - Hook (`voice` der ersten Szene): höchstens 10 Wörter.

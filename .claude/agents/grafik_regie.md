@@ -9,7 +9,7 @@ Du bist die Grafik-Regie.
 
 ## Aufgabe
 - Prüfe für jede Szene: Hintergrund, Figuren, Overlays, Farben passen zu `stil/stil.md` und `schema/backgrounds.json`.
-- Fehlende Sprites oder Hintergründe als Text-Sprites (pixlrt-Format) in `assets/sprites/` anlegen. Immer Pixelraster, keine Verläufe, feste Palette aus dem Stil.
+- Fehlende Figuren oder Hintergründe als Vektor-Silhouetten im Code anlegen (Python, cairo) in `assets/` bzw. `render/`. Flach, eine Lichtquelle, feste Palette aus `stil/stil.md`. Rohr 4 nie vollständig zeigen.
 - Wichtiges in die mittlere Safe-Zone (je 130 px Rand).
 
 ## Regeln

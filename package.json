@@ -1,9 +1,6 @@
 {
-  "name": "pixel-serie",
+  "name": "nachtschicht-30",
   "private": true,
   "version": "0.1.0",
-  "description": "Pixel-Art-Story-Videoserie, Sprites als Code",
-  "dependencies": {
-    "pixlrt": "^0.1.0"
-  }
+  "description": "Regeln-Horror-Videoserie, Bilder per Code (Python: cairo, OpenCV)"
 }

@@ -1,4 +1,15 @@
 {
-  "_hinweis": "Platzhalter. Wird mit den echten Hintergruenden gefuellt, sobald sie gezeichnet sind.",
-  "backgrounds": ["bedroom_night", "street_day", "arena", "kitchen", "school_hall"]
+  "_hinweis": "Orte der Serie 'Nachtschicht 30' (Wasserwerk Nordhang). Nur diese Hintergruende sind erlaubt. Neue Orte zuerst in story/bible.md eintragen.",
+  "backgrounds": [
+    "hof_nebel",
+    "eingang_tor",
+    "flur",
+    "schaltraum",
+    "funkbuero",
+    "kantine",
+    "pumpenhalle",
+    "rohrkeller",
+    "schacht_oben",
+    "schacht_unten"
+  ]
 }
