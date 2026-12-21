@@ -1,0 +1,1 @@
+{"ok": true, "schritte": {"installation": "ok (espeak-ng erst nach apt-get update installierbar)", "stimme_kokoro": "ok", "render": "ok (89 s, 38,3 MB, 1080x1920)", "push": "ok (Dry-Run nach main)"}, "fehler": "", "dauer_s": 190}
