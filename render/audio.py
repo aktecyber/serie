@@ -20,17 +20,58 @@ def default_model():
     return os.environ.get("PIPER_MODEL", "assets/voice/de_DE-thorsten-high.onnx")
 
 
-def speak(text, out_wav, model=None, length_scale=1.08):
-    """Text -> WAV mit Piper. Gibt True zurück, wenn es geklappt hat."""
+_KOKORO = {}
+
+
+def _kokoro_speak(text, out_wav, speed):
+    """Kokoro-Deutsch (Thorsten-Feintuning, Apache-2.0/CC0). Laedt Modell beim ersten Aufruf."""
+    import numpy as np
+    import soundfile as sf
+    import torch
+    if "pipe" not in _KOKORO:
+        from huggingface_hub import hf_hub_download
+        from kokoro import KModel, KPipeline
+        repo = "Thorsten-Voice/Kokoro"
+        ep = os.environ.get("KOKORO_EPOCH", "")          # "" = Standard (Epoche 5), sonst z. B. "ep10"
+        wf = f"model_{ep}.pth" if ep else "model.pth"
+        vf = f"voices/thorsten_{ep}.pt" if ep else "voices/thorsten.pt"
+        cfg = hf_hub_download(repo, "config.json")
+        model = KModel(repo_id="hexgrad/Kokoro-82M", config=cfg,
+                       model=hf_hub_download(repo, wf)).eval()
+        pipe = KPipeline(lang_code="d", repo_id="hexgrad/Kokoro-82M", model=model)
+        g2p = pipe.g2p
+        pipe.g2p = lambda t: (lambda r: (r[0].replace("\u028f", "y"), r[1]))(g2p(t))
+        _KOKORO["pipe"] = pipe
+        _KOKORO["voice"] = torch.load(hf_hub_download(repo, vf), map_location="cpu", weights_only=True)
+    chunks = [a for _, _, a in _KOKORO["pipe"](text, voice=_KOKORO["voice"], speed=speed)]
+    sf.write(str(out_wav), np.concatenate(chunks), 24000)
+    return Path(out_wav).exists()
+
+
+def _piper_speak(text, out_wav, model, length_scale):
     model = model or default_model()
     if not Path(model).exists():
         return False
+    r = subprocess.run(
+        [sys.executable, "-m", "piper", "-m", model, "-f", str(out_wav),
+         "--length-scale", str(length_scale)],
+        input=text.encode("utf-8"), capture_output=True, timeout=300)
+    return r.returncode == 0 and Path(out_wav).exists()
+
+
+def speak(text, out_wav, model=None, length_scale=1.08):
+    """Text -> WAV. Engine per VOICE_ENGINE: kokoro (Standard) mit Rueckfall auf piper.
+    Gibt True zurueck, wenn es geklappt hat."""
+    engine = os.environ.get("VOICE_ENGINE", "kokoro")
+    speed = float(os.environ.get("VOICE_SPEED", "0.95"))
+    if engine == "kokoro":
+        try:
+            if _kokoro_speak(text, out_wav, speed):
+                return True
+        except Exception as e:
+            print("Kokoro nicht verfuegbar, Rueckfall auf Piper:", type(e).__name__)
     try:
-        r = subprocess.run(
-            [sys.executable, "-m", "piper", "-m", model, "-f", str(out_wav),
-             "--length-scale", str(length_scale)],
-            input=text.encode("utf-8"), capture_output=True, timeout=300)
-        return r.returncode == 0 and Path(out_wav).exists()
+        return _piper_speak(text, out_wav, model, length_scale)
     except Exception:
         return False
 

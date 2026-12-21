@@ -17,3 +17,9 @@ Nicht die Stimme des Kanalinhabers. Freie Stimme, ausdrücklich zur Nutzung frei
 - Piper klingt bei den Thorsten-Stimmen gut verständlich, aber teils flach. Vor der ersten Folge ein Probesatz mit Nachbearbeitung prüfen.
 - Falls die Stimme zu flach wirkt: `Thorsten-Voice/Kokoro` (deutsche Feinabstimmung) prüfen, aber erst nach Klärung der Lizenz.
 - Nur Stimmen verwenden, deren Nutzung ausdrücklich erlaubt ist. Keine geklonten Stimmen Dritter, keine Stimm-Referenzdateien im Repo.
+
+## Entscheidung (21.12.2026)
+- Hauptstimme: **Kokoro-Deutsch, Thorsten-Feintuning** (Apache-2.0, Datensatz CC0), CPU-tauglich. Tempo 0,95 (`VOICE_SPEED`), Epoche per `KOKORO_EPOCH` (Standard Epoche 5, Alternative `ep10`).
+- Rueckfall: Piper (Thorsten), wenn Kokoro nicht laedt. Umschalten mit `VOICE_ENGINE=piper`.
+- Beschreibung nennt: "Stimme: Thorsten-Voice (CC0), KI-generiert"; KI-Kennzeichnung beim Upload setzen.
+- Hoertest steht noch aus (Workflow "Stimmen-Test"); Auswahl ist eine Einschaetzung, kein Hoerbefund.
