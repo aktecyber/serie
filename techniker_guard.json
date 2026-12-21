@@ -1,0 +1,23 @@
+{
+  "_hinweis": "Leitplanken fuer den Techniker-Agenten. Nur der Nutzer aendert diese Datei.",
+  "allowed": [
+    "scripts/*",
+    "render/*",
+    "tests/*",
+    "technik/*",
+    "assets/*",
+    "docs/*",
+    "package.json",
+    "requirements.txt",
+    ".github/workflows/*"
+  ],
+  "protected": [
+    "scripts/upload*",
+    ".github/workflows/upload*",
+    "scripts/guard_check.py",
+    "techniker_guard.json",
+    ".claude/agents/techniker.md",
+    ".claude/agents/upload_freigabe.md",
+    ".claude/CLAUDE.md"
+  ]
+}
