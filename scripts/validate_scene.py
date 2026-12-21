@@ -77,8 +77,8 @@ def validate(path: Path) -> list[str]:
         if i == 0 and words(scene.get("voice", "")) > 10:
             errors.append(f"{sid}: Hook hat mehr als 10 Woerter")
 
-    if scenes and not 150 <= total_words <= 260:
-        errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 150-260")
+    if scenes and not 145 <= total_words <= 230:
+        errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 145-230")
     return errors
 
 

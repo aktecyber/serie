@@ -7,8 +7,8 @@
   },
   "sprechwoerter": {
     "wert": 157,
-    "min": 130,
-    "max": 260
+    "min": 145,
+    "max": 230
   },
   "regelkarte_spaetestens_sekunde": {
     "wert": 15,

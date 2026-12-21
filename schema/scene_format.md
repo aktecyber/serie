@@ -34,7 +34,7 @@ Der Zaehler "NACHT nn/100" kommt automatisch ueber das Folgenfeld `nacht`.
 
 ## Grenzen
 - Hook (`voice` der ersten Szene): höchstens 10 Wörter.
-- Gesamte Sprechtext: 150–260 Wörter (ca. 60–100 Sekunden).
+- Gesamte Sprechtext: 145–230 Wörter (ca. 80–130 Sekunden).
 
 # Optionale Szenenfelder (Renderer)
 - `tempo`: ruhig | normal | schnell (Schnittlaenge 3,0 / 2,4 / 1,5 s)
@@ -43,3 +43,10 @@ Der Zaehler "NACHT nn/100" kommt automatisch ueber das Folgenfeld `nacht`.
 - Folgenfeld `nacht`: Zaehler "NACHT nn/100" oben im Bild
 
 - `kamera`: weit | normal | nah | tief | schwenk (Zoom, Hoehe und Schwenk der Kamera in der Szene; sinnvoll wechseln)
+
+## Figuren, Posen, Requisiten (neu)
+- `characters`: `{"sprite": mika|brandt|dorf|menge|rohr4, "x": 0..1, "hoehe": 0.4..0.8, "blick": 1|-1, "pose": ..., "variante": ..., "n": ..., "breite": ...}`.
+- Posen (Mika, Brandt, Dorf): `steht, geht, rennt, hockt, zeigt, weicht, lauscht, zittert, greift`. Pro Szene passende Pose setzen, in aufeinanderfolgenden Szenen wechseln.
+- `menge`: Reihe von Dorf-Silhouetten, `n` (3-10), `breite`. `rohr4`: Umriss, wiegt sich.
+- `requisiten`: Liste `{"typ": funkgeraet|handy|zettel|tuer_spalt|leuchte, "x": 0..1, "hoch": Pixel ueber Boden}`, mit eigenem Leuchten.
+- Neue Orte: `dorf_strasse`, `mikas_zimmer`, `leitstelle`.

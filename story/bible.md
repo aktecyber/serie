@@ -6,10 +6,10 @@ Einzige Quelle für Figuren und Regeln der Welt. Öffentlich: hier steht nur, wa
 - Serienname (Arbeitstitel): **Nachtschicht 100**
 - Sprache: Deutsch
 - Genre / Ton: Regeln-Horror, ernst und dicht, wenig Schockeffekt, viel Andeutung. Ich-Erzähler, kurze Sätze.
-- Format: 60–90 Sekunden je Folge (ca. 170–230 gesprochene Wörter), Fortsetzung durch Abstimmung im Kommentar.
+- Format: 80–130 Sekunden je Folge (ca. 145–230 gesprochene Wörter), Fortsetzung durch Abstimmung im Kommentar.
 
 ## Welt
-- Ort: das stillgelegte Wasserwerk Nordhang, abseits eines Dorfes. Außen Hof und Nebel, innen Schaltraum, Pumpenhalle, Rohrkeller, Schächte, Flur, Kantine, Funkbüro.
+- Ort: das stillgelegte Wasserwerk Nordhang, abseits eines Dorfes. Außen Hof und Nebel, innen Schaltraum, Pumpenhalle, Rohrkeller, Schächte, Flur, Kantine, Funkbüro. Dazu Dorfstraße, Mikas Zimmer und die Leitstelle (nur Andeutung).
 - Zeitrahmen: 100 Nächte, jede Schicht von 22:00 bis 06:00 Uhr. Jede Folge ist eine Nacht (Zähler "NACHT 07/100" im Bild).
 - Grundregel der Welt: Jeden Abend liegt auf dem Schaltpult ein Zettel mit einer neuen Regel. Wer eine Regel bricht, spürt es in derselben Nacht.
 - Mika kann das Werk vor 06:00 Uhr nicht verlassen (die Tür lässt sich nicht öffnen).
@@ -20,6 +20,8 @@ Einzige Quelle für Figuren und Regeln der Welt. Öffentlich: hier steht nur, wa
 - **Mika** (Ich-Erzähler, Nachtwächter): nimmt die Stelle an, weil er Geld braucht. Ziel: alle 100 Nächte überstehen. Schwäche: Neugier, er will immer wissen, was hinter einer Tür ist.
 - **Frau Brandt** (Stimme im Funk, Leitstelle): ruhig, freundlich, sagt nie ganz die Wahrheit. Ziel unbekannt.
 - **Rohr 4** (Gegenspieler): etwas, das im Werk lebt. Wird nie ganz gezeigt, nur Umriss, Augenlicht oder Geräusch.
+- **Dorfbewohner** (stumme Silhouetten, auch als Menge): Leute aus dem Dorf unterhalb des Werks, tauchen als Schatten auf Straße und Hof auf. Sprechen nie.
+- Frau Brandt darf als Silhouette in der Leitstelle zu sehen sein (ohne Gesicht).
 - Weitere Figuren kommen nur nach Eintrag hier.
 
 ## Erzählregeln

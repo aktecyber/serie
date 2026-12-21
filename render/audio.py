@@ -170,7 +170,58 @@ def sfx(name):
         t = _t(1.6)
         f = 180 + 60 * np.sin(2 * np.pi * 3.2 * t) + 40 * np.sin(2 * np.pi * 7.1 * t)
         return (np.sign(np.sin(np.cumsum(2 * np.pi * f / SR))) * 0.18 * np.sin(np.pi * t / 1.6)).astype(np.float32)
+    if name == "tick":
+        t = _t(0.12)
+        return (np.sin(2 * np.pi * 1800 * t) * _env(t, 60) * 0.5).astype(np.float32)
+    if name == "ping":
+        t = _t(0.7)
+        return ((np.sin(2 * np.pi * 1320 * t) + 0.5 * np.sin(2 * np.pi * 1980 * t)) * _env(t, 7) * 0.35).astype(np.float32)
+    if name == "piep":
+        t = _t(0.5)
+        gate = ((t % 0.16) < 0.09).astype(np.float32)
+        return (np.sin(2 * np.pi * 980 * t) * gate * 0.3 * np.minimum(1, (0.5 - t) * 10)).astype(np.float32)
+    if name == "stempel":
+        t = _t(0.6)
+        return (np.sin(2 * np.pi * (140 - 60 * np.minimum(t, 0.2) * 5) * t) * _env(t, 14) * 0.9
+                + rng.standard_normal(len(t)) * 0.25 * _env(t, 45)).astype(np.float32)
+    if name == "bass":
+        t = _t(2.2)
+        return (np.sin(2 * np.pi * (48 - 10 * np.minimum(t, 1.0)) * t) * _env(t, 1.6) * 0.95).astype(np.float32)
+    if name == "riser":
+        t = _t(2.4)
+        n = np.convolve(rng.standard_normal(len(t)), np.ones(12) / 12, mode="same") * 4
+        f = 90 + 380 * (t / 2.4) ** 2
+        tone = np.sin(np.cumsum(2 * np.pi * f / SR))
+        return ((tone * 0.4 + n * 0.25) * (t / 2.4) ** 2).astype(np.float32)
+    if name == "herzschlag":
+        out = np.zeros(int(SR * 2.4), dtype=np.float32)
+        for k in range(3):
+            for off, amp in ((0.0, 1.0), (0.22, 0.7)):
+                t = _t(0.2)
+                hit = np.sin(2 * np.pi * 58 * t) * _env(t, 24) * amp
+                i = int(SR * (0.8 * k + off))
+                out[i:i + len(hit)] += hit
+        return out * 0.8
     return None
+
+
+OVERLAY_SFX = {"zahl": "tick", "nachricht": "ping", "funk_display": "piep", "regel_karte": "stempel", "funk": "rauschen"}
+
+
+def ambience(total, seed=5, drips=True):
+    """Raumton: Lueftungsbrummen mit Schwebung, zufaellige Tropfen, ferne Schlaege. Alles selbst erzeugt."""
+    rng = np.random.default_rng(seed)
+    t = _t(total + 1)
+    hum = (np.sin(2 * np.pi * 100 * t) * 0.5 + np.sin(2 * np.pi * 100.7 * t) * 0.5) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t))
+    track = (hum * 0.10).astype(np.float32)
+    if drips:
+        x = 2.0
+        while x < total:
+            s = sfx("tropfen") * rng.uniform(0.25, 0.5)
+            i = int(x * SR)
+            track[i:i + len(s)] += s[:max(0, len(track) - i)]
+            x += rng.uniform(3.5, 7.5)
+    return track
 
 
 def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_level=1.0):
@@ -178,6 +229,7 @@ def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_
     n = int(SR * total) + SR
     track = np.zeros(n, dtype=np.float32)
     track += drone(total + 1) * drone_level
+    track += ambience(total)[:n] * 1.0
     for start, name in sfx_events:
         s = sfx(name)
         if s is None:

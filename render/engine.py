@@ -122,6 +122,17 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
     for i, sc in enumerate(scenes):
         for k, name in enumerate(sc.get("sfx", [])):
             events.append((starts[i] + 0.4 + 0.7 * k, name))
+        if i > 0 and sc.get("background") != scenes[i - 1].get("background"):
+            events.append((starts[i] - 0.05, "whoosh"))
+        for ov in sc.get("overlays", []):
+            nm = A.OVERLAY_SFX.get(ov.get("type"))
+            if nm:
+                events.append((starts[i] + float(ov.get("start", 0.3)), nm))
+        if i == len(scenes) - 1 and starts[i] > 2.4:
+            events.append((starts[i] - 2.2, "riser"))
+            events.append((starts[i] + 0.1, "bass"))
+        if i == len(scenes) - 2:
+            events.append((starts[i] + 0.2, "herzschlag"))
     track = A.mix(total, clips, events)
     wav = work / "mix.wav"
     A.write_wav(wav, track)
