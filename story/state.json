@@ -1,6 +1,18 @@
 {
-  "last_episode": 0,
-  "open_decision": null,
-  "relationships": {},
-  "notes": []
+  "last_episode": 1,
+  "open_decision": {
+    "frage": "Was tut Mika?",
+    "A": "Er antwortet leise.",
+    "B": "Er schaltet das Funkgerät aus."
+  },
+  "relationships": {
+    "mika": "Nachtwächter im Wasserwerk Nordhang, erste Nacht",
+    "stimme_rohr4": "imitiert die Funkstellenstimme, kommt aus Rohr vier"
+  },
+  "versuche": {
+    "1": 1
+  },
+  "notes": [
+    "Folge 1 hochgeladen (Video-ID nXFHKWSuMRk), zunächst privat; Nutzer schaltet sie manuell frei."
+  ]
 }
