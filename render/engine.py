@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 from . import audio as A
-from . import backgrounds, figures
+from . import backgrounds, figures, props
 from . import overlays as O
 from .captions import CaptionTrack, words_timing
 from .draw import OH, OW, PH, PW
@@ -24,15 +24,17 @@ TAIL = 0.45          # Atempause nach dem Sprechen
 LEAD = 0.25          # Beginn der Sprache in der Szene
 
 
-def compose_plate(bg_name, characters):
-    """Hintergrund + Figuren (mit additiven Lichtkegeln) zu einer Bühne."""
+def compose_plate(bg_name, characters, key=None, prop_specs=None):
+    """Hintergrund + Figuren (mit additiven Lichtkegeln) zu einer Bühne. key = Phasen je Figur (Animation)."""
     img, floor = backgrounds.render_background(bg_name)
     bgra = np.ascontiguousarray(np.dstack([img, np.full(img.shape[:2], 255, np.uint8)]))
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, PW, PH, data=bgra, stride=PW * 4)
     ctx = cairo.Context(surf)
     ctx.set_antialias(cairo.ANTIALIAS_BEST)
-    for spec in characters or []:
-        figures.draw_character(ctx, spec, floor, PW)
+    for spec in prop_specs or []:
+        props.draw_prop(ctx, spec, floor, PW, q=(key[len(characters or [])] if key and len(key) > len(characters or []) else 0))
+    for i, spec in enumerate(characters or []):
+        figures.draw_character(ctx, spec, floor, PW, q=(key[i] if key else 0))
     surf.flush()
     plate = bgra[:, :, :3].copy()
     return plate, floor
@@ -144,7 +146,16 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
             if starts[i] >= total:
                 break
             chars = sc.get("characters", [])
-            plate, _ = compose_plate(sc["background"], chars)
+            plates = {}
+
+            def get_plate(tt, sc=sc, chars=chars, plates=plates):
+                key = figures.plate_key(chars, tt) + ((int(tt * 6) % 8,) if sc.get("requisiten") else ())
+                if key not in plates:
+                    if len(plates) >= 16:
+                        plates.pop(next(iter(plates)))
+                    plates[key] = compose_plate(sc["background"], chars, key, sc.get("requisiten"))[0]
+                return plates[key]
+
             fig_x = chars[0].get("x", 0.5) * PW if chars else None
             shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x, look["schnittlaenge_faktor"], sc.get("kamera", "normal"))
             if "_cta" in sc:
@@ -166,7 +177,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
                 sh = next((s for s in shots if s[0] <= t < s[1]), shots[-1])
                 u = (t - sh[0]) / max(sh[1] - sh[0], 1e-6)
                 z = sh[2] + (sh[3] - sh[2]) * u + look["zoom_ruck"] * math.exp(-(t - sh[0]) / 0.07)
-                frame = camera(plate, z, sh[4], sh[5])
+                frame = camera(get_plate(t), z, sh[4], sh[5])
                 frame = fx.apply(frame, frame_i, fps, flicker=flicker_value(frame_i, fps, sc.get("licht", "ruhig")),
                                  fog_amount=look["nebel"], grain_amount=look["korn"])
                 if zaehler is not None and "_cta" not in sc:

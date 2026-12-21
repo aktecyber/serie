@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 OVERLAYS = {"text", "regel_karte", "funk", "wahl_rad", "zahl", "funk_display", "nachricht"}
+PROPS = {"funkgeraet", "handy", "zettel", "tuer_spalt", "leuchte"}
+POSEN = {"steht", "geht", "rennt", "hockt", "zeigt", "weicht", "lauscht", "zittert", "greift"}
+FIGUREN = {"mika", "brandt", "dorf", "menge", "rohr4"}
 KAMERAS = {"weit", "normal", "nah", "tief", "schwenk"}
 
 
@@ -60,6 +63,14 @@ def validate(path: Path) -> list[str]:
         for ov in scene.get("overlays", []) or []:
             if ov.get("type") not in OVERLAYS:
                 errors.append(f"{sid}: Overlay-Typ '{ov.get('type')}' unbekannt")
+        for ch in scene.get("characters", []) or []:
+            if ch.get("sprite") not in FIGUREN:
+                errors.append(f"{sid}: Figur '{ch.get('sprite')}' unbekannt")
+            if ch.get("pose", "steht") not in POSEN:
+                errors.append(f"{sid}: Pose '{ch.get('pose')}' unbekannt")
+        for pr in scene.get("requisiten", []) or []:
+            if pr.get("typ") not in PROPS:
+                errors.append(f"{sid}: Requisit '{pr.get('typ')}' unbekannt")
         if scene.get("kamera", "normal") not in KAMERAS:
             errors.append(f"{sid}: kamera '{scene.get('kamera')}' unbekannt")
         total_words += words(scene.get("voice", ""))

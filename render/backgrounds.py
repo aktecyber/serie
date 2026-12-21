@@ -1,4 +1,4 @@
-"""Die zehn Orte der Serie als Code-Zeichnungen (flache Silhouetten, eine Lichtquelle)."""
+"""Die dreizehn Orte der Serie als Code-Zeichnungen (flache Silhouetten, eine Lichtquelle)."""
 import math
 import random
 
@@ -269,11 +269,84 @@ def schacht_unten(c):
     return 1900
 
 
+def dorf_strasse(c):
+    """Strasse im Dorf unterhalb des Werks: Laternen, Fachwerkhaeuser, Nebel."""
+    _sky(c, 1500, "#05080F", "#15233B")
+    glow(c, 260, 380, 240, P.ICE, 0.22)
+    ellipse(c, 260, 380, 56, 56, "#C9D4E8", 0.35)
+    for i, (x, w, h) in enumerate([(0, 340, 980), (330, 300, 820), (640, 380, 1060), (1010, 320, 900)]):
+        rect(c, x, 1620 - h, w, h, "#070C16")
+        poly(c, [(x - 20, 1620 - h), (x + w / 2, 1620 - h - 150), (x + w + 20, 1620 - h)], "#05080F")
+        for fy in range(1620 - h + 120, 1500, 230):
+            lit = (i + fy // 230) % 3 == 0
+            rect(c, x + 60, fy, 70, 100, P.LIGHT if lit else "#0F1829", 0.85 if lit else 1.0)
+            if lit:
+                glow(c, x + 95, fy + 50, 150, P.LIGHT, 0.25)
+            rect(c, x + w - 150, fy, 70, 100, "#0F1829")
+    _ground(c, 1620, "#0B1220", "#03060C")
+    for x in (230, 780):                                    # Laternen
+        rect(c, x, 1000, 14, 700, "#03060C")
+        rect(c, x - 40, 990, 94, 16, "#03060C")
+        _lamp(c, x + 7, 1012, 420, 0.6)
+        ellipse(c, x + 7, 1740, 260, 40, P.LIGHT, 0.12)
+    fogband(c, 1450, 260, 0.16)
+    fogband(c, 1700, 280, 0.12)
+    return 1780
+
+
+def mikas_zimmer(c):
+    """Mikas Zimmer: Bett, Fenster, Schreibtisch mit Handy-Licht."""
+    vgrad(c, 0, 0, PW, PH, "#101A2C", "#05080F")
+    rect(c, 760, 480, 400, 520, "#05080F")                  # Fenster
+    rect(c, 955, 480, 10, 520, "#101A2C")
+    rect(c, 760, 730, 400, 10, "#101A2C")
+    glow(c, 960, 740, 280, P.ICE, 0.14)
+    rect(c, 50, 1330, 560, 360, "#070C16")                  # Bett
+    rect(c, 50, 1270, 560, 90, "#0D1626")
+    ellipse(c, 150, 1270, 100, 50, "#16233A")
+    rect(c, 800, 1360, 440, 38, "#03060C")                  # Schreibtisch
+    rect(c, 820, 1398, 26, 330, "#03060C")
+    rect(c, 1190, 1398, 26, 330, "#03060C")
+    rect(c, 1000, 1330, 120, 30, "#0F2038")                 # Handy
+    glow(c, 1060, 1330, 260, P.ICE, 0.4)
+    rect(c, 300, 560, 220, 300, "#0A1220")                  # Poster-Flaeche
+    rect(c, 320, 580, 180, 260, "#111C30")
+    _lamp(c, 330, 420, 360, 0.35)
+    _ground(c, 1700, "#0A101C", "#03060C")
+    fogband(c, 1600, 260, 0.08)
+    return 1790
+
+
+def leitstelle(c):
+    """Leitstelle (nur Andeutung): Monitorwand, Funkpult, kaltes Licht."""
+    vgrad(c, 0, 0, PW, PH, "#0B1424", "#05080F")
+    for r in range(3):
+        for k in range(4):
+            x, y = 90 + k * 290, 430 + r * 250
+            rect(c, x, y, 250, 200, "#03060C")
+            rect(c, x + 10, y + 10, 230, 180, "#0F2038")
+            for l in range(5):
+                rect(c, x + 24, y + 28 + l * 30, 60 + (r * 40 + k * 70 + l * 53) % 130, 6, P.ICE, 0.7)
+            glow(c, x + 125, y + 100, 220, P.ICE, 0.18)
+    rect(c, 60, 1400, 1180, 380, "#03060C")                 # Funkpult
+    poly(c, [(60, 1400), (1240, 1400), (1190, 1350), (110, 1350)], "#080D18")
+    rng = random.Random(11)
+    for i in range(40):
+        x = 110 + i * 27
+        rect(c, x, 1430 + rng.randint(0, 2) * 28, 12, 12, rng.choice([P.ICE, P.LIGHT, P.DANGER]), 0.9)
+    rect(c, 900, 1280, 12, 150, "#03060C")                  # Mikrofon
+    ellipse(c, 906, 1270, 36, 20, "#03060C")
+    _ground(c, 1780, "#0A101C", "#03060C")
+    fogband(c, 1620, 260, 0.08)
+    return 1830
+
+
 REGISTRY = {
     "hof_nebel": hof_nebel, "eingang_tor": eingang_tor, "flur": flur,
     "schaltraum": schaltraum, "funkbuero": funkbuero, "kantine": kantine,
     "pumpenhalle": pumpenhalle, "rohrkeller": rohrkeller,
     "schacht_oben": schacht_oben, "schacht_unten": schacht_unten,
+    "dorf_strasse": dorf_strasse, "mikas_zimmer": mikas_zimmer, "leitstelle": leitstelle,
 }
 
 _cache = {}
