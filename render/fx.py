@@ -26,7 +26,7 @@ class Fx:
         # Filmkorn (8 Bilder, positiv, klein)
         self.grain = [rng.integers(0, 9, (sh, sw), dtype=np.uint8) for _ in range(8)]
 
-    def apply(self, frame, i, fps=30, flicker=1.0, fog_speed=0.8, fog_amount=1.0):
+    def apply(self, frame, i, fps=30, flicker=1.0, fog_speed=0.8, fog_amount=1.0, grain_amount=1.0):
         # Flackern (Helligkeit)
         if abs(flicker - 1.0) > 0.002:
             frame = cv2.convertScaleAbs(frame, alpha=flicker, beta=0)
@@ -39,6 +39,8 @@ class Fx:
         frame = cv2.add(frame, fog)
         # Korn
         g = cv2.resize(self.grain[(i // 2) % 8], (OW, OH), interpolation=cv2.INTER_NEAREST)
+        if grain_amount != 1.0:
+            g = cv2.convertScaleAbs(g, alpha=grain_amount)
         frame = cv2.add(frame, cv2.merge([g, g, g]))
         # Vignette
         return cv2.multiply(frame, self.vig, scale=1 / 255.0)

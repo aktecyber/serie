@@ -53,11 +53,11 @@ class CaptionTrack:
         self.groups = groups(words)
 
     @classmethod
-    def _sprite(cls, labels, cur):
-        key = (tuple(labels), cur)
+    def _sprite(cls, labels, cur, max_size=124):
+        key = (tuple(labels), cur, max_size)
         if key in cls._cache:
             return cls._cache[key]
-        size = 124
+        size = max_size
         while size > 64:
             width = T.measure(" ".join(labels), size) + 2 * 14
             if width <= MAX_W:
@@ -69,7 +69,7 @@ class CaptionTrack:
         cls._cache[key] = spr
         return spr
 
-    def draw(self, frame, t, y=1280):
+    def draw(self, frame, t, y=1280, max_size=124):
         for g in self.groups:
             if g[0][1] - 0.02 <= t < g[-1][2]:
                 cur = 0
@@ -80,7 +80,7 @@ class CaptionTrack:
                 else:
                     cur = len(g) - 1
                 labels = [w.upper() for w, _, _ in g]
-                spr = self._sprite(labels, cur)
+                spr = self._sprite(labels, cur, max_size)
                 k = ease_out_back((t - g[cur][1]) / 0.12)
                 spr = _scaled(spr, 0.9 + 0.1 * k)
                 h, w = spr.shape[:2]

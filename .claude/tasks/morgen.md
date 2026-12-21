@@ -26,13 +26,17 @@ Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **n
 Lies zusaetzlich `data/analytics.json`, `stil/stellschrauben.json` und `data/verlauf.json`.
 1. Trage in `data/verlauf.json` beim Eintrag der letzten Fassung das `ergebnis` ein: Aufrufe, Likes, Kommentare, und falls `analytics.available`: `averageViewPercentage`, `averageViewDuration`, `retention` (bei_10, bei_25, bei_50, bei_75, groesster_einbruch_bei). Fehlen Analytics (YouTube liefert sie oft erst nach 1-2 Tagen), schreibe nur die Aufrufe und vermerke "ohne Analytics".
 2. Pruefe die `hypothese` des letzten Eintrags, falls sie eine hatte: Hat sich die Zielzahl gegenueber dem Vorgaenger verbessert, behalte die Schraube. Sonst stelle sie in `stellschrauben.json` auf den alten Wert zurueck. Schreibe das Urteil in `ergebnis.urteil`.
-3. Waehle fuer die naechste Fassung oder Folge **genau eine** Schraube (nie mehrere), nach der schwaechsten Zahl:
+3. Waehle fuer die naechste Fassung oder Folge **genau eine** Schraube oder Code-Aenderung (nie mehrere), nach der schwaechsten Zahl:
    - `retention.bei_10` unter 0.7: Hook kuerzer (`hook_max_woerter`) oder `regelkarte_spaetestens_sekunde` frueher.
    - Einbruch zwischen 0.25 und 0.6 der Laufzeit: `szenenzahl` runter oder `sprechwoerter` runter.
    - `averageViewPercentage` unter 40: `sprechwoerter` runter.
    - Viele Aufrufe, aber wenige Kommentare (unter 1 % der Aufrufe): `cliffhanger` wechseln oder Abstimmungsfrage zuspitzen.
    - Wenige Aufrufe trotz guter Bindung (bei_10 ueber 0.8): `titelmuster` wechseln.
-   Ohne Analytics: drehe nur `titelmuster`. Ein Wert muss in `min`/`max` bzw. `optionen` bleiben.
+   - Abfall schon in den ersten Sekunden trotz gutem Hook: `untertitel_groesse` hoeher oder `untertitel_y` weiter nach oben (Look-Schrauben).
+   - Abspringen in ruhigen Szenen: `look.schnittlaenge_faktor` runter (z. B. 1.0 -> 0.8) oder `look.zoom_ruck` hoeher.
+   - Bild wirkt zu matt oder zu dunkel (viele Zuschauer, aber kurze Sehdauer ohne Einbruchstelle): `look.nebel` oder `look.korn` runter.
+   - Technik/Optik jenseits der Schrauben: Zeigt die Analyse eine Schwaeche, die keine Schraube abdeckt (z. B. fehlendes Bildelement wie eine Anzeige am Funkgeraet, andere Kameraart), darfst du als Techniker den Code in `render/*` aendern, in den Grenzen von `techniker_guard.json`. Das zaehlt als die eine Aenderung dieser Folge. Danach muessen `python3 -m unittest discover -s tests` und die 3-Standbilder-Pruefung bestehen, sonst Aenderung zuruecknehmen. Ideen dazu: `stil/referenz_notizen.md`.
+   Ohne Analytics: drehe nur `titelmuster`. Ein Wert muss in `min`/`max` bzw. `optionen` bleiben. Look-Schrauben stehen im Abschnitt `look` von `stil/stellschrauben.json`.
 4. Schreibe den neuen Wert in `stil/stellschrauben.json` und lege in `data/verlauf.json` den Eintrag fuer die kommende Fassung an (Stellschrauben komplett, `geaendert`: Name der Schraube und alter/neuer Wert, `hypothese`: ein Satz mit Zielzahl, `ergebnis`: null).
 5. Schreibe `feedback/latest.md` (max. 15 Zeilen): Zahlen, Urteil ueber die letzte Hypothese, die gedrehte Schraube. Keine Namen, keine Kommentartexte.
 

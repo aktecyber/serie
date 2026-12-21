@@ -36,5 +36,38 @@
       "entdeckung",
       "verschwinden"
     ]
+  },
+  "look": {
+    "_hinweis": "Optik/Technik. Der Renderer liest nur diesen Abschnitt (render/look.py). Standardwerte = bisheriges Aussehen.",
+    "untertitel_y": {
+      "wert": 0.667,
+      "min": 0.4,
+      "max": 0.85
+    },
+    "untertitel_groesse": {
+      "wert": 124,
+      "min": 64,
+      "max": 150
+    },
+    "schnittlaenge_faktor": {
+      "wert": 1.0,
+      "min": 0.6,
+      "max": 1.5
+    },
+    "zoom_ruck": {
+      "wert": 0.05,
+      "min": 0.0,
+      "max": 0.12
+    },
+    "nebel": {
+      "wert": 1.0,
+      "min": 0.0,
+      "max": 1.6
+    },
+    "korn": {
+      "wert": 1.0,
+      "min": 0.0,
+      "max": 2.0
+    }
   }
 }

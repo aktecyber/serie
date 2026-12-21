@@ -17,6 +17,7 @@ from . import overlays as O
 from .captions import CaptionTrack, words_timing
 from .draw import OH, OW, PH, PW
 from .fx import Fx, flicker_value
+from . import look as LOOK
 
 SHOT_LEN = {"ruhig": 3.0, "normal": 2.4, "schnell": 1.5}
 TAIL = 0.45          # Atempause nach dem Sprechen
@@ -37,8 +38,8 @@ def compose_plate(bg_name, characters):
     return plate, floor
 
 
-def shots_for(scene_id, dur, tempo, fig_x):
-    seg = SHOT_LEN.get(tempo, SHOT_LEN["normal"])
+def shots_for(scene_id, dur, tempo, fig_x, faktor=1.0):
+    seg = SHOT_LEN.get(tempo, SHOT_LEN["normal"]) * faktor
     n = max(1, int(round(dur / seg)))
     rng = random.Random(zlib.crc32(scene_id.encode()))
     shots = []
@@ -117,6 +118,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
         wav = wav_n
 
     # 3) Video: Bilder an ffmpeg schicken
+    look = LOOK.load()
     fx = Fx()
     nacht = ep.get("nacht")
     zaehler = O.Zaehler(nacht["nr"], nacht.get("von", 100)) if nacht else None
@@ -134,7 +136,7 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
             chars = sc.get("characters", [])
             plate, _ = compose_plate(sc["background"], chars)
             fig_x = chars[0].get("x", 0.5) * PW if chars else None
-            shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x)
+            shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x, look["schnittlaenge_faktor"])
             if "_cta" in sc:
                 overs = [O.Cta(sc["_cta"]["question"], sc["_cta"]["options"])]
                 caps = None
@@ -153,15 +155,16 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
                 t = f / fps
                 sh = next((s for s in shots if s[0] <= t < s[1]), shots[-1])
                 u = (t - sh[0]) / max(sh[1] - sh[0], 1e-6)
-                z = sh[2] + (sh[3] - sh[2]) * u + 0.05 * math.exp(-(t - sh[0]) / 0.07)
+                z = sh[2] + (sh[3] - sh[2]) * u + look["zoom_ruck"] * math.exp(-(t - sh[0]) / 0.07)
                 frame = camera(plate, z, sh[4], sh[5])
-                frame = fx.apply(frame, frame_i, fps, flicker=flicker_value(frame_i, fps, sc.get("licht", "ruhig")))
+                frame = fx.apply(frame, frame_i, fps, flicker=flicker_value(frame_i, fps, sc.get("licht", "ruhig")),
+                                 fog_amount=look["nebel"], grain_amount=look["korn"])
                 if zaehler is not None and "_cta" not in sc:
                     zaehler.draw(frame, t, durations[i])
                 for o in overs:
                     o.draw(frame, t, durations[i])
                 if caps is not None:
-                    caps.draw(frame, t)
+                    caps.draw(frame, t, int(OH * look["untertitel_y"]), int(look["untertitel_groesse"]))
                 proc.stdin.write(frame.tobytes())
                 frame_i += 1
     finally:

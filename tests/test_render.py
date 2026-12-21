@@ -26,6 +26,24 @@ class RenderTests(unittest.TestCase):
                                    "-of", "csv=p=0", out], capture_output=True, text=True).stdout
             self.assertIn("1080,1920", info)
 
+    def test_look_defaults_and_clamp(self):
+        from render import look
+        d = look.load("/nonexistent.json")
+        self.assertEqual(d["untertitel_y"], 0.667)
+        with tempfile.TemporaryDirectory() as t:
+            f = os.path.join(t, "s.json")
+            json.dump({"look": {"zoom_ruck": {"wert": 9}, "nebel": {"wert": "x"}}}, open(f, "w"))
+            d = look.load(f)
+        self.assertEqual(d["zoom_ruck"], 0.12)      # auf max begrenzt
+        self.assertEqual(d["nebel"], 1.0)           # ungueltig -> Standard
+
+    def test_caption_position_changes_frame(self):
+        import numpy as np
+        words = captions.words_timing("Test", 0, 2)
+        a = np.zeros((1920, 1080, 3), np.uint8); b = a.copy()
+        captions.CaptionTrack(words).draw(a, 1.0, 1280, 124)
+        captions.CaptionTrack(words).draw(b, 1.0, 900, 124)
+        self.assertFalse((a == b).all())
 
 if __name__ == "__main__":
     unittest.main()
