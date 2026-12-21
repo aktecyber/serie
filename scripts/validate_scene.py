@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Prueft ein Folgen-JSON gegen schema/scene_format.md. Ohne Abhaengigkeiten.
+
+Aufruf: python3 scripts/validate_scene.py story/episodes/EP01.json
+Exit-Code 0 = ok, 1 = Fehler.
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def words(text: str) -> int:
+    return len(text.split())
+
+
+def validate(path: Path) -> list[str]:
+    errors: list[str] = []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"Datei nicht lesbar: {exc}"]
+
+    allowed = set(
+        json.loads((ROOT / "schema" / "backgrounds.json").read_text(encoding="utf-8"))["backgrounds"]
+    )
+
+    for key in ("series", "episode", "title", "scenes", "cta"):
+        if key not in data:
+            errors.append(f"Folge: Feld '{key}' fehlt")
+    scenes = data.get("scenes", [])
+    if not isinstance(scenes, list) or len(scenes) < 6:
+        errors.append("Folge: mindestens 6 Szenen noetig")
+        scenes = scenes if isinstance(scenes, list) else []
+
+    options = data.get("cta", {}).get("options", []) if isinstance(data.get("cta"), dict) else []
+    if len(options) != 2:
+        errors.append("cta: genau 2 Optionen noetig")
+
+    seen: set[str] = set()
+    total_words = 0
+    for i, scene in enumerate(scenes):
+        sid = scene.get("id", f"#{i + 1}")
+        if sid in seen:
+            errors.append(f"{sid}: id doppelt")
+        seen.add(sid)
+        for key in ("background", "voice", "seconds"):
+            if key not in scene:
+                errors.append(f"{sid}: Feld '{key}' fehlt")
+        if scene.get("background") not in allowed:
+            errors.append(f"{sid}: Hintergrund '{scene.get('background')}' nicht erlaubt")
+        secs = scene.get("seconds")
+        if not isinstance(secs, (int, float)) or not 2 <= secs <= 20:
+            errors.append(f"{sid}: seconds muss 2-20 sein")
+        total_words += words(scene.get("voice", ""))
+        if i == 0 and words(scene.get("voice", "")) > 10:
+            errors.append(f"{sid}: Hook hat mehr als 10 Woerter")
+
+    if scenes and not 150 <= total_words <= 450:
+        errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 150-450")
+    return errors
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("Aufruf: validate_scene.py <folge.json>")
+        return 1
+    errors = validate(Path(sys.argv[1]))
+    if errors:
+        print("FEHLER:")
+        for e in errors:
+            print(" -", e)
+        return 1
+    print("OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

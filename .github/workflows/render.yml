@@ -1,0 +1,24 @@
+name: Folge rendern (Skelett)
+
+# Nur manuell startbar. Kein Zeitplan, kein Upload.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Folgendatei, z. B. story/episodes/EP01.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Folgen-JSON pruefen
+        run: python3 scripts/validate_scene.py "${{ inputs.episode }}"
+      # Renderer, Stimme, Untertitel und Sound folgen, sobald die Engine steht.
