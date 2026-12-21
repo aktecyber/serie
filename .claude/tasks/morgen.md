@@ -7,7 +7,7 @@ Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **n
 ## 0. Vorbereiten
 1. Repo `aktecyber/serie` sicherstellen (falls nicht vorhanden: add_repo mit access "push", dann klonen). `git pull --rebase origin main`.
 2. Abhaengigkeiten, falls fehlend:
-   `apt-get install -y -qq espeak-ng ffmpeg libcairo2`
+   `apt-get update -qq && apt-get install -y -qq espeak-ng ffmpeg libcairo2`
    `pip install --break-system-packages -q cairocffi opencv-python-headless numpy Pillow soundfile huggingface_hub requests`
    `pip install --break-system-packages -q torch --index-url https://download.pytorch.org/whl/cpu`
    `pip install --break-system-packages -q "git+https://github.com/semidark/misaki.git@6d252a2e02f3b030f22f56686f1a73786c16ffc8" "git+https://github.com/semidark/kokoro.git"`
