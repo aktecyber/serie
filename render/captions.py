@@ -12,6 +12,7 @@ WARN = {"NIE", "NIEMALS", "NICHT", "KEIN", "KEINE", "STOPP", "RENN", "LAUF"}
 
 def words_timing(text, t0, t1):
     """Verteilt die Wörter nach Länge (plus Pausen bei Satzzeichen) auf [t0, t1]."""
+    text = text.replace("|", " ")       # "|" = Sprechpause, kein Wort
     words = text.split()
     if not words:
         return []

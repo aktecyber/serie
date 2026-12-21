@@ -1,7 +1,7 @@
 # Nachtschicht 30 – Regeln für alle Agents
 
 ## Format
-- Hochformat 1080x1920, 30 fps, Folgen 60–180 Sekunden.
+- Hochformat 1080x1920, 30 fps, Folgen 60–100 Sekunden.
 - Wortweise Untertitel, höchstens 3 Wörter gleichzeitig, aktuelles Wort farbig.
 - Wichtiges liegt in der mittleren Safe-Zone (je 130 px Rand links und rechts).
 - Jede Folge endet mit einem Cliffhanger und einer Abstimmungsfrage (Option A oder B per Kommentar).

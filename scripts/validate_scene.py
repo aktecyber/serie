@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def words(text: str) -> int:
-    return len(text.split())
+    return len(text.replace("|", " ").split())
 
 
 def validate(path: Path) -> list[str]:
@@ -57,8 +57,8 @@ def validate(path: Path) -> list[str]:
         if i == 0 and words(scene.get("voice", "")) > 10:
             errors.append(f"{sid}: Hook hat mehr als 10 Woerter")
 
-    if scenes and not 150 <= total_words <= 450:
-        errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 150-450")
+    if scenes and not 150 <= total_words <= 260:
+        errors.append(f"Sprechtext hat {total_words} Woerter, erlaubt sind 150-260")
     return errors
 
 

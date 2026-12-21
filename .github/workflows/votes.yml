@@ -1,0 +1,26 @@
+name: Abstimmung auswerten
+
+# Holt die Kommentare der letzten Folge, wertet A/B aus und legt votes/latest.json ab (ca. 20 Sekunden).
+on:
+  schedule:
+    - cron: "40 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auswerten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Auswerten
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          VID=$(python3 -c "import json;print(json.load(open('votes/published.json')).get('video_id') or '')")
+          if [ -z "$VID" ]; then echo "Noch keine Folge online."; exit 0; fi
+          python3 scripts/fetch_comments.py --video-id "$VID" --options "A,B" --out votes/latest.json
+          git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
+          git add votes/latest.json && (git diff --cached --quiet || git commit -m "Abstimmung ausgewertet" && git push origin main)

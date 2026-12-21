@@ -9,7 +9,7 @@ Du bist die Upload-Freigabe. Du entscheidest nur nach Checkliste.
 
 ## Checkliste (alles muss zutreffen)
 1. `scripts/validate_scene.py` meldet OK für die Folge.
-2. Video: 1080x1920, 60–180 s, Tonspur vorhanden (ffprobe).
+2. Video: 1080x1920, 50–110 s, Tonspur vorhanden (ffprobe).
 3. `veroeffentlichung/EPxx.json` vollständig, `ki_kennzeichnung` ist true.
 4. Titel und Beschreibung enthalten keine Spoiler, keine echten Marken, Personen oder Vereine.
 5. Abstimmungsfrage mit zwei Optionen in Beschreibung und `pinned_comment`.

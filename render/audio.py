@@ -43,8 +43,20 @@ def _kokoro_speak(text, out_wav, speed):
         pipe.g2p = lambda t: (lambda r: (r[0].replace("\u028f", "y"), r[1]))(g2p(t))
         _KOKORO["pipe"] = pipe
         _KOKORO["voice"] = torch.load(hf_hub_download(repo, vf), map_location="cpu", weights_only=True)
-    chunks = [a for _, _, a in _KOKORO["pipe"](text, voice=_KOKORO["voice"], speed=speed)]
-    sf.write(str(out_wav), np.concatenate(chunks), 24000)
+    import re
+    parts = [x.strip() for x in re.split(r"(?<=[.!?\u2026])\s+|\s*\|\s*", text) if x.strip()]
+    marks = re.findall(r"(?<=[.!?\u2026])\s+|\s*\|\s*", text)
+    out = []
+    for k, sent in enumerate(parts):
+        last = k == len(parts) - 1
+        sp = speed * (0.93 if last else (0.97 if sent.endswith("?") else 1.0))   # Schlusssatz ruhiger
+        a = np.concatenate([x for _, _, x in _KOKORO["pipe"](sent, voice=_KOKORO["voice"], speed=sp)])
+        out.append(a)
+        if not last:
+            m = marks[k] if k < len(marks) else " "
+            gap = 0.75 if "|" in m else (0.50 if sent.endswith(("\u2026", "...", ":")) else 0.30)
+            out.append(np.zeros(int(24000 * gap), dtype=a.dtype))
+    sf.write(str(out_wav), np.concatenate(out), 24000)
     return Path(out_wav).exists()
 
 
@@ -179,3 +191,21 @@ def mix(total, voice_clips, sfx_events, drone_level=0.12, sfx_level=0.45, voice_
     if peak > 0.98:
         track = track / peak * 0.98
     return track[:int(SR * total)]
+
+
+def normalize(in_wav, out_wav, target=-13.0, tp=-2.5):
+    """Zwei-Pass-Lautheitsnormalisierung (EBU R128) fuer exakte Ziel-Lautheit."""
+    import json, re
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(in_wav), "-af",
+                        f"loudnorm=I={target}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S)
+    if not m:
+        return False
+    d = json.loads(m.group(0))
+    af = (f"loudnorm=I={target}:TP={tp}:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}"
+          f":measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}"
+          f":offset={d['target_offset']}:linear=true,alimiter=limit=0.84:level=disabled")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(in_wav), "-af", af,
+                        "-ar", str(SR), "-ac", "1", str(out_wav)], capture_output=True)
+    return r.returncode == 0

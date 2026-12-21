@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Produktion einer Folge in einem Schritt: pruefen, rendern, Video an den Upload uebergeben.
+
+  python3 scripts/produce.py story/episodes/EP01.json veroeffentlichung/EP01.json [--no-push]
+
+- prueft die Folge (scripts/validate_scene.py) und die Veroeffentlichungsdaten
+- rendert nach out/EPxx.mp4 (Stimme Kokoro, Lautheit, Groessenlimit-Pruefung)
+- legt Video + meta.json auf den Branch "upload" (loest den Upload-Workflow aus), ausser --no-push
+Gibt keinen Sprechtext aus (das Repo ist oeffentlich, Spoiler-Schutz).
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+MAX_MB = 60
+
+
+def run(cmd, cwd=ROOT, check=True):
+    r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise SystemExit(f"Fehler bei {' '.join(cmd[:3])}: {r.stderr.strip()[:300]}")
+    return r
+
+
+def probe(path):
+    r = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration",
+             "-of", "json", str(path)])
+    return json.loads(r.stdout)["streams"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode")
+    ap.add_argument("meta")
+    ap.add_argument("--no-push", action="store_true")
+    a = ap.parse_args()
+    ep_path, meta_path = ROOT / a.episode, ROOT / a.meta
+    ep = json.loads(ep_path.read_text(encoding="utf-8"))
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+
+    for k in ("titel", "beschreibung"):
+        if not str(meta.get(k, "")).strip():
+            raise SystemExit(f"Veroeffentlichungsdaten: Feld '{k}' fehlt")
+    if "KI" not in meta["beschreibung"]:
+        raise SystemExit("Beschreibung muss die KI-Kennzeichnung nennen")
+
+    run([sys.executable, "scripts/validate_scene.py", a.episode])
+    out = ROOT / "out" / f"EP{int(ep['episode']):02d}.mp4"
+    out.parent.mkdir(exist_ok=True)
+    r = subprocess.run([sys.executable, "scripts/render_episode.py", a.episode, "--out", str(out)], cwd=ROOT)
+    if r.returncode != 0 or not out.exists():
+        raise SystemExit("Rendern fehlgeschlagen")
+
+    st = probe(out)
+    v = next(s for s in st if s["codec_type"] == "video")
+    dur = float(v.get("duration", 0))
+    if (v["width"], v["height"]) != (1080, 1920) or not any(s["codec_type"] == "audio" for s in st):
+        raise SystemExit("Video hat falsches Format oder keinen Ton")
+    mb = out.stat().st_size / 1e6
+    if mb > MAX_MB:
+        raise SystemExit(f"Video zu gross ({mb:.0f} MB)")
+    print(f"Video ok: {dur:.0f} s, {mb:.1f} MB")
+
+    cta = ep.get("cta", {})
+    meta_out = {"episode": ep["episode"], "titel": meta["titel"], "beschreibung": meta["beschreibung"],
+                "tags": meta.get("tags", []), "kommentar": meta.get("kommentar", ""),
+                "publish_at": meta.get("publish_at"), "options": ["A", "B"]}
+    if a.no_push:
+        print("--no-push: Uebergabe uebersprungen")
+        return
+    tmp = Path(tempfile.mkdtemp(prefix="up_"))
+    try:
+        run(["git", "worktree", "add", "-f", "--detach", str(tmp), "HEAD"])
+        (tmp / "upload").mkdir()
+        shutil.copy(out, tmp / "upload" / "video.mp4")
+        (tmp / "upload" / "meta.json").write_text(json.dumps(meta_out, ensure_ascii=False, indent=2), encoding="utf-8")
+        run(["git", "add", "-f", "upload"], cwd=tmp)
+        run(["git", "-c", "user.name=serie-bot", "-c", "user.email=serie-bot@users.noreply.github.com",
+             "commit", "-q", "-m", f"Upload Folge {ep['episode']}"], cwd=tmp)
+        run(["git", "push", "-q", "-f", "origin", "HEAD:refs/heads/upload"], cwd=tmp)
+        print("Video liegt auf Branch 'upload' - Upload-Workflow startet.")
+    finally:
+        run(["git", "worktree", "remove", "--force", str(tmp)], check=False)
+
+
+if __name__ == "__main__":
+    main()

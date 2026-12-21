@@ -112,6 +112,9 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
     track = A.mix(total, clips, events)
     wav = work / "mix.wav"
     A.write_wav(wav, track)
+    wav_n = work / "mix_norm.wav"
+    if A.normalize(wav, wav_n):
+        wav = wav_n
 
     # 3) Video: Bilder an ffmpeg schicken
     fx = Fx()
@@ -119,8 +122,8 @@ def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, wor
     zaehler = O.Zaehler(nacht["nr"], nacht.get("von", 30)) if nacht else None
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
            "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-", "-i", str(wav),
-           "-af", "loudnorm=I=-16:TP=-2:LRA=11,alimiter=limit=0.84:level=disabled",
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "3500k", "-bufsize", "7M",
+           "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_mp4)]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     frame_i = 0

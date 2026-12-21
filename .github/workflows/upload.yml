@@ -1,0 +1,41 @@
+name: Upload
+
+# Startet automatisch, wenn die Claude-Produktion das fertige Video auf den Branch "upload" legt.
+# Oeffentlich nur bei Repository-Variable SERIE_LIVE=true, sonst privat.
+on:
+  push:
+    branches: [upload]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upload
+  cancel-in-progress: false
+
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hochladen
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_EXPECTED_CHANNEL_ID: ${{ secrets.YOUTUBE_EXPECTED_CHANNEL_ID }}
+          SERIE_LIVE: ${{ vars.SERIE_LIVE }}
+        run: |
+          pip install -q requests
+          python scripts/upload.py
+      - name: Ergebnis in main eintragen
+        run: |
+          cp votes/published.json /tmp/published.json
+          git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
+          git fetch origin main && git checkout -f main
+          cp /tmp/published.json votes/published.json
+          git add votes/published.json && git commit -m "Upload eingetragen" && git push origin main
+      - name: Video aus oeffentlichem Branch entfernen
+        if: always()
+        run: git push origin --delete upload || true

@@ -81,6 +81,8 @@ def draw_character(c, spec, floor_y, plate_w):
         raise KeyError(f"Unbekannte Figur: {name}")
     x = float(spec.get("x", 0.5)) * plate_w
     h = float(spec.get("hoehe", 900))
+    if h < 5:                       # Bruchteil der Plattenhoehe (z. B. 0.6)
+        h *= 1500
     kwargs = {}
     if name == "mika":
         kwargs["facing"] = -1 if spec.get("blick") == "links" else 1
