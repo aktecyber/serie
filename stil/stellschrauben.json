@@ -1,0 +1,40 @@
+{
+  "_hinweis": "Nur diese Werte darf der Analyst drehen, pro Folge hoechstens EINE. Aktueller Wert in 'wert'.",
+  "hook_max_woerter": {
+    "wert": 10,
+    "min": 5,
+    "max": 10
+  },
+  "sprechwoerter": {
+    "wert": 157,
+    "min": 130,
+    "max": 260
+  },
+  "regelkarte_spaetestens_sekunde": {
+    "wert": 15,
+    "min": 3,
+    "max": 25
+  },
+  "szenenzahl": {
+    "wert": 9,
+    "min": 6,
+    "max": 12
+  },
+  "titelmuster": {
+    "wert": "nacht_nummer",
+    "optionen": [
+      "nacht_nummer",
+      "verbot_grossbuchstaben",
+      "frage"
+    ]
+  },
+  "cliffhanger": {
+    "wert": "geraeusch",
+    "optionen": [
+      "geraeusch",
+      "stimme",
+      "entdeckung",
+      "verschwinden"
+    ]
+  }
+}

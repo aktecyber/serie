@@ -1,7 +1,7 @@
 name: Abstimmung auswerten
 
 # Holt jeden Morgen (ca. 05:30 Berlin im Winter) Kommentare und Aufrufe der letzten Folge.
-# Schreibt votes/latest.json (Abstimmung) und data/stats.json (Aufrufe, Likes, Alter). Dauer ca. 20 Sekunden.
+# Schreibt votes/latest.json (Abstimmung), data/stats.json (Aufrufe, Likes, Alter) und data/analytics.json (Sehdauer, Zuschauerbindung). Dauer ca. 20 Sekunden.
 on:
   schedule:
     - cron: "30 4 * * *"
@@ -19,11 +19,17 @@ jobs:
       - name: Auswerten
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_EXPECTED_CHANNEL_ID: ${{ secrets.YOUTUBE_EXPECTED_CHANNEL_ID }}
         run: |
           VID=$(python3 -c "import json;print(json.load(open('votes/published.json')).get('video_id') or '')")
           if [ -z "$VID" ]; then echo "Noch keine Folge online."; exit 0; fi
           python3 scripts/fetch_stats.py --video-id "$VID" --out data/stats.json
+          PUB=$(python3 -c "import json;print((json.load(open('data/stats.json')).get('published_at') or '')[:10])")
+          if [ -n "$PUB" ]; then python3 scripts/fetch_analytics.py --video-id "$VID" --published "$PUB" --out data/analytics.json || echo "Analytics nicht lesbar"; fi
           python3 scripts/fetch_comments.py --video-id "$VID" --options "A,B" --out votes/latest.json || echo "Kommentare nicht lesbar (Video evtl. privat)"
           git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
-          git add data/stats.json; [ -f votes/latest.json ] && git add votes/latest.json
+          git add data/stats.json; [ -f data/analytics.json ] && git add data/analytics.json; [ -f votes/latest.json ] && git add votes/latest.json
           git diff --cached --quiet || (git commit -m "Abstimmung und Statistik aktualisiert" && git pull -q --rebase origin main && git push origin main)

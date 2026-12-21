@@ -49,5 +49,21 @@ class AktionTests(unittest.TestCase):
             self._run({"aktion": "privat", "video_id": "ALT"}, {"video_id": "NEU"})
 
 
+
+class AnalyticsTests(unittest.TestCase):
+    def test_build_and_retention(self):
+        import fetch_analytics
+        f = json.loads((ROOT / "tests/fixtures/analytics_sample.json").read_text(encoding="utf-8"))
+        res = fetch_analytics.build(f["video_id"], f["summary"], f["retention"]["rows"])
+        self.assertTrue(res["available"])
+        self.assertEqual(res["views"], 5230)
+        self.assertEqual(res["averageViewPercentage"], 51.2)
+        self.assertEqual(res["retention"]["groesster_einbruch_bei"], 0.29)
+
+    def test_unavailable_when_no_rows(self):
+        import fetch_analytics
+        self.assertFalse(fetch_analytics.build("X", {"rows": [], "columnHeaders": []}, [])["available"])
+
+
 if __name__ == "__main__":
     unittest.main()

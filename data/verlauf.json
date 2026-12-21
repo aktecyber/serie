@@ -1,0 +1,21 @@
+{
+  "eintraege": [
+    {
+      "episode": 1,
+      "fassung": 1,
+      "datum": "2026-12-21",
+      "video_id": "nXFHKWSuMRk",
+      "stellschrauben": {
+        "hook_max_woerter": 10,
+        "sprechwoerter": 157,
+        "regelkarte_spaetestens_sekunde": 15,
+        "szenenzahl": 9,
+        "titelmuster": "nacht_nummer",
+        "cliffhanger": "geraeusch"
+      },
+      "geaendert": "Ausgangswerte",
+      "hypothese": null,
+      "ergebnis": null
+    }
+  ]
+}

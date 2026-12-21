@@ -22,16 +22,27 @@ Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **n
 - `views` < 5000 und `state.versuche[<episode>]` < 3 (fehlt = 1): **Fall NEUFASSUNG**.
 - `views` < 5000 und Versuche >= 3: **Fall WEITER** (Schwelle aufgegeben, damit die Serie nicht stehen bleibt; in `state.notes` vermerken).
 
-## 2. Auswertung
-Schreibe `feedback/latest.md` (max. 15 Zeilen): Aufrufe, Likes, Kommentare, Abstimmungsstand aus `votes/latest.json`, 3 konkrete Lehren fuer Hook, Tempo, Regel. Keine Namen, keine Kommentartexte.
+## 2. Auswertung (Analyst)
+Lies zusaetzlich `data/analytics.json`, `stil/stellschrauben.json` und `data/verlauf.json`.
+1. Trage in `data/verlauf.json` beim Eintrag der letzten Fassung das `ergebnis` ein: Aufrufe, Likes, Kommentare, und falls `analytics.available`: `averageViewPercentage`, `averageViewDuration`, `retention` (bei_10, bei_25, bei_50, bei_75, groesster_einbruch_bei). Fehlen Analytics (YouTube liefert sie oft erst nach 1-2 Tagen), schreibe nur die Aufrufe und vermerke "ohne Analytics".
+2. Pruefe die `hypothese` des letzten Eintrags, falls sie eine hatte: Hat sich die Zielzahl gegenueber dem Vorgaenger verbessert, behalte die Schraube. Sonst stelle sie in `stellschrauben.json` auf den alten Wert zurueck. Schreibe das Urteil in `ergebnis.urteil`.
+3. Waehle fuer die naechste Fassung oder Folge **genau eine** Schraube (nie mehrere), nach der schwaechsten Zahl:
+   - `retention.bei_10` unter 0.7: Hook kuerzer (`hook_max_woerter`) oder `regelkarte_spaetestens_sekunde` frueher.
+   - Einbruch zwischen 0.25 und 0.6 der Laufzeit: `szenenzahl` runter oder `sprechwoerter` runter.
+   - `averageViewPercentage` unter 40: `sprechwoerter` runter.
+   - Viele Aufrufe, aber wenige Kommentare (unter 1 % der Aufrufe): `cliffhanger` wechseln oder Abstimmungsfrage zuspitzen.
+   - Wenige Aufrufe trotz guter Bindung (bei_10 ueber 0.8): `titelmuster` wechseln.
+   Ohne Analytics: drehe nur `titelmuster`. Ein Wert muss in `min`/`max` bzw. `optionen` bleiben.
+4. Schreibe den neuen Wert in `stil/stellschrauben.json` und lege in `data/verlauf.json` den Eintrag fuer die kommende Fassung an (Stellschrauben komplett, `geaendert`: Name der Schraube und alter/neuer Wert, `hypothese`: ein Satz mit Zielzahl, `ergebnis`: null).
+5. Schreibe `feedback/latest.md` (max. 15 Zeilen): Zahlen, Urteil ueber die letzte Hypothese, die gedrehte Schraube. Keine Namen, keine Kommentartexte.
 
 ## 3. Skript
-Regeln fuer Aufbau, Figuren, Dateien und Pruefung wie in `.claude/tasks/tagesfolge.md`, Abschnitt 2, mit diesen Aenderungen: `publish_at` = **heute 09:00 Europa/Berlin** als UTC-ISO. Berechnung:
+Regeln fuer Aufbau, Figuren, Dateien und Pruefung wie in `.claude/tasks/tagesfolge.md`, Abschnitt 2, mit diesen Aenderungen: Halte die Werte aus `stil/stellschrauben.json` ein (Hook-Woerter, Sprechwoerter, Regelkarte, Szenenzahl, Titelmuster, Cliffhanger-Art). `publish_at` = **heute 09:00 Europa/Berlin** als UTC-ISO. Berechnung:
 `python3 -c "from datetime import datetime;from zoneinfo import ZoneInfo;t=datetime.now(ZoneInfo('Europe/Berlin')).replace(hour=9,minute=0,second=0,microsecond=0);print(t.astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%dT%H:%M:%SZ'))"`
 Ist es spaeter als 08:50 Berlin, lasse `publish_at` weg (dann geht das Video sofort online).
 - **ERFOLG**: `votes/latest.json` auswerten (Gewinner anwenden, wie in tagesfolge.md Abschnitt 1), naechste Folge = `last_episode + 1`.
 - **WEITER**: naechste Folge wie bei ERFOLG; ohne Gewinner waehle die spannendere Option.
-- **NEUFASSUNG**: gleiche Folgennummer, gleiche zwei Optionen, gleicher Kern. Besser machen: neuer Hook (max. 8 Woerter, spricht den Zuschauer direkt an), Regelkarte in den ersten 8 Sekunden, erste Szene kuerzer, Titel im Muster "Verbot in Grossbuchstaben + Uhrzeit" (z. B. "Antworte NIEMALS, wenn ..."), ohne Spoiler. Nutze die Lehren aus Abschnitt 2. `story/episodes/EPnn.json` und `veroeffentlichung/EPnn.json` ueberschreiben.
+- **NEUFASSUNG**: gleiche Folgennummer, gleiche zwei Optionen, gleicher Kern. Besser machen: neuer Hook (max. 8 Woerter, spricht den Zuschauer direkt an), Regelkarte in den ersten 8 Sekunden, erste Szene kuerzer, Aendere nur die in Abschnitt 2 gewaehlte Schraube, lasse alles andere gleich (sonst ist der Vergleich wertlos). Ohne Spoiler. `story/episodes/EPnn.json` und `veroeffentlichung/EPnn.json` ueberschreiben.
 
 ## 4. Produzieren
 `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json --no-push`
@@ -48,7 +59,7 @@ Das Video wurde in Abschnitt 4 erfolgreich erzeugt. Jetzt die alte Folge umkehrb
 Warte bis zu 10 Minuten: `git fetch origin main` und pruefe, ob `votes/published.json` die neue Folge (neue `video_id`) enthaelt. Ohne Eintrag: Bericht "Upload nicht bestaetigt".
 
 ## 7. Abschluss
-`story/state.json` aktualisieren: `last_episode`, `open_decision` (die zwei Optionen), `relationships`, `notes`, `versuche` (bei NEUFASSUNG um 1 erhoehen, bei neuer Folge `{"<nr>": 1}` setzen). `story/recap.md` (3-5 Saetze, nur bereits Veroeffentlichtes). Dann `git pull --rebase origin main`, Folge-JSON, Veroeffentlichungs-JSON, `feedback/latest.md`, State und Recap committen und pushen (erst nach dem Upload; Spoiler-Schutz).
+`story/state.json` aktualisieren: `last_episode`, `open_decision` (die zwei Optionen), `relationships`, `notes`, `versuche` (bei NEUFASSUNG um 1 erhoehen, bei neuer Folge `{"<nr>": 1}` setzen). `story/recap.md` (3-5 Saetze, nur bereits Veroeffentlichtes). Dann `git pull --rebase origin main`, Folge-JSON, Veroeffentlichungs-JSON, `feedback/latest.md`, `stil/stellschrauben.json`, `data/verlauf.json`, State und Recap committen und pushen (erst nach dem Upload; Spoiler-Schutz).
 Bericht in 3 Zeilen: Fall (ERFOLG/NEUFASSUNG/WEITER), Folgennummer mit Aufrufen der Vorgaengerfolge, Upload-Status. Kein Sprechtext.
 
 ## 8. PROBELAUF (nur wenn im Auftrag)
