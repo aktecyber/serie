@@ -21,7 +21,7 @@
     "max": 12
   },
   "titelmuster": {
-    "wert": "nacht_nummer",
+    "wert": "frage",
     "optionen": [
       "nacht_nummer",
       "verbot_grossbuchstaben",

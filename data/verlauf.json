@@ -15,6 +15,30 @@
       },
       "geaendert": "Ausgangswerte",
       "hypothese": null,
+      "ergebnis": {
+        "aufrufe": 8,
+        "likes": 0,
+        "kommentare": 0,
+        "hinweis": "ohne Analytics",
+        "urteil": "keine Hypothese vorhanden (Ausgangswerte)",
+        "video_id_oeffentlich": "snvdnCml3Vs"
+      }
+    },
+    {
+      "episode": 1,
+      "fassung": 2,
+      "datum": "2026-12-22",
+      "video_id": "0tIIVI63cA0",
+      "stellschrauben": {
+        "hook_max_woerter": 10,
+        "sprechwoerter": 176,
+        "regelkarte_spaetestens_sekunde": 8,
+        "szenenzahl": 12,
+        "titelmuster": "frage",
+        "cliffhanger": "geraeusch"
+      },
+      "geaendert": "titelmuster: nacht_nummer -> frage (ohne Analytics nur Titel; Neufassung mit neuem Hook, Regelkarte ab Sekunde 5, kuerzere erste Szene)",
+      "hypothese": "Frage-Titel und direkter Hook steigern die Aufrufe der Folge 1 von 8 auf ueber 5000 innerhalb von 24 Stunden.",
       "ergebnis": null
     }
   ]

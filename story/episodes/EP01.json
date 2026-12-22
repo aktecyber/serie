@@ -25,56 +25,12 @@
           "zeile": "Schichtbeginn"
         }
       ],
-      "voice": "Heute Nacht darf ich nicht antworten, wenn mich jemand ruft.",
-      "seconds": 8,
+      "voice": "Antworte nicht, wenn dich das Funkgerät ruft.",
+      "seconds": 5,
       "kamera": "weit"
     },
     {
       "id": "s02",
-      "background": "dorf_strasse",
-      "characters": [
-        {
-          "sprite": "menge",
-          "x": 0.55,
-          "hoehe": 0.5,
-          "n": 8
-        },
-        {
-          "sprite": "mika",
-          "x": 0.2,
-          "hoehe": 0.62,
-          "pose": "zeigt"
-        }
-      ],
-      "overlays": [],
-      "voice": "Unten im Dorf stehen die Leute still und sehen zum Werk hinauf.",
-      "seconds": 8,
-      "kamera": "normal"
-    },
-    {
-      "id": "s03",
-      "background": "eingang_tor",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.4,
-          "hoehe": 0.62,
-          "pose": "steht"
-        }
-      ],
-      "overlays": [],
-      "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Hundert Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
-      "seconds": 8,
-      "kamera": "nah",
-      "requisiten": [
-        {
-          "typ": "tuer_spalt",
-          "x": 0.72
-        }
-      ]
-    },
-    {
-      "id": "s04",
       "background": "schaltraum",
       "characters": [
         {
@@ -101,6 +57,50 @@
           "hoch": 420
         }
       ]
+    },
+    {
+      "id": "s03",
+      "background": "eingang_tor",
+      "characters": [
+        {
+          "sprite": "mika",
+          "x": 0.4,
+          "hoehe": 0.62,
+          "pose": "steht"
+        }
+      ],
+      "overlays": [],
+      "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Hundert Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
+      "seconds": 8,
+      "kamera": "normal",
+      "requisiten": [
+        {
+          "typ": "tuer_spalt",
+          "x": 0.72
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "background": "dorf_strasse",
+      "characters": [
+        {
+          "sprite": "menge",
+          "x": 0.55,
+          "hoehe": 0.5,
+          "n": 8
+        },
+        {
+          "sprite": "mika",
+          "x": 0.2,
+          "hoehe": 0.62,
+          "pose": "zeigt"
+        }
+      ],
+      "overlays": [],
+      "voice": "Unten im Dorf stehen die Leute still und sehen zum Werk hinauf.",
+      "seconds": 8,
+      "kamera": "normal"
     },
     {
       "id": "s05",
