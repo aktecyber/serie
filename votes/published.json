@@ -19,8 +19,11 @@
         "A",
         "B"
       ],
-      "privacy": "public",
-      "time": "2026-12-21T18:47:50Z"
+      "privacy": "private",
+      "time": "2026-12-21T18:47:50Z",
+      "ersetzt": true,
+      "ersetzt_am": "2026-12-22T06:06:48Z",
+      "grund": "unter 5000 Aufrufe, Neufassung"
     }
   ],
   "options": [
