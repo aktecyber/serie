@@ -26,7 +26,13 @@ Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **n
 Lies zusaetzlich `data/analytics.json`, `stil/stellschrauben.json` und `data/verlauf.json`.
 1. Trage in `data/verlauf.json` beim Eintrag der letzten Fassung das `ergebnis` ein: Aufrufe, Likes, Kommentare, und falls `analytics.available`: `averageViewPercentage`, `averageViewDuration`, `retention` (bei_10, bei_25, bei_50, bei_75, groesster_einbruch_bei). Fehlen Analytics (YouTube liefert sie oft erst nach 1-2 Tagen), schreibe nur die Aufrufe und vermerke "ohne Analytics".
 2. Pruefe die `hypothese` des letzten Eintrags, falls sie eine hatte: Hat sich die Zielzahl gegenueber dem Vorgaenger verbessert, behalte die Schraube. Sonst stelle sie in `stellschrauben.json` auf den alten Wert zurueck. Schreibe das Urteil in `ergebnis.urteil`.
-3. Waehle fuer die naechste Fassung oder Folge **genau eine** Schraube oder Code-Aenderung (nie mehrere), nach der schwaechsten Zahl:
+3. **Qualitaetsanalyse (immer, zuerst):**
+   a) `python3 scripts/qualitaet.py story/episodes/EP<nr>.json --out feedback/qualitaet.json` (Zahlen gegen Zielwerte, Maengel-Liste).
+   b) Schaue dir die letzte Folge an: rendere 6 Standbilder (`python3 scripts/render_episode.py EP<nr> --out /tmp/x.mp4 --no-voice` falls verfuegbar, sonst die Szenen einzeln als Standbild) und lies sie mit dem Read-Werkzeug. Pruefe gegen die Checkliste in `stil/referenz_notizen.md`: Figur lebendig (Pose passt zur Szene)? Szene dicht genug (Menge, Requisit, Einblendung)? Kamera wechselt? Untertitel gross und lesbar? Zahl/Uhrzeit am Anfang? Ende mit zwei Abstimmungskarten? Ton abwechslungsreich?
+   c) Lies bei vorhandenen Analytics und Kommentaren (nur Themen, keine Namen), wo Zuschauer abspringen oder was sie sich wuenschen.
+   d) Schreibe eine **Maengelliste** (3-8 Punkte, konkret, nach Wirkung sortiert) in `feedback/latest.md` unter "Was besser sein soll".
+   **Regel fuer die Aenderungen:** Liegen Analytics mit Bindungszahlen vor, aendere genau eine Schraube oder Code-Aenderung (damit die Wirkung messbar bleibt). Liegen keine Analytics vor (die ersten ein bis zwei Tage), ist keine Wirkung messbar: behebe stattdessen die **wichtigsten Maengel der Liste, bis zu drei**, als echte Verbesserung der Folge (Szenen, Bildelemente, Hook, Tempo, Ton, Look-Schrauben, bei Bedarf Code in `render/*`). Eine Neufassung, die sich nicht sichtbar von der Vorfassung unterscheidet (weniger als drei geaenderte Szenen oder keine behobenen Maengel), wird **nicht hochgeladen**.
+   Waehle fuer die Aenderung nach der schwaechsten Zahl:
    - `retention.bei_10` unter 0.7: Hook kuerzer (`hook_max_woerter`) oder `regelkarte_spaetestens_sekunde` frueher.
    - Einbruch zwischen 0.25 und 0.6 der Laufzeit: `szenenzahl` runter oder `sprechwoerter` runter.
    - `averageViewPercentage` unter 40: `sprechwoerter` runter.
@@ -39,9 +45,9 @@ Lies zusaetzlich `data/analytics.json`, `stil/stellschrauben.json` und `data/ver
    - Muster-Schrauben (Abschnitt `muster`): Abspringen in Szenen ohne Bewegung oder Requisit -> `posen_min`, `requisiten_min` oder `kameras_min` hoeher; Einbruch trotz Bewegung, Bild wirkt ueberladen -> diese Werte runter; Zuschauer springen bei Wiederholung ab -> `neue_orte_min` hoeher.
    - Ton-Schrauben (Abschnitt `ton`): `raumton`, `effekte`, `bass` (0-2). Beispiel: Zuschauer springen in ruhigen Szenen ab -> `effekte` hoeher; Ton wirkt zu laut oder hektisch -> runter.
    - Neue Bausteine (Ort, Figur, Requisit, Pose) als Code-Aenderung in `render/*` sind erlaubt und muessen in `story/bible.md` (nur Oeffentliches) und `schema/backgrounds.json` stehen; sie zaehlen als die eine Aenderung.
-   Ohne Analytics: drehe nur `titelmuster`. Ein Wert muss in `min`/`max` bzw. `optionen` bleiben. Look-Schrauben stehen im Abschnitt `look` von `stil/stellschrauben.json`.
+   Ohne Analytics: behebe die Maengel aus der Qualitaetsanalyse (siehe oben) und drehe zusaetzlich `titelmuster`. Ein Wert muss in `min`/`max` bzw. `optionen` bleiben. Look-Schrauben stehen im Abschnitt `look` von `stil/stellschrauben.json`.
 4. Schreibe den neuen Wert in `stil/stellschrauben.json` und lege in `data/verlauf.json` den Eintrag fuer die kommende Fassung an (Stellschrauben komplett, `geaendert`: Name der Schraube und alter/neuer Wert, `hypothese`: ein Satz mit Zielzahl, `ergebnis`: null).
-5. Schreibe `feedback/latest.md` (max. 15 Zeilen): Zahlen, Urteil ueber die letzte Hypothese, die gedrehte Schraube. Keine Namen, keine Kommentartexte.
+5. Schreibe `feedback/latest.md` (max. 25 Zeilen): Zahlen, Urteil ueber die letzte Hypothese, "Was besser sein soll" (Maengelliste), "Was ich geaendert habe" (Schraube/Code/Szenen), erwartete Wirkung. Keine Namen, keine Kommentartexte.
 
 ## 3. Skript
 Regeln fuer Aufbau, Figuren, Dateien und Pruefung wie in `.claude/tasks/tagesfolge.md`, Abschnitt 2, mit diesen Aenderungen: Halte die Werte aus `stil/stellschrauben.json` ein (Hook-Woerter, Sprechwoerter, Regelkarte, Szenenzahl, Titelmuster, Cliffhanger-Art). `publish_at` = **heute 09:00 Europa/Berlin** als UTC-ISO. Berechnung:
@@ -49,7 +55,7 @@ Regeln fuer Aufbau, Figuren, Dateien und Pruefung wie in `.claude/tasks/tagesfol
 Ist es spaeter als 08:50 Berlin, lasse `publish_at` weg (dann geht das Video sofort online).
 - **ERFOLG**: `votes/latest.json` auswerten (Gewinner anwenden, wie in tagesfolge.md Abschnitt 1), naechste Folge = `last_episode + 1`.
 - **WEITER**: naechste Folge wie bei ERFOLG; ohne Gewinner waehle die spannendere Option.
-- **NEUFASSUNG**: gleiche Folgennummer, gleiche zwei Optionen, gleicher Kern. Besser machen: neuer Hook (max. 8 Woerter, spricht den Zuschauer direkt an), Regelkarte in den ersten 8 Sekunden, erste Szene kuerzer, Aendere nur die in Abschnitt 2 gewaehlte Schraube, lasse alles andere gleich (sonst ist der Vergleich wertlos). Ohne Spoiler. `story/episodes/EPnn.json` und `veroeffentlichung/EPnn.json` ueberschreiben.
+- **NEUFASSUNG**: gleiche Folgennummer, gleiche zwei Optionen, gleicher Kern. Besser machen: setze die Verbesserungen aus der Maengelliste (Abschnitt 2) um, Kern, Optionen und Ablauf der Geschichte bleiben gleich. Mit Analytics nur die eine gewaehlte Aenderung, ohne Analytics bis zu drei Verbesserungen. Neuer Hook (max. 8 Woerter, spricht den Zuschauer direkt an) und Regelkarte in den ersten 8 Sekunden gelten nur, wenn sie zu den Maengeln gehoeren. Ohne Spoiler. `story/episodes/EPnn.json` und `veroeffentlichung/EPnn.json` ueberschreiben.
 
 ## 4. Produzieren
 `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json --no-push`

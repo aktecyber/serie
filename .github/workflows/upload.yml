@@ -19,6 +19,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Stand von main holen
+        run: |
+          git fetch -q origin main
+          git show origin/main:votes/published.json > votes/published.json || true
       - name: Hochladen
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
