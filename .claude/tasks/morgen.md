@@ -19,8 +19,8 @@ Existiert im Repo (nach `git pull`) die Datei `aufgabe/probelauf.flag`, gilt **n
 - `visible` = false (Video privat oder noch nicht freigeschaltet): nichts tun, Bericht "Video nicht oeffentlich" (der Nutzer schaltet Folge 1 selbst frei).
 - `age_hours` < 10: zu frueh, nichts tun, Bericht.
 - `views` >= 5000: **Fall ERFOLG**.
-- `views` < 5000 und `state.versuche[<episode>]` < 3 (fehlt = 1): **Fall NEUFASSUNG**.
-- `views` < 5000 und Versuche >= 3: **Fall WEITER** (Schwelle aufgegeben, damit die Serie nicht stehen bleibt; in `state.notes` vermerken).
+- `views` < 5000 und `state.versuche[<episode>]` < 5 (fehlt = 1): **Fall NEUFASSUNG** (hoechstens 5 Fassungen je Folge).
+- `views` < 5000 und Versuche >= 5: **Fall WEITER**: die fuenfte Fassung bleibt oeffentlich oben, nichts wird mehr privat gestellt oder neu hochgeladen; entschieden wird mit dem, was an Stimmen da ist (`votes/latest.json`; ohne gueltige Stimmen die spannendere Option). In `state.notes` vermerken.
 
 ## 2. Auswertung (Analyst)
 Lies zusaetzlich `data/analytics.json`, `stil/stellschrauben.json` und `data/verlauf.json`.
@@ -70,6 +70,8 @@ Das Video wurde in Abschnitt 4 erfolgreich erzeugt. Jetzt die alte Folge umkehrb
 ## 6. Hochladen
 `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json --nur-uebergabe`
 Warte bis zu 10 Minuten: `git fetch origin main` und pruefe, ob `votes/published.json` die neue Folge (neue `video_id`) enthaelt. Ohne Eintrag: Bericht "Upload nicht bestaetigt".
+
+Der Abstimmungs-Kommentar wird vom Upload automatisch gesetzt (mit Wiederholungen). Steht im Upload-Log `Kommentar: nicht gesetzt` oder fehlt die Zeile, schreibe das in den Bericht (der Nutzer postet ihn dann selbst oder startet den Workflow `Kommentar nachtragen`).
 
 ## 7. Abschluss
 `story/state.json` aktualisieren: `last_episode`, `open_decision` (die zwei Optionen), `relationships`, `notes`, `versuche` (bei NEUFASSUNG um 1 erhoehen, bei neuer Folge `{"<nr>": 1}` setzen). `story/recap.md` (3-5 Saetze, nur bereits Veroeffentlichtes). Dann `git pull --rebase origin main`, Folge-JSON, Veroeffentlichungs-JSON, `feedback/latest.md`, `stil/stellschrauben.json`, `data/verlauf.json`, State und Recap committen und pushen (erst nach dem Upload; Spoiler-Schutz).
