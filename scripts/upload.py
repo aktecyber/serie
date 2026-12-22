@@ -93,11 +93,16 @@ def yt_upload(token, meta, privacy, publish_at=None):
 
 
 def yt_comment(token, video_id, text):
-    """Abstimmungs-Kommentar (anpinnen kann nur der Kanalinhaber in YouTube Studio)."""
-    r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", timeout=30,
-                      headers={"Authorization": f"Bearer {token}"},
-                      json={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}})
-    return r.status_code == 200
+    """Abstimmungs-Kommentar (anpinnen kann nur der Kanalinhaber in YouTube Studio). Mehrere Versuche, Fehlertext im Log."""
+    for versuch in range(1, 6):
+        r = requests.post("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet", timeout=30,
+                          headers={"Authorization": f"Bearer {token}"},
+                          json={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}})
+        if r.status_code == 200:
+            return True
+        print(f"Kommentar Versuch {versuch}: HTTP {r.status_code} {err_text(r)}")
+        time.sleep(20)
+    return False
 
 
 def main():

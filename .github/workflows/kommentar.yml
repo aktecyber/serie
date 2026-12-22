@@ -1,0 +1,42 @@
+name: Kommentar nachtragen
+
+# Setzt den Abstimmungs-Kommentar unter ein Video nach (Text aus veroeffentlichung/EPnn.json).
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "YouTube-Video-ID"
+        required: true
+      episode:
+        description: "Folgennummer (zweistellig, z. B. 01)"
+        required: true
+        default: "01"
+
+permissions:
+  contents: read
+
+jobs:
+  kommentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kommentar setzen
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_EXPECTED_CHANNEL_ID: ${{ secrets.YOUTUBE_EXPECTED_CHANNEL_ID }}
+          VID: ${{ inputs.video_id }}
+          EP: ${{ inputs.episode }}
+        run: |
+          pip install -q requests
+          python - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "scripts")
+          import upload as U
+          token = U.yt_token()
+          U.yt_check_channel(token)
+          text = json.load(open(f"veroeffentlichung/EP{os.environ['EP']}.json", encoding="utf-8"))["kommentar"]
+          print("Kommentar:", "ok" if U.yt_comment(token, os.environ["VID"], text) else "FEHLGESCHLAGEN")
+          PY
