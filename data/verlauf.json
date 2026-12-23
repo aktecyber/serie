@@ -39,6 +39,30 @@
       },
       "geaendert": "titelmuster: nacht_nummer -> frage (ohne Analytics nur Titel; Neufassung mit neuem Hook, Regelkarte ab Sekunde 5, kuerzere erste Szene)",
       "hypothese": "Frage-Titel und direkter Hook steigern die Aufrufe der Folge 1 von 8 auf ueber 5000 innerhalb von 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 11,
+        "likes": 0,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics",
+        "urteil": "Hypothese verfehlt (11 statt ueber 5000 Aufrufe). Titelmuster frage bringt keine Verbesserung ggue. 8 Aufrufen; Schraube auf verbot_grossbuchstaben gedreht.",
+        "video_id_oeffentlich": "k4YRiAC10Z8"
+      }
+    },
+    {
+      "episode": 1,
+      "fassung": 3,
+      "datum": "2026-12-23",
+      "video_id": "k4YRiAC10Z8",
+      "stellschrauben": {
+        "hook_max_woerter": 8,
+        "sprechwoerter": 178,
+        "regelkarte_spaetestens_sekunde": 8,
+        "szenenzahl": 12,
+        "titelmuster": "verbot_grossbuchstaben",
+        "cliffhanger": "geraeusch"
+      },
+      "geaendert": "titelmuster: frage -> verbot_grossbuchstaben; Hook neu (6 Woerter, Zahl 03:12); 7 Szenen dichter (Requisiten, Einblendungen); look.schnittlaenge_faktor 1.0 -> 0.8, zoom_ruck 0.05 -> 0.08; hook_max_woerter 10 -> 8",
+      "hypothese": "Verbot-Titel, Zahl-Hook und schnellerer Schnitt bringen Folge 1 innerhalb von 24 Stunden ueber 5000 Aufrufe.",
       "ergebnis": null
     }
   ]

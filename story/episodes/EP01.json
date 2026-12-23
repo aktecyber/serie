@@ -21,13 +21,20 @@
       "overlays": [
         {
           "type": "zahl",
-          "wert": "22:00",
-          "zeile": "Schichtbeginn"
+          "wert": "03:12",
+          "zeile": "Antwortest du?"
         }
       ],
-      "voice": "Antworte nicht, wenn dich das Funkgerät ruft.",
+      "voice": "Dein Name im Funk. Antwortest du?",
       "seconds": 5,
-      "kamera": "weit"
+      "kamera": "weit",
+      "requisiten": [
+        {
+          "typ": "funkgeraet",
+          "x": 0.75
+        }
+      ],
+      "tempo": "schnell"
     },
     {
       "id": "s02",
@@ -69,7 +76,12 @@
           "pose": "steht"
         }
       ],
-      "overlays": [],
+      "overlays": [
+        {
+          "type": "text",
+          "text": "100 Nächte. Ein Job."
+        }
+      ],
       "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Hundert Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
       "seconds": 8,
       "kamera": "normal",
@@ -78,7 +90,8 @@
           "typ": "tuer_spalt",
           "x": 0.72
         }
-      ]
+      ],
+      "tempo": "schnell"
     },
     {
       "id": "s04",
@@ -113,10 +126,26 @@
           "pose": "steht"
         }
       ],
-      "overlays": [],
+      "overlays": [
+        {
+          "type": "text",
+          "text": "Wer sollte rufen?"
+        }
+      ],
       "voice": "Ich lache. Wer sollte mich hier draußen rufen?",
       "seconds": 8,
-      "kamera": "normal"
+      "kamera": "normal",
+      "requisiten": [
+        {
+          "typ": "funkgeraet",
+          "x": 0.72
+        },
+        {
+          "typ": "zettel",
+          "x": 0.25,
+          "hoch": 380
+        }
+      ]
     },
     {
       "id": "s06",
@@ -160,7 +189,13 @@
           "pose": "geht"
         }
       ],
-      "overlays": [],
+      "overlays": [
+        {
+          "type": "zahl",
+          "wert": "02:00",
+          "zeile": "Noch alles still"
+        }
+      ],
       "voice": "Bis zwei Uhr bleibt alles still. Ich gehe meine Runde durch den Flur. Nur das Tropfen der Rohre begleitet mich.",
       "seconds": 8,
       "kamera": "schwenk",
@@ -174,10 +209,15 @@
           "sprite": "mika",
           "x": 0.3,
           "hoehe": 0.62,
-          "pose": "hockt"
+          "pose": "zittert"
         }
       ],
-      "overlays": [],
+      "overlays": [
+        {
+          "type": "text",
+          "text": "Schritte zählen"
+        }
+      ],
       "voice": "Draußen ragt der Wasserturm wie ein Finger in den Nebel. Ich zähle meine Schritte, damit ich nicht an den Zettel denke.",
       "seconds": 8,
       "kamera": "tief",
@@ -274,7 +314,15 @@
           "hoehe": 0.8
         }
       ],
-      "overlays": [],
+      "overlays": [
+        {
+          "type": "funk_display",
+          "zeit": "03:13",
+          "kennung": "Leitstelle",
+          "akku": 0.1,
+          "signal": 0
+        }
+      ],
       "voice": "Dann klopft es von innen gegen das Metall. Langsam. Gleichmäßig. Und immer näher an meinem Ohr.",
       "seconds": 8,
       "kamera": "nah",

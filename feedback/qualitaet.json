@@ -1,0 +1,17 @@
+{
+  "werte": {
+    "szenen": 12,
+    "woerter": 175,
+    "dauer_s": 99,
+    "orte": 10,
+    "posen": 7,
+    "requisiten": 7,
+    "kameras": 5,
+    "einblendungen": 7,
+    "menge_szenen": 1,
+    "hook_woerter": 6,
+    "sek_pro_szene": 8.2,
+    "regelkarte_ab_s": 3.4
+  },
+  "maengel": []
+}
