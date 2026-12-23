@@ -116,7 +116,9 @@ def main():
     yt_check_channel(token)
     vid = yt_upload(token, meta, privacy, meta.get("publish_at") if live else None)
     print("YouTube: hochgeladen, ID", vid)
-    if meta.get("kommentar"):
+    if meta.get("kommentar") and live and meta.get("publish_at"):
+        print("Kommentar: folgt nach der Veroeffentlichung (Workflow 'Kommentar nachtragen')")
+    elif meta.get("kommentar"):
         print("Kommentar:", "ok" if yt_comment(token, vid, meta["kommentar"]) else "nicht gesetzt")
     entry = {"episode": meta["episode"], "video_id": vid, "options": meta.get("options", []),
              "privacy": privacy, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
