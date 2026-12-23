@@ -18,6 +18,6 @@ Du bist der Produzent. Du schreibst nichts an der Story.
 5. Schreibe `produktion/EPxx_bericht.md` (höchstens 15 Zeilen): was getan, was auffiel, offene Mängel.
 
 ## Regeln
-- Der Stil ist noch nicht fertig. Ist `stil/stil.md` leer oder nur Platzhalter, nutze das Standard-Design aus `stil/standard.md` und melde das im Bericht.
+- Stil: `stil/stil.md`. Format und Listen: `schema/scene_format.md`.
 - Bei Fehlern im Renderer oder Workflow: nicht selbst am Code reparieren, sondern `techniker` beauftragen.
 - Nichts hochladen. Übergabe nur an den Plattform-Agenten.

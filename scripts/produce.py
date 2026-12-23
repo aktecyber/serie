@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-MAX_MB = 60
+MAX_MB = 95
 
 
 def run(cmd, cwd=ROOT, check=True):
@@ -52,8 +52,10 @@ def main():
     if "KI" not in meta["beschreibung"]:
         raise SystemExit("Beschreibung muss die KI-Kennzeichnung nennen")
 
-    run([sys.executable, "scripts/validate_scene.py", a.episode])
-    out = ROOT / "out" / f"EP{int(ep['episode']):02d}.mp4"
+    r = run([sys.executable, "scripts/validate_scene.py", a.episode], check=False)
+    if r.returncode != 0:
+        raise SystemExit("Folge besteht die Pruefung nicht:\n" + r.stdout.strip())
+    out = ROOT / "out" / f"EP{int(ep['folge']):02d}.mp4"
     out.parent.mkdir(exist_ok=True)
     if a.nur_uebergabe:
         if not out.exists():
@@ -73,8 +75,7 @@ def main():
         raise SystemExit(f"Video zu gross ({mb:.0f} MB)")
     print(f"Video ok: {dur:.0f} s, {mb:.1f} MB")
 
-    cta = ep.get("cta", {})
-    meta_out = {"episode": ep["episode"], "titel": meta["titel"], "beschreibung": meta["beschreibung"],
+    meta_out = {"episode": ep["folge"], "titel": meta["titel"], "beschreibung": meta["beschreibung"],
                 "tags": meta.get("tags", []), "kommentar": meta.get("kommentar", ""),
                 "publish_at": meta.get("publish_at"), "options": ["A", "B"]}
     if a.no_push:
@@ -88,7 +89,7 @@ def main():
         (tmp / "upload" / "meta.json").write_text(json.dumps(meta_out, ensure_ascii=False, indent=2), encoding="utf-8")
         run(["git", "add", "-f", "upload"], cwd=tmp)
         run(["git", "-c", "user.name=serie-bot", "-c", "user.email=serie-bot@users.noreply.github.com",
-             "commit", "-q", "-m", f"Upload Folge {ep['episode']}"], cwd=tmp)
+             "commit", "-q", "-m", f"Upload Folge {ep['folge']}"], cwd=tmp)
         run(["git", "push", "-q", "-f", "origin", "HEAD:refs/heads/upload"], cwd=tmp)
         print("Video liegt auf Branch 'upload' - Upload-Workflow startet.")
     finally:

@@ -1,38 +1,51 @@
-# Aufgabe: Tagesfolge Nachtschicht 100 (Vorlage; wird ueber `.claude/tasks/morgen.md` genutzt, dort gelten die Aenderungen)
+# Handbuch: Eine Folge schreiben (Format 2)
 
-Du arbeitest allein, niemand schaut zu. Entscheide selbst, frage nicht nach. Ergebnis ist immer eine Datei oder ein Commit.
-Halte `.claude/CLAUDE.md` ein (oeffentliches Repo: keine Zugangsdaten, keine Sprechtexte kommender Folgen in Logs).
+Wird von `.claude/tasks/morgen.md` benutzt. Technik und alle Listen: `schema/scene_format.md`. Vorbild für Technik und Dichte: `schema/beispiel.json`, dazu die neueste Folge in `story/episodes/` mit `"format": 2`.
 
-## 0. Vorbereiten
-1. Repo `aktecyber/serie` sicherstellen (falls nicht vorhanden: add_repo mit access "push", dann klonen). `git pull --rebase origin main`.
-2. Abhaengigkeiten, falls fehlend:
-   `apt-get install -y -qq espeak-ng ffmpeg libcairo2`
-   `pip install --break-system-packages -q cairocffi opencv-python-headless numpy Pillow soundfile huggingface_hub`
-   `pip install --break-system-packages -q torch --index-url https://download.pytorch.org/whl/cpu`
-   `pip install --break-system-packages -q "git+https://github.com/semidark/misaki.git@6d252a2e02f3b030f22f56686f1a73786c16ffc8" "git+https://github.com/semidark/kokoro.git"`
-3. Lies: `.claude/CLAUDE.md`, `story/bible.md`, `story/state.json`, `story/recap.md`, `stil/stimme.md`, `schema/scene_format.md`, `feedback/latest.md` (falls vorhanden), `wissen/viralitaet.md` (falls vorhanden). Sonst nichts.
-4. Ist die Folge des heutigen Tages (Europa/Berlin) schon in `votes/published.json` eingetragen: nichts tun, Bericht "bereits erledigt".
+## Reihenfolge
+1. **Die Wendung zuerst.** Ein Satz: Was glaubt der Zuschauer bis kurz vor Schluss, und was stimmt wirklich? Ohne solche Wendung nicht weiterschreiben.
+2. **Der Cliffhanger** ist die Folge der Wendung und führt direkt zu zwei Handlungen A und B. Beide müssen riskant sein, keine ist offensichtlich richtig. Höchstens 6 Wörter, mit Verb.
+3. **Die Regel der Nacht** muss durch die Wendung schwieriger werden (sie zu befolgen kostet etwas).
+4. **Der Hook** ist ein Bild aus dem Höhepunkt, danach zurückspulen (`uebergang: zurueck` + Einblendung `uhr`) oder direkt weiter. Nicht jede Folge spult zurück: höchstens jede zweite.
+5. **Saat:** Zwei Details früh zeigen, die später wichtig werden.
+6. **Der Zuschauer sieht mehr als Mika:** mindestens eine Stelle.
 
-## 1. Abstimmung
-- `votes/latest.json` lesen (nur wenn `state.last_episode` > 0). `winner` "A" oder "B" = Option der letzten Folge, die umgesetzt wird (auch wenn sie schlecht fuer Mika ausgeht). Bei `low_confidence` oder keinem Gewinner: waehle die Option, die die Geschichte spannender macht, und halte das in `state.notes` fest.
+## Ablauf (18 bis 22 Szenen, 80 bis 115 s)
+| Teil | Zeit | Inhalt |
+|---|---|---|
+| Hook | 0–5 s | Gefahr, erster Satz höchstens 7 Wörter |
+| Anschluss | 5–12 s | Was seit der letzten Folge gilt: Ergebnis der Abstimmung in 1–2 Sätzen, sofort mit Folgen im Bild |
+| Regel | bis 28 s | Zettel, Einblendung `regel` |
+| Saat und falsche Fährte | bis 50 s | zwei Orte, ein stiller Moment |
+| Eskalation | bis 75 s | Puls steigt, Orte wechseln schneller |
+| Wendung | bis 90 s | Stille, Einblendung oder Nahaufnahme, Schreck |
+| Cliffhanger und Wahl | Schluss | letzter Satz öffnet |
 
-## 2. Folge schreiben
-- Naechste Folge = `last_episode + 1`, `nacht.nr` gleich der Folgennummer.
-- Pflichtaufbau: Hook (max. 10 Woerter, spricht den Zuschauer an), Regel der Nacht (Regelkarte), Test der Regel, eine falsche Faehrte (Zuschauer vermutet etwas, das nicht stimmt), Cliffhanger, Abstimmung mit zwei Optionen. 145-230 gesprochene Woerter (80-130 s). `|` im Sprechtext = Spannungspause (0,75 s).
-- Bildsprache (Szenenfelder, siehe `schema/scene_format.md`): Die erste Szene bekommt ein Overlay `zahl` mit einer konkreten Zahl oder Uhrzeit aus dem Hook. Funk-Szenen bekommen `funk_display` (Uhrzeit, Akku, Signal) oder `nachricht`. Setze `kamera` pro Szene und wechsle mindestens 3 verschiedene Werte (weit, normal, nah, tief, schwenk): Establishing = weit, Spannung = nah, Bedrohung von unten = tief. Nie zwei Szenen hintereinander mit gleicher Kamera und gleichem Hintergrund.
-- Szenen: mindestens 9, mehrere Figuren nur laut `story/bible.md` (Rohr 4 als Umriss, Mika). Hintergrund in jeder zweiten Szene wechseln.
-- Muster und Neuheit: Der Validator verlangt ab Folge 2 das Bildmuster aus `stil/stellschrauben.json` (Abschnitt `muster`: Orte, Requisiten, Posen, Kameras, Einblendungen, Menge) und Neues gegenueber der Vorfolge: mindestens `neue_orte_min` Orte, die in der Vorfolge nicht vorkamen, ein neues Requisit, anderer Ort in Szene 1. Fuelle das Feld `neu` (z. B. `["Ort: wasserturm", "Requisit: schluessel", "Neue Regel 3"]`). Die Geschichte muss jede Folge etwas Neues zeigen (neuer Ort, neue Figur nach Bibel-Eintrag, neue Regel, neue Wendung), nicht dieselben Szenen wiederholen.
-- Jede Szene mit Figur bekommt eine `pose` (Abwechslung, nie zweimal dieselbe hintereinander), mindestens 3 Szenen mit `requisiten` (z. B. funkgeraet, handy, zettel, tuer_spalt), mindestens 1 Szene mit `menge` oder Dorf-Figuren auf `dorf_strasse`/`hof_nebel`. Mindestens 5 verschiedene Orte pro Folge.
-- Nur Figuren und Orte aus der Bibel und `schema/backgrounds.json`. Neue Figuren zuerst in die Bibel eintragen (nur Oeffentliches).
-- Datei `story/episodes/EPnn.json` (Format siehe `schema/scene_format.md`; Figuren immer mit `x`, `hoehe` weglassen). Pruefen: `python3 scripts/validate_scene.py story/episodes/EPnn.json`.
-- Datei `veroeffentlichung/EPnn.json`: `titel` (kein Spoiler), `beschreibung` (Kurzinhalt ohne Aufloesung, die zwei Optionen als "A: ..." und "B: ...", Satz "Fiktive Horror-Serie, komplett KI-generiert (Grafik und Stimme). Stimme: Thorsten-Voice (CC0).", 5 Hashtags), `tags`, `kommentar` (Abstimmungsaufruf, "Schreibt A oder B"), `publish_at` (heute 09:00 Europa/Berlin als UTC-ISO, z. B. 2026-12-22T08:00:00Z, Berechnung siehe morgen.md).
+## Sprache
+- Du-Form, Gegenwart. Sätze mit 3 bis 9 Wörtern, höchstens 13. Verben statt Adjektive.
+- Keine Erklärungen, keine Floskeln („plötzlich“, „auf einmal“, „unheimlich“, „ein kalter Schauer“). Sagen, was passiert.
+- Konkrete Zahlen, Uhrzeiten, Gegenstände.
+- Humor ist in den ersten 30 Sekunden erlaubt, danach nicht mehr.
+- Frau Brandt spricht höchstens dreimal, in ganzen Sätzen, siezt Mika.
+- Kontinuität: `story/bible.md`, `story/recap.md`, `story/state.json`. Alte Regeln gelten weiter.
 
-## 3. Produzieren und Uebergeben
-- `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json`
-- Schlaegt es fehl: Fehler lesen, als Techniker innerhalb von `techniker_guard.json` reparieren (nie `scripts/upload*`, `.github/workflows/upload*`, `.claude/CLAUDE.md`), einmal wiederholen. Danach noch Fehler: nichts hochladen, Bericht mit Ursache.
-- Pruefe vor der Uebergabe 3 Standbilder (`ffmpeg -ss ... -frames:v 1`) auf: Figur sichtbar, Untertitel in der Mitte, kein "|" im Bild, Regelkarte lesbar.
+## Bild
+- Pro Szene 3 bis 7 Beats. Jeder Satz bekommt mindestens eine Bildaktion auf dem passenden Wort.
+- Mimik ändert sich bei jeder neuen Information. Posen abwechseln.
+- Kamera: Ortswechsel = weit oder normal, Gegenstand = detail, Gefühl = nah, Schock = ganznah.
+- Figuren nicht vor das stellen, was gezeigt werden soll. Mikas Platz meist x 0,2 bis 0,4, das Bedrohliche rechts.
+- Jede Folge bringt mindestens zwei Orte, die in der Vorfolge nicht vorkamen, und etwas, das es noch nie gab (Figur nach Bibel-Eintrag, Gegenstand, Regel, Fähigkeit von Rohr 4). In `neu` eintragen.
 
-## 4. Abschluss
-- Warte bis zu 10 Minuten auf den Upload: `git fetch origin main` und pruefe, ob `votes/published.json` die neue Folge enthaelt (Upload-Workflow schreibt sie). Ohne Eintrag: Bericht "Upload nicht bestaetigt" (Actions-Log pruefen laesst der Nutzer).
-- `story/state.json` (last_episode, open_decision = die zwei Optionen, relationships, notes) und `story/recap.md` (3-5 Saetze) aktualisieren. Dann `git pull --rebase origin main`, Folge-JSON, Veroeffentlichungs-JSON, State und Recap committen und pushen (erst jetzt, nach dem Upload; Spoiler-Schutz).
-- Bericht in 3 Zeilen: Folgennummer, Laenge/Dateigroesse, Upload-Status. Kein Sprechtext.
+## Neues bauen
+Fehlt ein Ort, ein Gegenstand, eine Pose oder eine Einblendung, darf sie gebaut werden: `render/orte.py`, `render/figuren.py`, `render/dinge.py`, `render/ton.py`. Muster der vorhandenen Klassen übernehmen, in `schema/backgrounds.json` und `schema/scene_format.md` eintragen, neue Figuren und Orte zuerst in `story/bible.md` (nur Öffentliches). Danach Tests und Bildreihe. Höchstens ein neuer Baustein pro Folge.
+
+## Prüfschleife (Pflicht, bis alles stimmt)
+1. `python3 scripts/validate_scene.py story/episodes/EPnn.json` → OK
+2. `python3 scripts/qualitaet.py story/episodes/EPnn.json` → keine Mängel, oder jeder verbleibende Mangel ist begründet
+3. `python3 scripts/bildreihe.py story/episodes/EPnn.json --out /tmp/reihe.png --anzahl 40` ansehen (Read). Prüfen: Sieht man, was gesagt wird? Gesichter lesbar? Verdeckt jemand das Wichtige? Zweimal hintereinander fast dasselbe Bild? Auffällige Szenen einzeln: `--szene s07`.
+4. Laut lesen: Würde man nach dem ersten Satz weiterschauen? Ist der letzte Satz der stärkste?
+
+## Veröffentlichungsdaten `veroeffentlichung/EPnn.json`
+- `titel`: höchstens 60 Zeichen, Du-Situation oder Verbot, neugierig, ohne Auflösung, endet mit „| Nacht n“. Muster laut `stellschrauben.json` (`titelmuster`).
+- `beschreibung`: 2–3 Sätze ohne Auflösung, Abstimmung mit „A: …“ und „B: …“, Satz „Fiktive Horror-Serie, komplett KI-generiert (Grafik und Stimmen). Stimmen: Thorsten-Voice und Kerstin (CC0).“, 5 Hashtags.
+- `tags`, `kommentar` (Frage, A, B, „Der meistgelikte Kommentar entscheidet Nacht n+1.“), `publish_at`.

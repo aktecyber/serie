@@ -1,41 +1,24 @@
-# Stil der Serie
+# Stil der Serie (Format 2, seit 23.12.2026)
 
-Entscheidung auf Grundlage der vidIQ-Recherche vom 21.12.2026 (TikTok/Reels, deutsche und englische Regeln-Horror-Serien). Kein Pixel-Art. Gewählt: dunkle, flache 2D-Silhouetten-Optik, weil sie im deutschen Horror-Segment am häufigsten vorkommt, per Code erzeugbar ist und zum Thema passt. Nicht belegt: ob genau diese Optik besser läuft als andere 2D-Stile. Test über die ersten 5–6 Folgen.
+Die erste Optik (Silhouetten ohne Gesicht auf dunklem Grund) ist abgelöst: auf dem Handy nicht lesbar, keine Gefühle, Bild und Erzählung liefen nebeneinander her.
 
 ## Bildwelt
-- Flache Vektor-Silhouetten (Scherenschnitt-Look) mit genau einer Lichtquelle pro Bild (Lampe, Taschenlampe, Monitor). Rest im Dunkel.
-- 3 Ebenen mit Parallax (Hintergrund, Mitte, Vordergrund), dazu Nebelbänder, Filmkorn und Vignette.
-- Figuren: Umrisse ohne Gesicht, nur Augenlicht oder Helmlampe. Rohr 4 nie vollständig, nur Umriss, Augenlicht, Geräusch.
-- Rendern mit cairo (`cairocffi`) und OpenCV, keine 3D-Software, keine KI-Bilder.
+- Eigene, gezeichnete Zeichentrick-Optik: kräftige Umrisse, flache Farben, große Köpfe mit klarer Mimik. Kein Pixel-Art, keine KI-Bilder, keine 3D-Software.
+- Orte sind farbig gemalt und werden danach beleuchtet: kühles Grundlicht, warme Lampen, Mikas Helmlampe als bewegter Lichtkegel. Dunkel ist erlaubt, unlesbar nicht: Gesichter immer erkennbar.
+- Mika leuchtet immer heraus (oranger Warnanzug, gelber Helm). Bedrohliches ist blass oder schwarz mit leuchtenden Augen.
+- Rohr 4: nur Augen, Finger, Grinsen. Nie ein ganzer Körper.
+- Alles entsteht aus Code (`render/`), jede Figur und jeder Ort ist eigenes Design.
 
-## Farben
-| Verwendung | Farbe |
-|---|---|
-| Tiefes Dunkel | `#0B1220` |
-| Mittelton | `#16233A` |
-| Nebel | `#2A3B55` |
-| Warmes Licht | `#FFB347` |
-| Gefahr / Regelbalken | `#D7263D` |
-| Text | `#F2F2F2` |
+## Anzeigen
+- Oben: Kopfzeile „NACHT n“. Darunter Untertitel, höchstens 3 Wörter, aktuelles Wort bernstein, Warnwörter rot, Funkstimmen mit Namensschild.
+- Unten: Uhr, Restzeit bis 6 Uhr und Puls. Das ist der Spielstand der Serie und bleibt immer im Bild.
+- Einblendungen füllen die Mitte und stehen 0,8 bis 3 Sekunden.
+- Unterhalb von y 1560 nichts Wichtiges (dort liegt die Bedienung der App).
 
 ## Bewegung und Schnitt
-- Schnitt alle 2–3 Sekunden, dazwischen langsame Kamerafahrt (Push-in) und kurzer Zoom-Ruck beim Schnitt.
-- Bei Spannung Schnitte etwas länger, bei Schreck kurz und hart.
-- 1080x1920, 30 fps, Safe-Zone 130 px links und rechts.
-
-## Untertitel
-- Wortweise, höchstens 3 Wörter gleichzeitig, groß, in der Bildmitte.
-- Aktuelles Wort in Lampenorange `#FFB347`, Regeln und Warnwörter in Rot.
-- Zeiten aus der fertigen Tonspur (Whisper), Text aus dem Skript.
-
-## Overlays
-- `regel_karte`: großer Zettel mit Regelnummer und rotem Balken, ploppt auf.
-- `zaehler`: "NACHT 07/100" oben.
-- `funk`: Wellenlinie bei Funkverkehr, dazu Rauschen.
-- `wahl_rad`: Auswahl-Rad als Einstieg und für Abstimmungs-Sequenz am Ende.
-- `text`: einzelne Wörter oder kurze Sätze als Bildtext.
+- Schnitt im Mittel alle 1,5 bis 2,6 Sekunden, auf Wortanfang. Einstellungen wechseln zwischen weit, normal, halbnah, nah.
+- Keine Einstellung ohne Bewegung: Kamera schiebt leicht, Figuren atmen, blinzeln, reagieren.
 
 ## Ton
-- Dunkle Musik leise, ein Drone und tiefe Töne, Soundeffekte (Knarren, Wasser, Metall), Stille vor dem Cliffhanger.
-- Sprecher laut vor Musik, Lautstärkeabgleich mit FFmpeg.
-- Sound-Effekte nur aus freien Quellen (CC0), siehe `THIRD_PARTY.md`.
+- Musik in d-Moll, vier Spannungsstufen, weicht der Stimme aus. Stille ist ein Mittel, kein Fehler.
+- Alles selbst erzeugt (`render/ton.py`). Lautheit −14 LUFS.

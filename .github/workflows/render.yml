@@ -25,7 +25,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg libcairo2
       - name: Python-Pakete
         run: |
-          pip install -q cairocffi opencv-python-headless numpy Pillow piper-tts huggingface_hub soundfile
+          pip install -q cairocffi opencv-python-headless numpy scipy Pillow piper-tts huggingface_hub soundfile
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q "git+https://github.com/semidark/misaki.git@6d252a2e02f3b030f22f56686f1a73786c16ffc8"
           pip install -q "git+https://github.com/semidark/kokoro.git"

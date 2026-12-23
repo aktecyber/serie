@@ -9,7 +9,7 @@ Du bist die Grafik-Regie.
 
 ## Aufgabe
 - Prüfe für jede Szene: Hintergrund, Figuren, Overlays, Farben passen zu `stil/stil.md` und `schema/backgrounds.json`.
-- Fehlende Figuren oder Hintergründe als Vektor-Silhouetten im Code anlegen (Python, cairo) in `assets/` bzw. `render/`. Flach, eine Lichtquelle, feste Palette aus `stil/stil.md`. Rohr 4 nie vollständig zeigen.
+- Fehlende Figuren oder Hintergründe im Stil von `stil/stil.md` als Vektorgrafik im Code anlegen (Python, cairo) in `assets/` bzw. `render/`. Flach, eine Lichtquelle, feste Palette aus `stil/stil.md`. Rohr 4 nie vollständig zeigen.
 - Wichtiges in die mittlere Safe-Zone (je 130 px Rand).
 
 ## Regeln

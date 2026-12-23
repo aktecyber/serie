@@ -1,119 +1,88 @@
 {
-  "_hinweis": "Nur diese Werte darf der Analyst drehen, pro Folge hoechstens EINE. Aktueller Wert in 'wert'.",
-  "hook_max_woerter": {
-    "wert": 8,
-    "min": 5,
-    "max": 10
-  },
-  "sprechwoerter": {
-    "wert": 157,
-    "min": 145,
-    "max": 230
-  },
-  "regelkarte_spaetestens_sekunde": {
-    "wert": 15,
-    "min": 3,
-    "max": 25
-  },
-  "szenenzahl": {
-    "wert": 9,
-    "min": 6,
-    "max": 12
-  },
-  "titelmuster": {
-    "wert": "verbot_grossbuchstaben",
-    "optionen": [
-      "nacht_nummer",
-      "verbot_grossbuchstaben",
-      "frage"
-    ]
-  },
-  "cliffhanger": {
-    "wert": "geraeusch",
-    "optionen": [
-      "geraeusch",
-      "stimme",
-      "entdeckung",
-      "verschwinden"
-    ]
+  "_hinweis": "Stellschrauben fuer den Analysten (Format 2, ab Fassung 4 von Folge 1). Pro Fassung mit Analytics genau eine drehen, immer innerhalb von min/max bzw. optionen.",
+  "skript": {
+    "hook_max_woerter": {
+      "wert": 7,
+      "min": 4,
+      "max": 10
+    },
+    "sprechwoerter": {
+      "wert": 190,
+      "min": 150,
+      "max": 280,
+      "hinweis": "ca. 2,1 Woerter pro Sekunde"
+    },
+    "regelkarte_spaetestens_sekunde": {
+      "wert": 26,
+      "min": 6,
+      "max": 35
+    },
+    "szenenzahl": {
+      "wert": 18,
+      "min": 12,
+      "max": 24
+    },
+    "titelmuster": {
+      "wert": "du_situation",
+      "optionen": [
+        "du_situation",
+        "verbot",
+        "frage",
+        "nacht_nummer"
+      ]
+    },
+    "cliffhanger": {
+      "wert": "stimme",
+      "optionen": [
+        "geraeusch",
+        "stimme",
+        "entdeckung",
+        "verschwinden"
+      ]
+    }
   },
   "look": {
-    "_hinweis": "Optik/Technik. Der Renderer liest nur diesen Abschnitt (render/look.py). Standardwerte = bisheriges Aussehen.",
-    "untertitel_y": {
-      "wert": 0.667,
-      "min": 0.4,
-      "max": 0.85
-    },
     "untertitel_groesse": {
-      "wert": 124,
-      "min": 64,
-      "max": 150
+      "wert": 118,
+      "min": 84,
+      "max": 140
+    },
+    "untertitel_y": {
+      "wert": 350,
+      "min": 300,
+      "max": 520
     },
     "schnittlaenge_faktor": {
-      "wert": 0.8,
+      "wert": 1.0,
       "min": 0.6,
-      "max": 1.5
+      "max": 1.6
     },
     "zoom_ruck": {
-      "wert": 0.08,
-      "min": 0.0,
+      "wert": 0.05,
+      "min": 0,
       "max": 0.12
     },
     "nebel": {
       "wert": 1.0,
-      "min": 0.0,
-      "max": 1.6
+      "min": 0,
+      "max": 2
     },
-    "korn": {
+    "helligkeit": {
       "wert": 1.0,
-      "min": 0.0,
-      "max": 2.0
-    }
-  },
-  "muster": {
-    "_hinweis": "Bildmuster jeder Folge, vom Validator erzwungen (ab Folge 2). Analyst darf pro Folge eine Schraube drehen.",
-    "orte_min": {
-      "wert": 5,
-      "min": 3,
-      "max": 8
-    },
-    "requisiten_min": {
-      "wert": 3,
-      "min": 1,
-      "max": 8
-    },
-    "posen_min": {
-      "wert": 4,
-      "min": 2,
-      "max": 9
-    },
-    "kameras_min": {
-      "wert": 3,
-      "min": 2,
-      "max": 5
-    },
-    "einblendungen_min": {
-      "wert": 3,
-      "min": 1,
-      "max": 8
-    },
-    "menge_min": {
-      "wert": 1,
-      "min": 0,
-      "max": 3
-    },
-    "neue_orte_min": {
-      "wert": 2,
-      "min": 0,
-      "max": 4
+      "min": 0.75,
+      "max": 1.35
     }
   },
   "ton": {
-    "_hinweis": "Lautstaerke-Anteile des selbst erzeugten Tons.",
+    "musik": {
+      "wert": 1.0,
+      "min": 0,
+      "max": 1.8
+    },
     "raumton": {
       "wert": 1.0,
-      "min": 0.0,
-      "max": 2.0
+      "min": 0,
+      "max": 2
     },
     "effekte": {
       "wert": 1.0,
@@ -122,8 +91,37 @@
     },
     "bass": {
       "wert": 1.0,
-      "min": 0.0,
+      "min": 0,
       "max": 1.6
+    }
+  },
+  "muster": {
+    "_hinweis": "Mindestwerte, vom Validator erzwungen",
+    "orte_min": {
+      "wert": 5,
+      "min": 3,
+      "max": 10
+    },
+    "aktionen_min": {
+      "wert": 60,
+      "min": 30,
+      "max": 130,
+      "hinweis": "Beats ohne automatische Schnitte"
+    },
+    "einblendungen_min": {
+      "wert": 4,
+      "min": 2,
+      "max": 9
+    },
+    "mimik_min": {
+      "wert": 6,
+      "min": 3,
+      "max": 11
+    },
+    "neue_orte_min": {
+      "wert": 2,
+      "min": 0,
+      "max": 5
     }
   }
 }

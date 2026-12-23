@@ -1,14 +1,16 @@
 # Drittanbieter
 
+Bilder, Figuren, Musik und Geräusche sind vollständig selbst erzeugt. Verwendete Werkzeuge und Stimmen:
+
 | Projekt | Lizenz | Verwendung |
 |---|---|---|
+| Kokoro (hexgrad) mit deutschem Fork von semidark, misaki | Apache-2.0 | Sprachausgabe Erzähler |
+| Thorsten-Voice (Datensatz und Kokoro-Feintuning) | CC0 / Apache-2.0 | Erzählerstimme |
+| Piper (piper-tts) | GPL-3.0 | Sprachausgabe als eigenes Programm, nicht im Repo eingebunden |
+| Piper-Stimme `de_DE-kerstin-low` | Datensatz CC0 | Frau Brandt, Rohr 4 |
+| faster-whisper (Whisper small) | MIT | nur Prüfung der Verständlichkeit |
+| cairocffi | BSD-3-Clause | Zeichnen |
+| OpenCV | Apache-2.0 | Kamera, Licht |
+| NumPy, SciPy, Pillow | BSD / HPND | Berechnung, Schrift |
+| Schrift Anton | OFL 1.1 | Texte (`assets/fonts/Anton-OFL.txt`) |
 | tokentrim (ahkamboh) | MIT | Vorlage für die Modell-Stufen der Agents |
-| pixlrt | Apache-2.0 | nicht mehr geplant (Stil ist jetzt flaches 2D, kein Pixel-Art) |
-| cairocffi | BSD-3-Clause | Zeichnen der Silhouetten-Bilder (pip) |
-| OpenCV | Apache-2.0 | Bildbearbeitung und Zusammenbau der Frames (pip) |
-| Piper (piper-tts) | GPL-3.0 | Sprachausgabe, läuft als eigenes Programm in Actions, nicht im Repo eingebunden |
-| Thorsten-Voice (Stimmen für Piper) | CC0 | Erzählerstimme, siehe `stil/stimme.md` |
-| Kenney Audio | CC0 | Sound-Effekte (kommen später als Dateien in `assets/sfx/`) |
-| Remotion | eigene Lizenz | nicht eingebunden, Lizenz noch zu klären |
-
-Bewusst nicht verwendet: token-optimizer (PolyForm Noncommercial), claude-model-router (nicht gepflegt, verändert die globale CLAUDE.md).

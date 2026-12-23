@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -67,36 +68,53 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class MusterTest(unittest.TestCase):
-    def _ep(self, nr, orte, neu=True, props_=("handy",)):
-        sc = []
-        for i, o in enumerate(orte):
-            d = {"id": f"s{i}", "background": o, "voice": "a b c", "seconds": 5,
-                 "characters": [{"sprite": "mika", "x": 0.5, "pose": ["steht", "geht", "rennt", "hockt", "zeigt"][i % 5]}],
-                 "kamera": ["weit", "normal", "nah"][i % 3]}
-            if i < len(props_):
-                d["requisiten"] = [{"typ": props_[i]}]
-            d["overlays"] = [{"type": "zahl", "wert": "1"}] if i < 3 else []
-            if i == 0:
-                d["characters"].append({"sprite": "menge", "x": 0.5, "n": 5})
-            sc.append(d)
-        e = {"series": "x", "episode": nr, "title": "t", "scenes": sc, "cta": {"options": ["a", "b"]}}
-        if neu:
-            e["neu"] = ["Ort: wasserturm"]
-        return e
+class FolgenPruefung(unittest.TestCase):
+    def _ep(self):
+        import json
+        return json.load(open(os.path.join(ROOT, "tests", "fixtures", "ep_demo.json"), encoding="utf-8"))
 
-    def test_muster_and_neuheit(self):
-        import json, tempfile
-        from pathlib import Path
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    def test_demo_ist_technisch_ok(self):
         import validate_scene as V
-        orte = ["hof_nebel", "flur", "schaltraum", "funkbuero", "rohrkeller", "wasserturm"]
-        with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "EP02.json"
-            ok = self._ep(2, orte, props_=("handy", "zettel", "kerze"))
-            self.assertEqual(V.muster_fehler(ok, p), [])
-            self.assertTrue(any("neu" in e for e in V.muster_fehler(self._ep(2, orte, neu=False, props_=("handy", "zettel", "kerze")), p)))
-            self.assertTrue(any("Requisiten" in e for e in V.muster_fehler(self._ep(2, orte, props_=("handy",)), p)))
-            Path(d, "EP01.json").write_text(json.dumps(self._ep(1, orte, props_=("handy", "zettel", "kerze"))))
-            fehler = V.muster_fehler(ok, p)
-            self.assertTrue(any("Orte, die in der Vorfolge" in e for e in fehler))
+        self.assertEqual(V.technik(self._ep()), [])
+
+    def test_beispiel_ist_technisch_ok(self):
+        import validate_scene as V
+        with open(os.path.join(ROOT, "schema", "beispiel.json"), encoding="utf-8") as f:
+            self.assertEqual(V.technik(json.load(f)), [])
+
+    def test_findet_fehler(self):
+        import validate_scene as V
+        for aendere, wort in ((lambda e: e["szenen"][0]["beats"].append({"bei": "Banane"}), "Banane"), (lambda e: e["szenen"][0].update(ort="mond"), "mond"),
+                              (lambda e: e["szenen"][0]["beats"][0].update(pose="fliegt"), "fliegt"), (lambda e: e["szenen"][1].update(rohr4="augen"), "rohr4"),
+                              (lambda e: e["szenen"][0].update(text="Um 3 Uhr klopft es. Dreh dich um. Klopfen."), "Zahlen"), (lambda e: e["wahl"].update(optionen=["a"]), "wahl")):
+            e = self._ep()
+            aendere(e)
+            f = V.technik(e)
+            self.assertTrue(any(wort in x for x in f), (wort, f))
+
+    def test_dramaturgie_lehnt_magere_folge_ab(self):
+        import validate_scene as V
+        f = V.dramaturgie(self._ep(), "/tmp/EP01.json")
+        self.assertTrue(any("Woerter" in x for x in f))
+        self.assertTrue(any("Beats" in x for x in f))
+
+    def test_ich_form_verboten(self):
+        import validate_scene as V
+        e = self._ep()
+        e["szenen"][0]["text"] = "Ich gehe los."
+        self.assertTrue(any("Du-Form" in x for x in V.dramaturgie(e, "/tmp/EP01.json")))
+
+
+class KommentarNachtrag(unittest.TestCase):
+    def test_ziel_ist_letztes_nicht_ersetztes_video(self):
+        import kommentar_nachtragen as K
+        d = {"episodes": [{"episode": 1, "video_id": "a", "ersetzt": True}, {"episode": 1, "video_id": "b"}]}
+        self.assertEqual(K.ziel(d), ("b", 1))
+        self.assertEqual(K.ziel(d, "x", "2"), ("x", 2))
+        self.assertEqual(K.ziel({}), (None, None))
+
+    def test_erkennt_eigenen_kommentar(self):
+        import kommentar_nachtragen as K
+        i = [{"snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "UC1"}}}}}]
+        self.assertTrue(K.schon_da(i, "UC1"))
+        self.assertFalse(K.schon_da(i, "UC2"))

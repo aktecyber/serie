@@ -1,11 +1,19 @@
-"""Zeichen-Helfer (cairo) für Hintergründe, Figuren und Overlays."""
+"""Zeichen-Helfer (cairo). Zwei Koordinatensysteme:
+Bild  = 1080x1920 (Ausgabe), Welt = 1680x2240 (Buehne, Boden bei FLOOR). x in Szenen: 0..1 = sichtbarer Bereich bei Kamera "normal"."""
 import math
 
 import cairocffi as cairo
 import numpy as np
 
-OW, OH = 1080, 1920          # Ausgabegröße
-PW, PH = 1296, 2304          # Bühne (20 % größer, Platz für Kamerafahrten)
+OW, OH = 1080, 1920
+PW, PH = 1680, 2240
+FLOOR = 1560
+AUS = "#0D1420"              # Umrisslinie
+
+
+def wx(x):
+    """Szenen-x (0..1) -> Welt-x."""
+    return (PW - OW) / 2 + float(x) * OW
 
 
 def hexc(h, a=1.0):
@@ -13,20 +21,9 @@ def hexc(h, a=1.0):
     return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
 
 
-def surface(w, h, alpha=False):
-    fmt = cairo.FORMAT_ARGB32 if alpha else cairo.FORMAT_RGB24
-    s = cairo.ImageSurface(fmt, w, h)
-    c = cairo.Context(s)
-    c.set_antialias(cairo.ANTIALIAS_BEST)
-    return s, c
-
-
-def to_array(s):
-    """cairo-Fläche -> numpy (h, w, 4) BGRA (bei ARGB32 vormultipliziert)."""
-    s.flush()
-    w, h, stride = s.get_width(), s.get_height(), s.get_stride()
-    buf = np.frombuffer(s.get_data(), dtype=np.uint8).reshape(h, stride // 4, 4)
-    return buf[:, :w, :].copy()
+def misch(a, b, k):
+    a, b = hexc(a), hexc(b)
+    return "#%02X%02X%02X" % tuple(int(round((a[i] * (1 - k) + b[i] * k) * 255)) for i in range(3))
 
 
 def src(c, color, a=1.0):
@@ -39,23 +36,79 @@ def rect(c, x, y, w, h, color, a=1.0):
     c.fill()
 
 
-def poly(c, pts, color, a=1.0):
+def rrect_pfad(c, x, y, w, h, r):
+    r = min(r, w / 2, h / 2)
+    c.new_sub_path()
+    c.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    c.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
+    c.close_path()
+
+
+def rrect(c, x, y, w, h, r, color, a=1.0, rand=None, rb=0):
+    rrect_pfad(c, x, y, w, h, r)
+    src(c, color, a)
+    if rand and rb:
+        c.fill_preserve()
+        src(c, rand)
+        c.set_line_width(rb)
+        c.stroke()
+    else:
+        c.fill()
+
+
+def poly(c, pts, color, a=1.0, rand=None, rb=0):
     src(c, color, a)
     c.move_to(*pts[0])
     for p in pts[1:]:
         c.line_to(*p)
     c.close_path()
-    c.fill()
+    if rand and rb:
+        c.fill_preserve()
+        src(c, rand)
+        c.set_line_width(rb)
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        c.stroke()
+    else:
+        c.fill()
 
 
-def ellipse(c, x, y, rx, ry, color, a=1.0):
-    src(c, color, a)
+def ellipse(c, x, y, rx, ry, color, a=1.0, rand=None, rb=0):
     c.save()
     c.translate(x, y)
-    c.scale(rx, ry)
+    c.scale(max(rx, 0.01), max(ry, 0.01))
+    c.new_sub_path()
     c.arc(0, 0, 1, 0, 2 * math.pi)
     c.restore()
-    c.fill()
+    src(c, color, a)
+    if rand and rb:
+        c.fill_preserve()
+        src(c, rand)
+        c.set_line_width(rb)
+        c.stroke()
+    else:
+        c.fill()
+
+
+def linie(c, pts, breite, color, a=1.0, rund=True):
+    src(c, color, a)
+    c.set_line_width(breite)
+    c.set_line_cap(cairo.LINE_CAP_ROUND if rund else cairo.LINE_CAP_BUTT)
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    c.move_to(*pts[0])
+    for p in pts[1:]:
+        c.line_to(*p)
+    c.stroke()
+
+
+def kurve(c, p0, p1, p2, p3, breite, color, a=1.0):
+    src(c, color, a)
+    c.set_line_width(breite)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(*p0)
+    c.curve_to(*p1, *p2, *p3)
+    c.stroke()
 
 
 def vgrad(c, x, y, w, h, top, bottom, a1=1.0, a2=1.0):
@@ -90,27 +143,23 @@ def glow(c, x, y, r, color, a=0.6):
     c.restore()
 
 
-def cone(c, x, y, ang, spread, length, color, a=0.35):
-    """Lichtkegel von (x, y) in Richtung ang (Bogenmaß)."""
+def bild(c, spr, x, y, a=1.0, sx=1.0, sy=None):
+    """Vormultipliziertes BGRA-Sprite in einen cairo-Kontext malen."""
+    h, w = spr.shape[:2]
+    buf = np.ascontiguousarray(spr)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h, data=bytearray(buf.tobytes()), stride=w * 4)
     c.save()
-    c.set_operator(cairo.OPERATOR_ADD)
-    g = cairo.RadialGradient(x, y, 0, x, y, length)
-    g.add_color_stop_rgba(0, *hexc(color, a))
-    g.add_color_stop_rgba(1, *hexc(color, 0))
-    c.set_source(g)
-    c.move_to(x, y)
-    c.line_to(x + length * math.cos(ang - spread), y + length * math.sin(ang - spread))
-    c.line_to(x + length * math.cos(ang + spread), y + length * math.sin(ang + spread))
-    c.close_path()
-    c.fill()
+    c.translate(x, y)
+    c.scale(sx, sy if sy is not None else sx)
+    c.set_source_surface(s, 0, 0)
+    c.paint_with_alpha(a)
     c.restore()
 
 
-def fogband(c, y, h, a=0.12, color="#2A3B55"):
-    g = cairo.LinearGradient(0, y, 0, y + h)
-    g.add_color_stop_rgba(0, *hexc(color, 0))
-    g.add_color_stop_rgba(0.5, *hexc(color, a))
-    g.add_color_stop_rgba(1, *hexc(color, 0))
-    c.set_source(g)
-    c.rectangle(0, y, PW, h)
-    c.fill()
+def flaeche(w, h, alpha=False):
+    """numpy-Puffer (h, w, 4) + cairo-Kontext darauf."""
+    buf = np.zeros((h, w, 4), np.uint8)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32 if alpha else cairo.FORMAT_RGB24, w, h, data=buf, stride=w * 4)
+    c = cairo.Context(s)
+    c.set_antialias(cairo.ANTIALIAS_DEFAULT)
+    return buf, s, c

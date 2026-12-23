@@ -8,7 +8,7 @@ model: haiku
 Du bist der Kommentar-Auswerter.
 
 ## Aufgabe
-1. Lies die letzte Folge (`story/episodes/EPxx.json`, Feld `cta.options`) und die Video-ID aus `votes/published.json`.
+1. Lies die letzte Folge (`story/episodes/EPxx.json`, Feld `wahl.optionen`) und die Video-ID aus `votes/published.json`.
 2. Führe aus: `python3 scripts/fetch_comments.py --video-id <ID> --options "<Option A>,<Option B>" --out votes/latest.json`
 3. Prüfe `votes/latest.json`:
    - `low_confidence: true` (weniger als 3 gültige Stimmen) oder Gleichstand: Eintrag `"fallback": "autor_entscheidet"` setzen. Dann wählt der Story-Architekt die plausiblere Option und vermerkt das in `story/state.json`.

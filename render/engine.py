@@ -1,208 +1,372 @@
-"""Folgen-JSON -> Video (1080x1920, 30 fps)."""
-import json
+"""Folgen-JSON -> Video (1080x1920, 30 fps). Szenen werden parallel gerendert und dann verbunden."""
 import math
+import os
 import random
 import subprocess
 import tempfile
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cairocffi as cairo
 import cv2
 import numpy as np
 
-from . import audio as A
-from . import backgrounds, figures, props
-from . import overlays as O
-from .captions import CaptionTrack, words_timing
-from .draw import OH, OW, PH, PW
-from .fx import Fx, flicker_value
+from . import dinge, figuren, hud, orte, regie
 from . import look as LOOK
+from . import ton as TON
+from .draw import FLOOR, OH, OW, PH, PW, ellipse, flaeche, linie, rect, wx
+from .licht import Q, Licht
 
-SHOT_LEN = {"ruhig": 3.0, "normal": 2.4, "schnell": 1.5}
-TAIL = 0.45          # Atempause nach dem Sprechen
-LEAD = 0.25          # Beginn der Sprache in der Szene
-
-
-def compose_plate(bg_name, characters, key=None, prop_specs=None):
-    """Hintergrund + Figuren (mit additiven Lichtkegeln) zu einer Bühne. key = Phasen je Figur (Animation)."""
-    img, floor = backgrounds.render_background(bg_name)
-    bgra = np.ascontiguousarray(np.dstack([img, np.full(img.shape[:2], 255, np.uint8)]))
-    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, PW, PH, data=bgra, stride=PW * 4)
-    ctx = cairo.Context(surf)
-    ctx.set_antialias(cairo.ANTIALIAS_BEST)
-    for spec in prop_specs or []:
-        props.draw_prop(ctx, spec, floor, PW, q=(key[len(characters or [])] if key and len(key) > len(characters or []) else 0))
-    for i, spec in enumerate(characters or []):
-        figures.draw_character(ctx, spec, floor, PW, q=(key[i] if key else 0))
-    surf.flush()
-    plate = bgra[:, :, :3].copy()
-    return plate, floor
+FPS = regie.FPS
 
 
-KAMERA = {            # (Zoom-Zusatz, Hoehe cy, Schwenk in px)
-    "weit": (-0.02, 0.50, 40),
-    "normal": (0.0, 0.50, 90),
-    "nah": (0.30, 0.38, 60),
-    "tief": (0.12, 0.62, 80),
-    "schwenk": (0.06, 0.50, 260),
-}
+def _baue_figuren(specs):
+    figs, gruppen = [], {}
+    for sp in specs or []:
+        if sp["wer"] == "menge":
+            n, b, x = int(sp.get("n", 7)), float(sp.get("breite", 1.1)), float(sp.get("x", 0.5))
+            gid = sp.get("id", "menge")
+            ids = []
+            for i in range(n):
+                hinten = i % 2
+                f = figuren.Figur({"wer": "kind" if (n >= 6 and i == n - 2) else "dorf", "nr": i + int(sp.get("start", 0)), "id": f"{gid}{i}", "x": x + b * ((i + 0.5) / n - 0.5),
+                                   "tiefe": float(sp.get("tiefe", -20)) - 46 * hinten, "groesse": (0.60 if (n >= 6 and i == n - 2) else 0.94 - 0.06 * hinten),
+                                   "pose": sp.get("pose", "steht"), "mimik": sp.get("mimik", "leer"), "blick": sp.get("blick", "kamera"), "sichtbar": sp.get("sichtbar", True)})
+                figs.append(f)
+                ids.append(f)
+                gruppen[f.id] = [f]
+            gruppen[gid] = ids
+        else:
+            f = figuren.Figur(sp)
+            figs.append(f)
+            gruppen[f.id] = [f]
+    return figs, gruppen
 
 
-def shots_for(scene_id, dur, tempo, fig_x, faktor=1.0, kamera="normal"):
-    kz, ky, pan = KAMERA.get(kamera, KAMERA["normal"])
-    seg = SHOT_LEN.get(tempo, SHOT_LEN["normal"]) * faktor
-    n = max(1, int(round(dur / seg)))
-    rng = random.Random(zlib.crc32(scene_id.encode()))
-    shots = []
+class Kamera:
+    def __init__(self):
+        self.z, self.cx, self.cy = 1.0, PW / 2, PH / 2
+        self.t0, self.art, self.ziel, self.glatt, self.alt = 0.0, "normal", None, False, None
+        self.fx = None
+
+    def setze(self, b, t):
+        self.alt = (self.z, self.cx, self.cy)
+        self.t0, self.art, self.ziel = t, b["kamera"], b.get("ziel")
+        self.glatt = bool(b.get("gleiten"))
+        self.rein = float(b.get("fahrt", 1.0))
+        self.fx = None
+
+    def rechne(self, t, dt, punkt, ruck, mitte_x):
+        """punkt = (x, y) des Ziels in Weltkoordinaten oder None"""
+        u = t - self.t0
+        z = regie.KAMERAS.get(self.art, 1.0) * (1 + 0.022 * self.rein * min(u, 4))
+        if punkt:
+            px, py = punkt
+            self.fx = px if self.fx is None else self.fx + (px - self.fx) * min(1, dt * 5)
+            cx = self.fx
+            if self.art in ("normal", "weit"):
+                cx = PW / 2 + (self.fx - PW / 2) * 0.35
+                cy = PH / 2
+            else:
+                cy = py + (OH / 2 - (900 if self.art != "halbnah" else 800)) / z
+        else:
+            cx, cy = PW / 2 + (mitte_x - PW / 2) * 0.25, PH / 2
+        if self.glatt and u < 0.7 and self.alt:
+            k = hud.ease(u / 0.7)
+            z = self.alt[0] * (1 - k) + z * k
+            cx = self.alt[1] * (1 - k) + cx * k
+            cy = self.alt[2] * (1 - k) + cy * k
+        elif u < 0.4 and not self.glatt:
+            z *= 1 + ruck * math.exp(-u / 0.07)
+        cx += 5 * math.sin(t * 0.9) + 2.5 * math.sin(t * 2.3)
+        cy += 4 * math.sin(t * 1.1 + 1)
+        z = max(z, 0.862)
+        hw, hh = OW / 2 / z, OH / 2 / z
+        self.z, self.cx, self.cy = z, min(max(cx, hw), PW - hw), min(max(cy, hh), PH - hh)
+        return self.z, self.cx, self.cy
+
+
+def bilder_szene(p, plan, nur=None):
+    """Generator: BGRX-Bild je Frame. nur = Menge von Bildnummern (Standbilder): andere werden nur weitergerechnet."""
+    s, look = p["s"], plan["look"]
+    ort = orte.REGISTRY[s["ort"]]()
+    pbuf, ps, pc = flaeche(PW, PH)
+    ort.malen(pc)
+    ps.flush()
+    figs, gruppen = _baue_figuren(s.get("figuren"))
+    ro = figuren.Rohr4(*ort.rohr4) if ort.rohr4 else None
+    if ro and s.get("rohr4"):
+        ro.tu({"zustand": s["rohr4"]})
+        ro.w.update(ro.z)
+    dingel = []
+    for i, r in enumerate(s.get("requisiten", [])):
+        ax, ay = ort.anker.get(r.get("anker"), (wx(r.get("x", 0.5)), float(r.get("y", 1180))))
+        dingel.append({"id": r.get("id", r["typ"]), "typ": r["typ"], "x": ax, "y": ay, "g": float(r.get("groesse", 1.4)), "w": float(r.get("winkel", 0)), "da": r.get("sichtbar", True)})
+    licht = Licht()
+    fr, frs, c = flaeche(OW, OH)
+    kam = Kamera()
+    rng = random.Random(zlib.crc32(s["id"].encode()))
+    staub = [(rng.uniform(0, PW), rng.uniform(200, FLOOR), rng.uniform(2, 4.5), rng.uniform(0, 6.28), rng.uniform(8, 30)) for _ in range(46)]
+    regen = [(rng.uniform(-60, OW), rng.uniform(0, OH), rng.uniform(.8, 1.3)) for _ in range(90)] if s.get("wetter") == "regen" else []
+    nr = np.random.default_rng(3)
+    nb = nr.random((34, 68)).astype(np.float32)
+    nb = cv2.GaussianBlur(cv2.resize(np.hstack([nb, nb[:, :8]]), (OW // Q * 2 + 60, OH // Q), interpolation=cv2.INTER_CUBIC), (0, 0), 26)
+    nb = np.clip((nb - nb.min()) / (nb.max() - nb.min()) * 1.15 - 0.22, 0, 1)
+    dichte = look["nebel"] * float(s.get("nebel", 1.5 if ort.aussen else 0.7))
+    nebel = (nb[:, :, None] * np.array([34, 27, 20], np.float32) * min(1.6, dichte)).astype(np.uint8)
+    wahl = hud.Wahl(s["_wahl"]["frage"], s["_wahl"]["optionen"]) if s.get("_wahl") else None
+    ut = None if wahl or not p["woerter"] or s.get("untertitel") is False else hud.Untertitel(p["woerter"], p["sprecher"], int(look["untertitel_groesse"]), int(look["untertitel_y"]))
+    beats, bi = p["beats"], 0
+    einb, einb_t0, einb_bis = None, 0.0, 0.0
+    effekte, lz, lz_t = [], s.get("licht", "an"), -9.0
+    n = int(round(p["dauer"] * FPS))
+    g0 = int(round(p["t0"] * FPS))
+    spr = p["sprecher"]
+    warte = []                                   # zeitversetzte Aktionen (Menge)
     for i in range(n):
-        z0 = 1.02 + kz + rng.random() * 0.06
-        z1 = z0 + (0.07 + rng.random() * 0.06) * (1 if rng.random() < 0.7 else -0.6)
-        cx = (fig_x if fig_x is not None else PW / 2) + rng.uniform(-pan, pan) + (PW / 2 - (fig_x or PW / 2)) * 0.3
-        cy = PH * (ky + rng.uniform(-0.03, 0.04))
-        shots.append((dur * i / n, dur * (i + 1) / n, max(z0, 1.0), max(z1, 1.0), cx, cy))
-    return shots
+        t, dt = i / FPS, 1 / FPS
+        while bi < len(beats) and beats[bi]["t"] <= t + 1e-6:
+            b = beats[bi]
+            bi += 1
+            if "kamera" in b:
+                kam.setze(b, t)
+            if b.get("wer"):
+                grp = gruppen.get(b["wer"], [])
+                for k, f in enumerate(grp):
+                    ver = 0.0 if len(grp) == 1 or b.get("gleichzeitig") else 0.05 * ((k * 5) % 7)
+                    warte.append((t + ver, f, b))
+                for d in dingel:
+                    if d["id"] == b["wer"] and "sichtbar" in b:
+                        d["da"] = b["sichtbar"]
+            if "rohr4" in b and ro:
+                ro.tu({"zustand": b["rohr4"]})
+            if "einblendung" in b:
+                if b["einblendung"]:
+                    einb, einb_t0, einb_bis = dinge.baue(b["einblendung"]), t, b["bis"]
+                else:
+                    einb_bis = min(einb_bis, t)
+            if "effekt" in b:
+                effekte.append((b["effekt"], t, float(b.get("dauer", 0.6))))
+            if "licht" in b:
+                lz, lz_t = b["licht"], t
+        for w in [w for w in warte if w[0] <= t + 1e-6]:
+            w[1].tu(w[2])
+        warte = [w for w in warte if w[0] > t + 1e-6]
+        li = min(len(p["huelle"]) - 1, max(0, int((t - p["vor"]) * FPS)))
+        laut = float(p["huelle"][li]) if p["vor"] <= t < p["vor"] + len(p["huelle"]) / FPS else 0.0
+        for f in figs:
+            f.spricht = f.id == spr or f.wer == spr
+            f.schritt_dt(t, dt, laut)
+        if ro:
+            ro.schritt_dt(t, dt)
+        punkt = None
+        if kam.ziel in gruppen and gruppen[kam.ziel]:
+            g = gruppen[kam.ziel]
+            punkt = (sum(f.x for f in g) / len(g), g[len(g) // 2].kopf_welt()[1])
+        elif kam.ziel in ort.anker:
+            punkt = ort.anker[kam.ziel]
+        else:
+            for d in dingel:
+                if d["id"] == kam.ziel:
+                    punkt = (d["x"], d["y"])
+        if punkt is None and kam.art in ("halbnah", "nah", "ganznah") and figs:
+            punkt = figs[0].kopf_welt()
+        mx = figs[0].x if len(figs) == 1 else PW / 2
+        z, cx, cy = kam.rechne(t, dt, punkt, look["zoom_ruck"], mx)
+        blitz = rot = 0.0
+        glitch = False
+        flack = 1.0
+        for art, te, d in effekte:
+            u = t - te
+            if art == "wackeln" and u < 0.7:
+                a = 30 * math.exp(-u * 6)
+                cx += a * math.sin(u * 83)
+                cy += a * math.cos(u * 71)
+            elif art == "blitz" and u < 0.3:
+                blitz = max(blitz, math.exp(-u * 14))
+            elif art == "rot" and u < d + 0.3:
+                rot = max(rot, 0.42 * min(1, (d + 0.3 - u) / 0.3) * (0.75 + 0.25 * math.sin(u * 12)))
+            elif art == "glitch" and u < d:
+                glitch = True
+            elif art == "flackern" and u < d:
+                flack = 0.25 if math.sin(u * 47) * math.sin(u * 19) > 0.05 else 1.0
+        einb_da = einb is not None and t < einb_bis + 0.18
+        if nur is not None and i not in nur:
+            if wahl:
+                for _, f, _ in wahl.opt:
+                    f.schritt_dt(t, dt)
+            continue
+        hw, hh = OW / 2 / z, OH / 2 / z
+        m = np.array([[z, 0, -z * (cx - hw)], [0, z, -z * (cy - hh)]], np.float32)
+        cv2.warpAffine(pbuf, m, (OW, OH), dst=fr, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        frs.mark_dirty()
+
+        def welt():
+            c.save()
+            c.translate(OW / 2, OH / 2)
+            c.scale(z, z)
+            c.translate(-cx, -cy)
+        welt()
+        ort.farbe(c, t)
+        if ro:
+            ro.zeichne(c, t, "farbe")
+        reihe = sorted(figs, key=lambda f: f.y)
+        for d in dingel:
+            if d["da"]:
+                c.save()
+                c.translate(d["x"], d["y"])
+                c.rotate(math.radians(d["w"]))
+                c.scale(d["g"], d["g"])
+                figuren._gegenstand(c, d["typ"], 0, 0, 0, t)
+                c.restore()
+        for f in reihe:
+            figuren.zeichne(c, f, t, "farbe")
+        if hasattr(ort, "davor"):
+            ort.davor(c, t)
+        for x, y, r, ph, v in staub:
+            ellipse(c, (x + v * t) % PW, y + 24 * math.sin(t * 0.5 + ph), r, r, "#FFFFFF", 0.30 + 0.25 * math.sin(t * 1.4 + ph))
+        c.restore()
+        frs.flush()
+        # Licht
+        hell = look["helligkeit"] * flack
+        amb = ort.ambient
+        ls = []
+        if lz == "aus":
+            k = hud.ease((t - lz_t) / 0.12)
+            amb = (amb[0], amb[1] * (1 - 0.62 * k))
+            if k < 1:
+                ls = [l[:-1] + (l[-1] * (1 - k),) for l in ort.licht(t)]
+        elif lz == "rot":
+            k = 0.62 + 0.38 * math.sin(t * 5.2)
+            amb = ("#FF5A4A", 0.42 + 0.22 * k)
+            ls = [("rund", PW / 2, 500, 1100, "#FF4A3A", 0.55 * k)]
+        else:
+            fl = 1.0
+            if lz == "flackern":
+                fl = 0.22 if math.sin(t * 31) * math.sin(t * 13.7) > 0.12 else 1.0
+            ls = [l[:-1] + (l[-1] * fl,) for l in ort.licht(t)]
+        for f in figs:
+            ls += figuren.lichter(f)
+        if ro and ro.w["augen"] > 0.1:
+            ls.append(("rund", ro.x, ro.y, ro.r * 3.4, "#FFDF7A", 0.55 * ro.w["augen"] * (1 - ro.zu)))
+        off = int((i + g0) * 0.5) % (OW // Q)
+        licht.rechne(fr, ls, amb, (z, cx, cy), hell, nebel[:, off:off + OW // Q])
+        frs.mark_dirty()
+        welt()
+        if lz != "aus":
+            ort.glut(c, t)
+        if ro:
+            ro.zeichne(c, t, "glut")
+        for f in reihe:
+            figuren.zeichne(c, f, t, "glut")
+        c.restore()
+        for x, y, v in regen:
+            yy = (y + t * 1900 * v) % (OH + 100) - 50
+            linie(c, [(x + 30, yy - 74), (x, yy)], 3, "#BBD6FF", 0.34)
+        if rot > 0:
+            rect(c, 0, 0, OW, OH, "#FF1E1E", rot * 0.55)
+        if blitz > 0:
+            rect(c, 0, 0, OW, OH, "#FFFFFF", blitz * 0.85)
+        if s.get("filter") == "kamera":
+            hud.ueberwachung(c, t, s.get("filter_name", "KAMERA 04"))
+        ueb = s.get("uebergang")
+        if ueb == "schwarz" and t < 0.35:
+            rect(c, 0, 0, OW, OH, "#000000", 1 - hud.ease(t / 0.35))
+        if einb_da:
+            einb.zeichne(c, t - einb_t0, laut, max(0.0, (t - einb_bis) / 0.18))
+        frs.flush()
+        if ueb == "wisch" and t < 0.16:
+            k = int(180 * (1 - t / 0.16)) | 1
+            fr[:] = cv2.blur(np.roll(fr, int(k * 2.2), axis=1), (k, 1))
+        if glitch or (ueb == "zurueck" and t < 0.5) or s.get("filter") == "zurueck":
+            r2 = random.Random(i * 7 + 1)
+            for _ in range(9):
+                y0 = r2.randint(0, OH - 60)
+                h = r2.randint(14, 130)
+                fr[y0:y0 + h] = np.roll(fr[y0:y0 + h], r2.randint(-90, 90), axis=1)
+            fr[:, 12:, 2] = fr[:, :-12, 2].copy()
+        frs.mark_dirty()
+        # Anzeigen
+        g = g0 + i
+        if wahl:
+            wahl.zeichne(c, t, dt, s["_ta"], s["_tb"])
+        elif not s.get("ohne_anzeige"):
+            hud.anzeige(c, t, plan["uhr"][g], plan["puls"][g], plan["schlag"][g])
+        hud.kopfzeile(c, plan["nacht"]["nr"], plan["nacht"].get("von", 100))
+        if ut:
+            ut.zeichne(c, t)
+        frs.flush()
+        yield i, fr
 
 
-def camera(plate, z, cx, cy):
-    vw, vh = OW / z, OH / z
-    cx = min(max(cx, vw / 2), PW - vw / 2)
-    cy = min(max(cy, vh / 2), PH - vh / 2)
-    m = np.array([[z, 0, -z * (cx - vw / 2)], [0, z, -z * (cy - vh / 2)]], dtype=np.float32)
-    return cv2.warpAffine(plate, m, (OW, OH), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+def _ffmpeg(aus):
+    return ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr0", "-s", f"{OW}x{OH}", "-r", str(FPS), "-i", "-",
+            "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M", "-g", "60", str(aus)]
 
 
-def load_episode(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+def _render_szene(arg):
+    p, plan, aus, grenze = arg
+    cv2.setNumThreads(1)
+    proc = subprocess.Popen(_ffmpeg(aus), stdin=subprocess.PIPE)
+    k = 0
+    for i, fr in bilder_szene(p, plan):
+        if grenze is not None and p["t0"] + i / FPS >= grenze:
+            break
+        proc.stdin.write(fr.tobytes())
+        k += 1
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg-Fehler in Szene {p['s']['id']}")
+    return k
 
 
-def plan_scenes(ep):
-    """Fügt die Abstimmungs-Szene am Ende an."""
-    scenes = [dict(s) for s in ep["scenes"]]
-    cta = ep.get("cta")
-    if cta:
-        frage = cta["question"]
-        scenes.append({
-            "id": "cta", "background": scenes[-1]["background"], "characters": [], "voice": frage,
-            "seconds": 5, "tempo": "ruhig", "_cta": cta,
-        })
-    return scenes
-
-
-def render_episode(ep_path, out_mp4, fps=30, voice=True, limit_seconds=None, workdir=None, log=print):
-    ep = load_episode(ep_path)
-    scenes = plan_scenes(ep)
+def render_episode(ep_path, out_mp4, voice=True, limit_seconds=None, workdir=None, log=print, kerne=None):
+    ep = regie.lade(ep_path)
+    plan = regie.plane(ep, stimme=voice)
     work = Path(workdir or tempfile.mkdtemp(prefix="nacht_"))
     work.mkdir(parents=True, exist_ok=True)
+    total = min(plan["total"], float(limit_seconds)) if limit_seconds else plan["total"]
+    auftraege = [(p, {k: v for k, v in plan.items() if k not in ("szenen", "stimmen")}, work / f"s{i:03d}.mp4", total) for i, p in enumerate(plan["szenen"]) if p["t0"] < total - 1e-6]
+    kerne = kerne or os.cpu_count() or 1
+    if kerne > 1 and len(auftraege) > 1:
+        with ProcessPoolExecutor(kerne) as ex:
+            tasks = {ex.submit(_render_szene, a): a for a in sorted(auftraege, key=lambda a: -a[0]["dauer"])}
+            audio = _ton(plan, work)
+            frames = sum(f.result() for f in tasks)
+    else:
+        audio = _ton(plan, work)
+        frames = sum(_render_szene(a) for a in auftraege)
+    lst = work / "liste.txt"
+    lst.write_text("".join(f"file '{a[2]}'\n" for a in auftraege))
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-t", f"{frames / FPS:.3f}", "-movflags", "+faststart", str(out_mp4)], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg (Verbinden): " + r.stderr[-300:])
+    hat = bool(plan["stimmen"])
+    if voice and not hat:
+        log("Hinweis: keine Sprachausgabe verfuegbar, Video ohne Stimme.")
+    log(f"Fertig: {out_mp4} ({frames} Bilder, {frames / FPS:.1f} s, Stimme: {'ja' if hat else 'nein'})")
+    return {"frames": frames, "seconds": frames / FPS, "voice": hat}
 
-    # 1) Sprache erzeugen und Szenenlängen bestimmen
-    voice_clips, durations, have_voice = [], [], False
-    for i, sc in enumerate(scenes):
-        dur = float(sc["seconds"])
-        clip = None
-        if voice and sc.get("voice"):
-            raw, flt = work / f"v{i}_raw.wav", work / f"v{i}.wav"
-            if A.speak(sc["voice"], raw) and A.filter_voice(raw, flt, sc.get("sprecher", "mika")):
-                clip = A.read_wav(flt)
-                dur = max(dur, len(clip) / A.SR + LEAD + TAIL)
-                have_voice = True
-        durations.append(dur)
-        voice_clips.append(clip)
-    if voice and not have_voice:
-        log("Hinweis: keine Sprachausgabe (Piper oder Modell fehlt), Video wird ohne Stimme erzeugt.")
 
-    starts = np.concatenate([[0.0], np.cumsum(durations)])
-    total = float(starts[-1])
-    if limit_seconds:
-        total = min(total, float(limit_seconds))
+def _ton(plan, work):
+    m = TON.mische(plan["total"], plan["stimmen"], plan["sfx"], plan["kurve"], plan["herz"], plan["stille"], LOOK.ton())
+    a, b = work / "mix.wav", work / "mix_norm.wav"
+    TON.schreibe(a, m)
+    return b if TON.normalisiere(a, b) else a
 
-    # 2) Ton mischen
-    clips = [(starts[i] + LEAD, c) for i, c in enumerate(voice_clips) if c is not None]
-    events = []
-    for i, sc in enumerate(scenes):
-        for k, name in enumerate(sc.get("sfx", [])):
-            events.append((starts[i] + 0.4 + 0.7 * k, name))
-        if i > 0 and sc.get("background") != scenes[i - 1].get("background"):
-            events.append((starts[i] - 0.05, "whoosh"))
-        for ov in sc.get("overlays", []):
-            nm = A.OVERLAY_SFX.get(ov.get("type"))
-            if nm:
-                events.append((starts[i] + float(ov.get("start", 0.3)), nm))
-        if i == len(scenes) - 1 and starts[i] > 2.4:
-            events.append((starts[i] - 2.2, "riser"))
-            events.append((starts[i] + 0.1, "bass"))
-        if i == len(scenes) - 2:
-            events.append((starts[i] + 0.2, "herzschlag"))
-    track = A.mix(total, clips, events, ton=LOOK.ton())
-    wav = work / "mix.wav"
-    A.write_wav(wav, track)
-    wav_n = work / "mix_norm.wav"
-    if A.normalize(wav, wav_n):
-        wav = wav_n
 
-    # 3) Video: Bilder an ffmpeg schicken
-    look = LOOK.load()
-    fx = Fx()
-    nacht = ep.get("nacht")
-    zaehler = O.Zaehler(nacht["nr"], nacht.get("von", 100)) if nacht else None
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24",
-           "-s", f"{OW}x{OH}", "-r", str(fps), "-i", "-", "-i", str(wav),
-           "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "3500k", "-bufsize", "7M",
-           "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_mp4)]
-    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    frame_i = 0
-    try:
-        for i, sc in enumerate(scenes):
-            if starts[i] >= total:
-                break
-            chars = sc.get("characters", [])
-            plates = {}
-
-            def get_plate(tt, sc=sc, chars=chars, plates=plates):
-                key = figures.plate_key(chars, tt) + ((int(tt * 6) % 8,) if sc.get("requisiten") else ())
-                if key not in plates:
-                    if len(plates) >= 16:
-                        plates.pop(next(iter(plates)))
-                    plates[key] = compose_plate(sc["background"], chars, key, sc.get("requisiten"))[0]
-                return plates[key]
-
-            fig_x = chars[0].get("x", 0.5) * PW if chars else None
-            shots = shots_for(sc["id"], durations[i], sc.get("tempo", "normal"), fig_x, look["schnittlaenge_faktor"], sc.get("kamera", "normal"))
-            if "_cta" in sc:
-                overs = [O.Cta(sc["_cta"]["question"], sc["_cta"]["options"])]
-                caps = None
-            else:
-                overs = [O.build(s) for s in sc.get("overlays", [])]
-                if sc.get("voice"):
-                    t_end = durations[i] - TAIL if voice_clips[i] is not None else durations[i] - 0.3
-                    words = sc.get("_words") or words_timing(sc["voice"], LEAD, max(t_end, LEAD + 0.5))
-                    caps = CaptionTrack(words)
-                else:
-                    caps = None
-            n_frames = int(round(durations[i] * fps))
-            for f in range(n_frames):
-                if (starts[i] + f / fps) >= total:
-                    break
-                t = f / fps
-                sh = next((s for s in shots if s[0] <= t < s[1]), shots[-1])
-                u = (t - sh[0]) / max(sh[1] - sh[0], 1e-6)
-                z = sh[2] + (sh[3] - sh[2]) * u + look["zoom_ruck"] * math.exp(-(t - sh[0]) / 0.07)
-                frame = camera(get_plate(t), z, sh[4], sh[5])
-                frame = fx.apply(frame, frame_i, fps, flicker=flicker_value(frame_i, fps, sc.get("licht", "ruhig")),
-                                 fog_amount=look["nebel"], grain_amount=look["korn"])
-                if zaehler is not None and "_cta" not in sc:
-                    zaehler.draw(frame, t, durations[i])
-                for o in overs:
-                    o.draw(frame, t, durations[i])
-                if caps is not None:
-                    caps.draw(frame, t, int(OH * look["untertitel_y"]), int(look["untertitel_groesse"]))
-                proc.stdin.write(frame.tobytes())
-                frame_i += 1
-    finally:
-        proc.stdin.close()
-        rc = proc.wait()
-    if rc != 0:
-        raise RuntimeError(f"ffmpeg beendete mit Fehler {rc}")
-    log(f"Fertig: {out_mp4} ({frame_i} Bilder, {frame_i / fps:.1f} s, Stimme: {'ja' if have_voice else 'nein'})")
-    return {"frames": frame_i, "seconds": frame_i / fps, "voice": have_voice}
+def standbilder(ep_path, zeiten=None, anzahl=18, stimme=False):
+    """Bilder zu Zeitpunkten (s), ohne das ganze Video zu rendern. -> [(zeit, BGR)]"""
+    plan = regie.plane(regie.lade(ep_path), stimme=stimme)
+    if zeiten is None:
+        zeiten = [plan["total"] * (k + 0.5) / anzahl for k in range(anzahl)]
+    out = []
+    for p in plan["szenen"]:
+        nr = {int((z - p["t0"]) * FPS): z for z in zeiten if p["t0"] <= z < p["t0"] + p["dauer"]}
+        if nr:
+            for i, fr in bilder_szene(p, plan, set(nr)):
+                out.append((nr[i], fr[:, :, :3].copy()))
+    return sorted(out, key=lambda x: x[0])
