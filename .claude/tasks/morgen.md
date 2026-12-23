@@ -35,12 +35,12 @@ Hat die letzte Folge noch kein `"format": 2`, ist sie im alten Stil: Punkt 2 und
 7. Neue Werte in `stil/stellschrauben.json`, neuer Eintrag in `data/verlauf.json` (`fassung`, `geaendert`, `hypothese` mit Zielzahl, `ergebnis`: null). `feedback/latest.md` (höchstens 25 Zeilen): Zahlen, Urteil, Was besser sein soll, Was ich geändert habe, Erwartung.
 
 ## 3. Folge schreiben
-**Liegt `bereit/EP<nr>.json` für die Folge vor, die heute dran ist:** Diese Fassung ist fertig geprüft. Nicht neu schreiben. `bereit/EP<nr>.json` → `story/episodes/`, `bereit/EP<nr>.meta.json` → `veroeffentlichung/EP<nr>.json` kopieren, `publish_at` setzen, weiter mit Abschnitt 4. Abschnitt 2 nur Punkt 1 und 7 (als Änderung: `hinweis` aus der Meta-Datei).
+Jede Folge ab jetzt ist Format 2 (gezeichnete Figuren, Aktionen auf dem Wort, Uhr und Puls, Du-Erzähler). `produce.py` lehnt alles andere ab, ebenso Folgen mit mehr als zwei Qualitätsmängeln und Videos mit Bildfehlern. Diese Sperren nicht umgehen oder lockern.
 
-Sonst nach `.claude/tasks/tagesfolge.md`, mit der Prüfschleife dort:
+Geschrieben wird nach `.claude/tasks/tagesfolge.md`, mit der Prüfschleife dort:
 - **ERFOLG:** Gewinner aus `votes/latest.json` umsetzen, auch wenn es schlecht für Mika ausgeht. Folge = `last_episode + 1`.
 - **WEITER:** nächste Folge wie bei ERFOLG.
-- **NEUFASSUNG:** gleiche Folgennummer, gleiche Wendung, gleiche zwei Optionen. Alles andere darf besser werden. Unterscheidet sich die neue Fassung in weniger als drei Szenen sichtbar von der alten, nicht hochladen, sondern weiter verbessern.
+- **NEUFASSUNG:** gleiche Folgennummer, gleicher Kern der Geschichte, gleiche zwei Optionen (bei alten Folgen in die Du-Form gebracht). Alles andere darf besser werden, auch die Wendung darf schärfer werden. Unterscheidet sich die neue Fassung in weniger als drei Szenen sichtbar von der alten, nicht hochladen, sondern weiter verbessern.
 
 `publish_at` = heute 09:00 Europa/Berlin als UTC-ISO:
 `python3 -c "from datetime import datetime;from zoneinfo import ZoneInfo;t=datetime.now(ZoneInfo('Europe/Berlin')).replace(hour=9,minute=0,second=0,microsecond=0);print(t.astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%dT%H:%M:%SZ'))"`
@@ -63,7 +63,7 @@ Bis zu 10 Minuten warten: `git fetch origin main`, neue `video_id` in `votes/pub
 Der Abstimmungs-Kommentar kommt automatisch nach 9 Uhr (Workflow "Kommentar nachtragen"), weil YouTube unter geplanten Videos keine Kommentare annimmt.
 
 ## 7. Abschluss
-`story/state.json`: `last_episode`, `open_decision` (Frage und Optionen aus `wahl` der Folge), `relationships`, `notes`, `versuche` (NEUFASSUNG: +1, neue Folge: `{"<nr>": 1}`). `story/recap.md`: 3–5 Sätze je Nacht, nur Veröffentlichtes; bei Neufassung den Absatz ersetzen (steht in der Meta-Datei ein `recap`, diesen nehmen). `bereit/`-Dateien dieser Folge löschen.
+`story/state.json`: `last_episode`, `open_decision` (Frage und Optionen aus `wahl` der Folge), `relationships`, `notes`, `versuche` (NEUFASSUNG: +1, neue Folge: `{"<nr>": 1}`). `story/recap.md`: 3–5 Sätze je Nacht, nur Veröffentlichtes; bei Neufassung den Absatz ersetzen.
 Dann `git pull --rebase origin main`, die geänderten Dateien einzeln hinzufügen (Folge, Veröffentlichung, `feedback/latest.md`, `stil/stellschrauben.json`, `data/verlauf.json`, State, Recap, ggf. Code), committen, pushen. Erst nach dem Upload (Spoiler-Schutz).
 Bericht in 3 Zeilen: Fall, Folge und Fassung mit Aufrufen der Vorgängerin, Upload-Status. Kein Sprechtext.
 

@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 MAX_MB = 95
+MAX_MAENGEL = 2          # aus scripts/qualitaet.py; mehr Maengel = kein Rendern, kein Upload
 
 
 def run(cmd, cwd=ROOT, check=True):
@@ -33,6 +34,33 @@ def probe(path):
     r = run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration",
              "-of", "json", str(path)])
     return json.loads(r.stdout)["streams"]
+
+
+def qualitaet(ep):
+    """Maengel aus scripts/qualitaet.py als kurze Saetze."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import qualitaet as Q
+    return [f"{m['wert']}: {m['ist']} statt {m['soll']} ({m['tun']})" for m in Q.pruefe(ep)["maengel"]]
+
+
+def helligkeiten(path):
+    """Mittlere Helligkeit (0..255) alle 0,5 s."""
+    b, h = 54, 96
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"fps=2,scale={b}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+    n = b * h
+    return [sum(r.stdout[i:i + n]) / n for i in range(0, len(r.stdout) - n + 1, n)]
+
+
+def bildfehler(path, werte=None):
+    """Weiss ueberstrahlte oder schwarze Strecken (mindestens 1 s) finden."""
+    w = helligkeiten(path) if werte is None else werte
+    out = []
+    for name, schlecht in (("ueberstrahlt", lambda v: v > 175), ("schwarz", lambda v: v < 7)):
+        for i in range(len(w) - 1):
+            if schlecht(w[i]) and schlecht(w[i + 1]):
+                out.append(f"{name} ab Sekunde {i / 2:.1f}")
+                break
+    return out
 
 
 def main():
@@ -55,6 +83,9 @@ def main():
     r = run([sys.executable, "scripts/validate_scene.py", a.episode], check=False)
     if r.returncode != 0:
         raise SystemExit("Folge besteht die Pruefung nicht:\n" + r.stdout.strip())
+    q = qualitaet(ep)
+    if len(q) > MAX_MAENGEL:
+        raise SystemExit(f"Folge hat {len(q)} Qualitaetsmaengel, erlaubt sind {MAX_MAENGEL}:\n- " + "\n- ".join(q))
     out = ROOT / "out" / f"EP{int(ep['folge']):02d}.mp4"
     out.parent.mkdir(exist_ok=True)
     if a.nur_uebergabe:
@@ -73,6 +104,9 @@ def main():
     mb = out.stat().st_size / 1e6
     if mb > MAX_MB:
         raise SystemExit(f"Video zu gross ({mb:.0f} MB)")
+    fehler = bildfehler(out)
+    if fehler:
+        raise SystemExit("Bildfehler im fertigen Video: " + "; ".join(fehler))
     print(f"Video ok: {dur:.0f} s, {mb:.1f} MB")
 
     meta_out = {"episode": ep["folge"], "titel": meta["titel"], "beschreibung": meta["beschreibung"],

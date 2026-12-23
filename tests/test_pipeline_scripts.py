@@ -118,3 +118,17 @@ class KommentarNachtrag(unittest.TestCase):
         i = [{"snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "UC1"}}}}}]
         self.assertTrue(K.schon_da(i, "UC1"))
         self.assertFalse(K.schon_da(i, "UC2"))
+
+
+class ProduktionsSperren(unittest.TestCase):
+    def test_bildfehler(self):
+        import produce as P
+        self.assertEqual(P.bildfehler(None, [60, 70, 80]), [])
+        self.assertEqual(P.bildfehler(None, [60, 230, 80]), [])          # einzelner Blitz ist erlaubt
+        self.assertTrue(P.bildfehler(None, [60, 230, 240, 80])[0].startswith("ueberstrahlt"))
+        self.assertTrue(P.bildfehler(None, [60, 2, 1])[0].startswith("schwarz"))
+
+    def test_duenne_folge_hat_zu_viele_maengel(self):
+        import produce as P
+        with open(os.path.join(ROOT, "tests", "fixtures", "ep_demo.json"), encoding="utf-8") as f:
+            self.assertGreater(len(P.qualitaet(json.load(f))), P.MAX_MAENGEL)
