@@ -1,340 +1,1169 @@
 {
-  "series": "Nachtschicht 100",
-  "episode": 1,
-  "title": "Regel eins",
-  "nacht": {
-    "nr": 1,
-    "von": 100
-  },
-  "scenes": [
+ "format": 2,
+ "serie": "Nachtschicht 100",
+ "folge": 1,
+ "titel": "Dein Name im Funk. Du darfst nicht antworten.",
+ "nacht": {
+  "nr": 1,
+  "von": 100
+ },
+ "neu": [
+  "Ort: rohrkeller, leitstelle, wasserturm, lagerkeller",
+  "Regel 1: nicht antworten, wenn das Funkgerät deinen Namen sagt",
+  "Wendung: Leitstelle ist aus, die Stimme kommt aus Rohr vier"
+ ],
+ "szenen": [
+  {
+   "id": "s01",
+   "ort": "pumpenhalle",
+   "text": "Das Funkgerät sagt deinen Namen. Du bist allein im Werk.",
+   "tempo": "schnell",
+   "spannung": 3,
+   "uhr": "03:12",
+   "puls": 150,
+   "licht": "flackern",
+   "rohr4": "zu",
+   "figuren": [
     {
-      "id": "s01",
-      "background": "hof_nebel",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.5,
-          "hoehe": 0.62,
-          "pose": "geht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "zahl",
-          "wert": "03:12",
-          "zeile": "Antwortest du?"
-        }
-      ],
-      "voice": "Dein Name im Funk. Antwortest du?",
-      "seconds": 5,
-      "kamera": "weit",
-      "requisiten": [
-        {
-          "typ": "funkgeraet",
-          "x": 0.75
-        }
-      ],
-      "tempo": "schnell"
-    },
-    {
-      "id": "s02",
-      "background": "schaltraum",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.3,
-          "hoehe": 0.62,
-          "pose": "greift"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "regel_karte",
-          "nummer": 1,
-          "text": "Antworte nicht, wenn das Funkgerät deinen Namen sagt."
-        }
-      ],
-      "voice": "Auf dem Schaltpult liegt ein Zettel. Regel eins: Antworte nicht, wenn das Funkgerät deinen Namen sagt.",
-      "seconds": 8,
-      "kamera": "nah",
-      "requisiten": [
-        {
-          "typ": "zettel",
-          "x": 0.7,
-          "hoch": 420
-        }
-      ]
-    },
-    {
-      "id": "s03",
-      "background": "eingang_tor",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.4,
-          "hoehe": 0.62,
-          "pose": "steht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "text",
-          "text": "100 Nächte. Ein Job."
-        }
-      ],
-      "voice": "Ich heiße Mika. Heute ist meine erste Nacht im Wasserwerk Nordhang. Hundert Nächte, jede Schicht von zehn bis sechs. Ich brauche das Geld.",
-      "seconds": 8,
-      "kamera": "normal",
-      "requisiten": [
-        {
-          "typ": "tuer_spalt",
-          "x": 0.72
-        }
-      ],
-      "tempo": "schnell"
-    },
-    {
-      "id": "s04",
-      "background": "dorf_strasse",
-      "characters": [
-        {
-          "sprite": "menge",
-          "x": 0.55,
-          "hoehe": 0.5,
-          "n": 8
-        },
-        {
-          "sprite": "mika",
-          "x": 0.2,
-          "hoehe": 0.62,
-          "pose": "zeigt"
-        }
-      ],
-      "overlays": [],
-      "voice": "Unten im Dorf stehen die Leute still und sehen zum Werk hinauf.",
-      "seconds": 8,
-      "kamera": "normal"
-    },
-    {
-      "id": "s05",
-      "background": "schaltraum",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.5,
-          "hoehe": 0.62,
-          "pose": "steht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "text",
-          "text": "Wer sollte rufen?"
-        }
-      ],
-      "voice": "Ich lache. Wer sollte mich hier draußen rufen?",
-      "seconds": 8,
-      "kamera": "normal",
-      "requisiten": [
-        {
-          "typ": "funkgeraet",
-          "x": 0.72
-        },
-        {
-          "typ": "zettel",
-          "x": 0.25,
-          "hoch": 380
-        }
-      ]
-    },
-    {
-      "id": "s06",
-      "background": "funkbuero",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.35,
-          "hoehe": 0.62,
-          "pose": "lauscht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "funk_display",
-          "zeit": "22:30",
-          "kennung": "Leitstelle",
-          "akku": 0.8,
-          "signal": 3
-        }
-      ],
-      "voice": "Guten Abend, Nachtwächter. Alles in Ordnung bei Ihnen? Ich melde mich um drei Uhr wieder.",
-      "seconds": 8,
-      "kamera": "normal",
-      "sprecher": "brandt",
-      "requisiten": [
-        {
-          "typ": "funkgeraet",
-          "x": 0.7
-        }
-      ]
-    },
-    {
-      "id": "s07",
-      "background": "flur",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.6,
-          "hoehe": 0.62,
-          "pose": "geht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "zahl",
-          "wert": "02:00",
-          "zeile": "Noch alles still"
-        }
-      ],
-      "voice": "Bis zwei Uhr bleibt alles still. Ich gehe meine Runde durch den Flur. Nur das Tropfen der Rohre begleitet mich.",
-      "seconds": 8,
-      "kamera": "schwenk",
-      "tempo": "schnell"
-    },
-    {
-      "id": "s08",
-      "background": "wasserturm",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.3,
-          "hoehe": 0.62,
-          "pose": "zittert"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "text",
-          "text": "Schritte zählen"
-        }
-      ],
-      "voice": "Draußen ragt der Wasserturm wie ein Finger in den Nebel. Ich zähle meine Schritte, damit ich nicht an den Zettel denke.",
-      "seconds": 8,
-      "kamera": "tief",
-      "requisiten": [
-        {
-          "typ": "leuchte",
-          "x": 0.75
-        }
-      ]
-    },
-    {
-      "id": "s09",
-      "background": "pumpenhalle",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.3,
-          "hoehe": 0.62,
-          "pose": "weicht"
-        }
-      ],
-      "overlays": [
-        {
-          "type": "zahl",
-          "wert": "03:12",
-          "zeile": "Um drei Uhr zwölf"
-        }
-      ],
-      "voice": "Um drei Uhr zwölf knackt das Funkgerät an meinem Gürtel.",
-      "seconds": 8,
-      "kamera": "nah",
-      "licht": "unruhig",
-      "tempo": "schnell"
-    },
-    {
-      "id": "s10",
-      "background": "leitstelle",
-      "characters": [
-        {
-          "sprite": "brandt",
-          "x": 0.6,
-          "hoehe": 0.6
-        }
-      ],
-      "overlays": [
-        {
-          "type": "nachricht",
-          "absender": "Leitstelle",
-          "text": "Mika, bitte antworten Sie."
-        }
-      ],
-      "voice": "Mika? | Mika, bitte antworten Sie.",
-      "seconds": 8,
-      "kamera": "tief",
-      "sprecher": "brandt",
-      "licht": "unruhig"
-    },
-    {
-      "id": "s11",
-      "background": "rohrkeller",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.3,
-          "hoehe": 0.62,
-          "pose": "zittert"
-        },
-        {
-          "sprite": "rohr4",
-          "x": 0.76,
-          "hoehe": 0.8
-        }
-      ],
-      "overlays": [],
-      "voice": "Das ist ihre Stimme. Aber sie sagt sonst nie meinen Namen. Und sie kommt nicht aus dem Funkgerät. | Sie kommt aus Rohr vier.",
-      "seconds": 8,
-      "kamera": "normal",
-      "tempo": "langsam",
-      "licht": "unruhig"
-    },
-    {
-      "id": "s12",
-      "background": "rohrkeller",
-      "characters": [
-        {
-          "sprite": "mika",
-          "x": 0.3,
-          "hoehe": 0.62,
-          "pose": "lauscht"
-        },
-        {
-          "sprite": "rohr4",
-          "x": 0.78,
-          "hoehe": 0.8
-        }
-      ],
-      "overlays": [
-        {
-          "type": "funk_display",
-          "zeit": "03:13",
-          "kennung": "Leitstelle",
-          "akku": 0.1,
-          "signal": 0
-        }
-      ],
-      "voice": "Dann klopft es von innen gegen das Metall. Langsam. Gleichmäßig. Und immer näher an meinem Ohr.",
-      "seconds": 8,
-      "kamera": "nah",
-      "tempo": "langsam",
-      "licht": "unruhig"
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "weicht",
+     "mimik": "angst",
+     "blick": "rechts",
+     "haelt": "funkgeraet"
     }
-  ],
-  "cta": {
-    "question": "Was tut Mika?",
-    "options": [
-      "Er antwortet leise.",
-      "Er schaltet das Funkgerät aus."
-    ]
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Funkgerät",
+     "kamera": "detail",
+     "ziel": "mika",
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "deinen",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "MIKA",
+      "status": "name",
+      "dauer_s": 1.4
+     }
+    },
+    {
+     "bei": "Namen",
+     "effekt": "wackeln",
+     "sfx": [
+      "schreck*0.6"
+     ]
+    },
+    {
+     "bei": "Du",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "allein",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "zittert"
+    },
+    {
+     "bei": "Werk",
+     "kamera": "weit",
+     "rohr4": "augen"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "ort": "eingang_tor",
+   "text": "Fünf Stunden früher stehst du am Tor. Hundert Nächte, hunderttausend Euro.",
+   "uebergang": "zurueck",
+   "vor": 0.4,
+   "spannung": 0,
+   "uhr": "22:00",
+   "puls": 70,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.35,
+     "pose": "steht",
+     "mimik": "laechelt"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit",
+     "einblendung": {
+      "typ": "uhr",
+      "von": "03:12",
+      "bis": "22:00",
+      "rueck": true,
+      "dauer_s": 1.3
+     }
+    },
+    {
+     "bei": "stehst",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "froh"
+    },
+    {
+     "bei": "Tor",
+     "kamera": "detail",
+     "ziel": "tor",
+     "sfx": [
+      "tuer_zu"
+     ]
+    },
+    {
+     "bei": "Hundert",
+     "kamera": "nah",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "zahl",
+      "wert": "100.000 €",
+      "zeile": "für 100 Nächte",
+      "farbe": "gruen",
+      "bild": "geld",
+      "dauer_s": 1.8
+     },
+     "sfx": [
+      "geld"
+     ]
+    },
+    {
+     "bei": "Euro",
+     "einblendung": null,
+     "wer": "mika",
+     "pose": "zeigt",
+     "mimik": "froh"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "ort": "schaltraum",
+   "text": "Auf dem Pult liegt ein Zettel. Regel eins: Antworte nicht, wenn dein Name im Funk fällt.",
+   "spannung": 1,
+   "uhr": "22:10",
+   "puls": 85,
+   "requisiten": [
+    {
+     "id": "zettel1",
+     "typ": "zettel",
+     "anker": "zettel",
+     "groesse": 1.35
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "steht",
+     "mimik": "neutral"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Pult",
+     "kamera": "detail",
+     "ziel": "pult"
+    },
+    {
+     "bei": "Zettel",
+     "kamera": "detail",
+     "ziel": "zettel1",
+     "sfx": [
+      "papier"
+     ]
+    },
+    {
+     "bei": "Regel",
+     "einblendung": {
+      "typ": "regel",
+      "nummer": 1,
+      "text": "Antworte nicht, wenn das Funkgerät deinen Namen sagt.",
+      "tempo": 0.34
+     },
+     "wer": "mika",
+     "pose": "greift"
+    },
+    {
+     "bei": "Antworte",
+     "wer": "mika",
+     "mimik": "ernst"
+    },
+    {
+     "bei": "Funk",
+     "wer": "mika",
+     "mimik": "skeptisch",
+     "sfx": [
+      "stempel"
+     ]
+    },
+    {
+     "bei": "fällt",
+     "kamera": "nah",
+     "ziel": "mika"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "ort": "dorf_strasse",
+   "text": "Unten im Dorf stehen Leute. Sie sehen alle zum Werk hinauf.",
+   "spannung": 1,
+   "puls": 85,
+   "nach": 0.4,
+   "figuren": [
+    {
+     "wer": "menge",
+     "n": 8,
+     "x": 0.5
+    },
+    {
+     "wer": "kind",
+     "x": 0.85,
+     "mimik": "neutral"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Dorf",
+     "sfx": [
+      "wisch"
+     ]
+    },
+    {
+     "bei": "Leute",
+     "kamera": "halbnah",
+     "ziel": "menge3",
+     "wer": "menge",
+     "pose": "steht",
+     "gleichzeitig": true
+    },
+    {
+     "bei": "sehen",
+     "kamera": "nah",
+     "ziel": "menge5"
+    },
+    {
+     "bei": "alle",
+     "wer": "menge",
+     "pose": "zeigt",
+     "gleichzeitig": true,
+     "sfx": [
+      "psst*0.5"
+     ]
+    },
+    {
+     "bei": "Werk",
+     "kamera": "weit"
+    },
+    {
+     "bei": "hinauf",
+     "kamera": "nah",
+     "ziel": "kind",
+     "wer": "kind",
+     "blick": "hoch",
+     "sfx": [
+      "schreck*0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "ort": "funkbuero",
+   "text": "Guten Abend, Nachtwächter. Ich melde mich um drei Uhr wieder. Bleiben Sie ruhig.",
+   "sprecher": "brandt",
+   "tempo": "ruhig",
+   "spannung": 1,
+   "uhr": "22:30",
+   "puls": 80,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "lauscht",
+     "mimik": "neutral",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "normal",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "spricht",
+      "dauer_s": 3.0
+     },
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "Nachtwächter",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "laechelt"
+    },
+    {
+     "bei": "melde",
+     "kamera": "detail",
+     "ziel": "funkanlage",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "drei",
+     "einblendung": {
+      "typ": "zahl",
+      "wert": "03:00",
+      "zeile": "nächster Funkspruch",
+      "farbe": "eis",
+      "dauer_s": 1.6
+     }
+    },
+    {
+     "bei": "wieder",
+     "einblendung": null,
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "funkt"
+    },
+    {
+     "bei": "ruhig",
+     "wer": "mika",
+     "mimik": "skeptisch",
+     "kamera": "nah",
+     "ziel": "mika"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "ort": "kantine",
+   "text": "Du isst ein Brot. Der Automat summt. Sonst ist alles still.",
+   "spannung": 0,
+   "uhr": "23:40",
+   "puls": 75,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.35,
+     "pose": "sitzt",
+     "mimik": "muede"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "isst",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "haelt",
+     "mimik": "froh"
+    },
+    {
+     "bei": "Brot",
+     "sfx": [
+      "pop"
+     ]
+    },
+    {
+     "bei": "Automat",
+     "kamera": "detail",
+     "ziel": "automat",
+     "sfx": [
+      "summen"
+     ]
+    },
+    {
+     "bei": "Sonst",
+     "kamera": "weit",
+     "wer": "mika",
+     "pose": "lauscht",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "still",
+     "kamera": "nah",
+     "ziel": "mika",
+     "sfx": [
+      "tropfen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "ort": "flur",
+   "text": "Um ein Uhr gehst du die Runde. Deine Lampe zuckt.",
+   "spannung": 1,
+   "uhr": "01:00",
+   "puls": 90,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": -0.1,
+     "pose": "geht",
+     "mimik": "ernst"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "start",
+     "wer": "mika",
+     "nach": 0.3,
+     "pose": "geht"
+    },
+    {
+     "bei": "Uhr",
+     "sfx": [
+      "tick"
+     ]
+    },
+    {
+     "bei": "gehst",
+     "kamera": "halbnah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Runde",
+     "kamera": "detail",
+     "ziel": "ende"
+    },
+    {
+     "bei": "Lampe",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "leuchtet",
+     "lampe": false
+    },
+    {
+     "bei": "zuckt",
+     "licht": "flackern",
+     "wer": "mika",
+     "lampe": true,
+     "mimik": "skeptisch",
+     "sfx": [
+      "klick"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "ort": "pumpenhalle",
+   "text": "In der Pumpenhalle klopft Rohr vier. Einmal. Du hältst es für Wasser.",
+   "spannung": 1,
+   "uhr": "01:30",
+   "puls": 100,
+   "rohr4": "zu",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.25,
+     "pose": "schleicht",
+     "mimik": "neutral"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Pumpenhalle",
+     "sfx": [
+      "wisch"
+     ]
+    },
+    {
+     "bei": "klopft",
+     "kamera": "detail",
+     "ziel": "rohr4",
+     "sfx": [
+      "klopfen"
+     ]
+    },
+    {
+     "bei": "Einmal",
+     "effekt": "stille",
+     "dauer": 0.6,
+     "rohr4": "augen"
+    },
+    {
+     "bei": "Du",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "hältst",
+     "wer": "mika",
+     "pose": "zeigt"
+    },
+    {
+     "bei": "Wasser",
+     "rohr4": "zu",
+     "sfx": [
+      "tropfen"
+     ],
+     "wer": "mika",
+     "pose": "steht",
+     "mimik": "neutral",
+     "kamera": "weit"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "ort": "wasserturm",
+   "text": "Auf dem Wasserturm zählst du Stufen. Siebenundvierzig. Unten rührt sich nichts.",
+   "spannung": 1,
+   "uhr": "02:00",
+   "puls": 100,
+   "wetter": "regen",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.4,
+     "pose": "steht",
+     "mimik": "ernst"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Stufen",
+     "kamera": "detail",
+     "ziel": "leiter",
+     "sfx": [
+      "schritte"
+     ]
+    },
+    {
+     "bei": "Siebenundvierzig",
+     "einblendung": {
+      "typ": "zahl",
+      "wert": "47",
+      "zeile": "Stufen",
+      "farbe": "eis",
+      "dauer_s": 1.4
+     },
+     "wer": "mika",
+     "pose": "haelt"
+    },
+    {
+     "bei": "Unten",
+     "einblendung": null,
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "lauscht",
+     "blick": "runter"
+    },
+    {
+     "bei": "nichts",
+     "kamera": "nah",
+     "ziel": "mika",
+     "mimik": "ernst",
+     "sfx": [
+      "atem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "ort": "lagerkeller",
+   "text": "Im Lager suchst du Batterien. Das Funkgerät rauscht leise.",
+   "spannung": 2,
+   "uhr": "02:20",
+   "puls": 110,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.35,
+     "pose": "schleicht",
+     "mimik": "ernst",
+     "haelt": "taschenlampe"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Lager",
+     "kamera": "detail",
+     "ziel": "regal"
+    },
+    {
+     "bei": "suchst",
+     "wer": "mika",
+     "pose": "greift",
+     "kamera": "halbnah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Batterien",
+     "kamera": "detail",
+     "ziel": "lampe",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Funkgerät",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "haelt": "funkgeraet",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "rauscht",
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "leise",
+     "effekt": "flackern",
+     "wer": "mika",
+     "pose": "lauscht"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "ort": "leitstelle",
+   "text": "Weit weg sitzt eine Frau mit Headset. Sie rührt sich nicht.",
+   "spannung": 2,
+   "uhr": "02:50",
+   "nach": 0.6,
+   "figuren": [
+    {
+     "wer": "brandt",
+     "x": 0.55,
+     "pose": "sitzt",
+     "mimik": "neutral"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Weit",
+     "sfx": [
+      "wisch"
+     ]
+    },
+    {
+     "bei": "Frau",
+     "kamera": "halbnah",
+     "ziel": "brandt"
+    },
+    {
+     "bei": "Headset",
+     "kamera": "detail",
+     "ziel": "monitor"
+    },
+    {
+     "bei": "rührt",
+     "wer": "brandt",
+     "pose": "sitzt",
+     "mimik": "ernst"
+    },
+    {
+     "bei": "nicht",
+     "kamera": "nah",
+     "ziel": "brandt",
+     "effekt": "stille",
+     "dauer": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "ort": "pumpenhalle",
+   "text": "Drei Uhr zwölf. Das Funkgerät knackt an deinem Gürtel.",
+   "spannung": 2,
+   "uhr": "03:12",
+   "puls": 125,
+   "licht": "flackern",
+   "rohr4": "zu",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "weicht",
+     "mimik": "skeptisch",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "normal"
+    },
+    {
+     "bei": "Drei",
+     "einblendung": {
+      "typ": "zahl",
+      "wert": "03:12",
+      "zeile": "Drei Uhr zwölf",
+      "farbe": "rot",
+      "dauer_s": 1.4
+     },
+     "sfx": [
+      "tick"
+     ]
+    },
+    {
+     "bei": "knackt",
+     "einblendung": null,
+     "kamera": "detail",
+     "ziel": "mika",
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "an",
+     "wer": "mika",
+     "pose": "zittert"
+    },
+    {
+     "bei": "Gürtel",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "ort": "pumpenhalle",
+   "text": "Mika? Mika, bitte antworten Sie.",
+   "sprecher": "brandt",
+   "tempo": "ruhig",
+   "spannung": 2,
+   "puls": 135,
+   "rohr4": "zu",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "zittert",
+     "mimik": "angst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "MIKA",
+      "status": "name",
+      "dauer_s": 2.6
+     }
+    },
+    {
+     "bei": "Mika",
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "bitte",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst"
+    },
+    {
+     "bei": "antworten",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "blick": "runter"
+    },
+    {
+     "bei": "Sie",
+     "sfx": [
+      "klick"
+     ],
+     "effekt": "flackern"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "ort": "pumpenhalle",
+   "text": "Du kennst die Regel. Dein Daumen schwebt über der Taste.",
+   "spannung": 2,
+   "puls": 140,
+   "nach": 0.8,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "funkt",
+     "mimik": "angst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "halbnah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Regel",
+     "einblendung": {
+      "typ": "regel",
+      "nummer": 1,
+      "text": "Antworte nicht, wenn das Funkgerät deinen Namen sagt.",
+      "tempo": 0.3
+     }
+    },
+    {
+     "bei": "Dein",
+     "einblendung": null,
+     "kamera": "detail",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Daumen",
+     "wer": "mika",
+     "pose": "drueckt",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "schwebt",
+     "kamera": "nah",
+     "ziel": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Taste",
+     "wer": "mika",
+     "pose": "haelt",
+     "effekt": "wackeln"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "ort": "pumpenhalle",
+   "text": "Auf dem Display steht: Leitstelle, aus.",
+   "spannung": 3,
+   "puls": 150,
+   "nach": 0.9,
+   "rohr4": "zu",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "haelt",
+     "mimik": "schock",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "nah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Display",
+     "kamera": "detail",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "aus",
+      "dauer_s": 2.2
+     }
+    },
+    {
+     "bei": "steht",
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "Leitstelle",
+     "wer": "mika",
+     "mimik": "leer"
+    },
+    {
+     "bei": "aus",
+     "effekt": "stille",
+     "dauer": 1.0,
+     "einblendung": null
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "ort": "rohrkeller",
+   "text": "Die Stimme kommt nicht aus dem Gerät. | Sie kommt aus Rohr vier.",
+   "spannung": 3,
+   "puls": 160,
+   "licht": "aus",
+   "rohr4": "zu",
+   "nach": 0.8,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "weicht",
+     "mimik": "angst",
+     "blick": "rechts",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Stimme",
+     "kamera": "halbnah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "nicht",
+     "wer": "mika",
+     "pose": "lauscht"
+    },
+    {
+     "bei": "Gerät",
+     "kamera": "detail",
+     "ziel": "mika",
+     "wer": "mika",
+     "haelt": ""
+    },
+    {
+     "bei": "Sie",
+     "effekt": "stille",
+     "dauer": 0.9,
+     "licht": "an"
+    },
+    {
+     "bei": "Rohr",
+     "kamera": "detail",
+     "ziel": "rohr4"
+    },
+    {
+     "bei": "vier",
+     "rohr4": "augen",
+     "sfx": [
+      "schreck"
+     ],
+     "effekt": "wackeln",
+     "wer": "mika",
+     "pose": "weicht",
+     "mimik": "schock",
+     "kamera": "weit"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "ort": "rohrkeller",
+   "text": "Dein Finger liegt auf der Taste. Rohr vier klopft von innen.",
+   "spannung": 3,
+   "puls": 168,
+   "rohr4": "finger",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.25,
+     "pose": "zittert",
+     "mimik": "angst",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "nah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "Finger",
+     "kamera": "ganznah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "funkt"
+    },
+    {
+     "bei": "Taste",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Rohr",
+     "kamera": "detail",
+     "ziel": "rohr4",
+     "rohr4": "finger"
+    },
+    {
+     "bei": "klopft",
+     "sfx": [
+      "klopfen"
+     ],
+     "effekt": "rot"
+    },
+    {
+     "bei": "innen",
+     "kamera": "weit",
+     "wer": "mika",
+     "mimik": "schock",
+     "sfx": [
+      "klopfen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "ort": "rohrkeller",
+   "text": "Mika? Ich weiß, dass du mich hörst.",
+   "sprecher": "rohr4",
+   "tempo": "ruhig",
+   "spannung": 3,
+   "puls": 172,
+   "nach": 1.3,
+   "rohr4": "raus",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.25,
+     "pose": "haende_hoch",
+     "mimik": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "halbnah",
+     "ziel": "rohr4",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "MIKA",
+      "status": "name",
+      "dauer_s": 2.4
+     }
+    },
+    {
+     "bei": "Mika",
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "weiß",
+     "kamera": "ganznah",
+     "ziel": "rohr4",
+     "rohr4": "raus",
+     "effekt": "glitch"
+    },
+    {
+     "bei": "dass",
+     "wer": "mika",
+     "mimik": "angst",
+     "pose": "weicht"
+    },
+    {
+     "bei": "hörst",
+     "kamera": "nah",
+     "ziel": "mika",
+     "effekt": "wackeln",
+     "sfx": [
+      "schreck*0.6"
+     ]
+    }
+   ]
   }
+ ],
+ "wahl": {
+  "frage": "Was tust du?",
+  "optionen": [
+   {
+    "text": "Du antwortest leise",
+    "sprich": "Du antwortest leise.",
+    "bild": {
+     "pose": "funkt",
+     "mimik": "angst"
+    }
+   },
+   {
+    "text": "Du schaltest das Funkgerät aus",
+    "sprich": "Du schaltest das Funkgerät aus.",
+    "bild": {
+     "pose": "drueckt",
+     "mimik": "ernst"
+    }
+   }
+  ]
+ }
 }

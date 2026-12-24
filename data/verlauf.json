@@ -63,6 +63,30 @@
       },
       "geaendert": "titelmuster: frage -> verbot_grossbuchstaben; Hook neu (6 Woerter, Zahl 03:12); 7 Szenen dichter (Requisiten, Einblendungen); look.schnittlaenge_faktor 1.0 -> 0.8, zoom_ruck 0.05 -> 0.08; hook_max_woerter 10 -> 8",
       "hypothese": "Verbot-Titel, Zahl-Hook und schnellerer Schnitt bringen Folge 1 innerhalb von 24 Stunden ueber 5000 Aufrufe.",
+      "ergebnis": {
+        "aufrufe": 16,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics",
+        "urteil": "Hypothese verfehlt (16 statt ueber 5000 Aufrufe). Alter Stil (Format 1) bleibt der Hauptmangel; Titel, Hook und Schnitt allein haben nichts bewegt. Neufassung komplett in Format 2.",
+        "video_id_oeffentlich": "k4YRiAC10Z8"
+      }
+    },
+    {
+      "episode": 1,
+      "fassung": 4,
+      "datum": "2026-12-24",
+      "video_id": "-68nCsndKqg",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 190,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 18,
+        "titelmuster": "du_situation",
+        "cliffhanger": "stimme"
+      },
+      "geaendert": "Komplett neu in Format 2: gezeichnete Figuren mit Mimik, beleuchtete Orte, Uhr und Puls, drei Stimmen, eigene Musik; Du-Erzaehler, 18 Szenen, 11 Orte, 12 Einblendungen; Wendung (Leitstelle aus, Stimme aus Rohr vier); Titelmuster du_situation.",
+      "hypothese": "Der neue Format-2-Stil (lesbare Figuren, Schnitt alle 1,3 s, Wendung) bringt Folge 1 innerhalb von 24 Stunden ueber 5000 Aufrufe.",
       "ergebnis": null
     }
   ]
