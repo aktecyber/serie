@@ -1,5 +1,5 @@
 {
-  "video_id": "k4YRiAC10Z8",
+  "video_id": "-68nCsndKqg",
   "episode": 1,
   "episodes": [
     {
@@ -50,6 +50,16 @@
       "ersetzt": true,
       "ersetzt_am": "2026-12-24T06:07:12Z",
       "grund": "unter 5000 Aufrufe, Neufassung"
+    },
+    {
+      "episode": 1,
+      "video_id": "-68nCsndKqg",
+      "options": [
+        "A",
+        "B"
+      ],
+      "privacy": "public",
+      "time": "2026-12-24T06:08:04Z"
     }
   ],
   "options": [
