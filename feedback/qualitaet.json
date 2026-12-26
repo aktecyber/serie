@@ -1,17 +1,19 @@
 {
   "werte": {
-    "szenen": 12,
-    "woerter": 175,
-    "dauer_s": 99,
-    "orte": 10,
-    "posen": 7,
-    "requisiten": 7,
-    "kameras": 5,
-    "einblendungen": 7,
-    "menge_szenen": 1,
-    "hook_woerter": 6,
-    "sek_pro_szene": 8.2,
-    "regelkarte_ab_s": 3.4
+    "hook_woerter": 5,
+    "erste_aktion_s": 0.31,
+    "laengste_einstellung_s": 2.6,
+    "sek_pro_schnitt": 1.27,
+    "sek_pro_aktion": 0.87,
+    "regel_ab_s": 12.0,
+    "einblendungen": 13,
+    "orte": 11,
+    "mimik": 9,
+    "posen": 14,
+    "puls_spanne": 107,
+    "spannung_max": 3.0,
+    "stille_momente": 5,
+    "dauer_s": 95.2
   },
   "maengel": []
 }

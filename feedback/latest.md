@@ -1,18 +1,18 @@
-# Feedback Folge 1, Fassung 3 (Stand 24.12.2026)
-- Aufrufe 16, Likes 1, Kommentare 1 nach 21,4 Stunden. Analytics nicht verfuegbar.
-- Fall: NEUFASSUNG (unter 5000 Aufrufe, Versuch 3 von 5 abgeschlossen, jetzt Fassung 4).
-- Letzte Hypothese (Verbot-Titel, Zahl-Hook, schnellerer Schnitt): verfehlt. Fassung 3 war noch im alten Stil (Format 1).
+# Feedback Folge 1, Fassung 4 (Stand 26.12.2026)
+- Aufrufe 72, Likes 2, Kommentare 1 nach 45 Stunden. Analytics nicht verfuegbar.
+- Fall: NEUFASSUNG (Versuch 4 von 5 abgeschlossen, jetzt Fassung 5, die letzte).
+- Hypothese Fassung 4 (Format 2 bringt ueber 5000 Aufrufe): verfehlt, aber 72 statt 16.
 
 ## Was besser sein soll
-1. Alter Stil: Figur ohne Gesicht, kaum Ausdruck, schlecht lesbar auf dem Handy.
-2. Bild und Erzaehlung liefen nebeneinander her, keine Aktion auf dem Wort.
-3. Keine Wendung, kein Spielstand (Uhr, Puls), wenig Schnitt und Einblendungen.
-4. Kein Du-Erzaehler: Zuschauer war nicht Mika.
+1. Mittelteil s04 bis s09 ohne Ereignis (Leute stehen, Brot essen, Stufen zaehlen).
+2. Wendung kommt erst am Ende, Zuschauer weiss nicht mehr als Mika.
+3. Titel erklaert die Situation, aber ohne Verbot oder Frist.
+4. Kaum Kommentare: Wahl nicht zugespitzt.
 
 ## Was ich geaendert habe
-- Komplett neu in Format 2: 18 Szenen, 11 Orte, 12 Einblendungen, 9 Gesichtsausdruecke, Schnitt alle 1,3 s.
-- Wendung: Leitstelle ist aus, die Stimme kommt aus Rohr vier. Zuschauer sieht Frau Brandt vor Mika.
-- Titelmuster du_situation, Cliffhanger Stimme, gleiche Optionen A und B (in Du-Form).
+- s04 Kind zeigt drei Finger, s06 Automat gibt ungefragt Becher aus, s09 Leute weg und Tor offen.
+- s11: Zuschauer sieht, wie die Leitstelle um 03:11 abschaltet; die Stimme kommt trotzdem.
+- Titelmuster verbot: Antworte nie, wenn dein Name im Funk faellt.
 
 ## Erwartete Wirkung
-Lesbare Figuren und dichte Szenen halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.
+Mehr Spannung im Mittelteil und frueher Wissensvorsprung halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.

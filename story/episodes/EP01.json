@@ -2,7 +2,7 @@
  "format": 2,
  "serie": "Nachtschicht 100",
  "folge": 1,
- "titel": "Dein Name im Funk. Du darfst nicht antworten.",
+ "titel": "Antworte nie, wenn dein Name im Funk fällt | Nacht 1",
  "nacht": {
   "nr": 1,
   "von": 100
@@ -10,7 +10,7 @@
  "neu": [
   "Ort: rohrkeller, leitstelle, wasserturm, lagerkeller",
   "Regel 1: nicht antworten, wenn das Funkgerät deinen Namen sagt",
-  "Wendung: Leitstelle ist aus, die Stimme kommt aus Rohr vier"
+  "Wendung: Leitstelle schaltet ab, die Stimme kommt trotzdem, aus Rohr vier"
  ],
  "szenen": [
   {
@@ -227,20 +227,21 @@
   {
    "id": "s04",
    "ort": "dorf_strasse",
-   "text": "Unten im Dorf stehen Leute. Sie sehen alle zum Werk hinauf.",
+   "text": "Im Dorf hebt ein Kind drei Finger. Die anderen starren zum Werk.",
    "spannung": 1,
-   "puls": 85,
+   "puls": 88,
    "nach": 0.4,
    "figuren": [
     {
      "wer": "menge",
      "n": 8,
-     "x": 0.5
+     "x": 0.4
     },
     {
      "wer": "kind",
-     "x": 0.85,
-     "mimik": "neutral"
+     "x": 0.78,
+     "mimik": "neutral",
+     "pose": "steht"
     }
    ],
    "beats": [
@@ -249,13 +250,34 @@
      "kamera": "weit"
     },
     {
-     "bei": "Dorf",
+     "bei": "Kind",
+     "kamera": "nah",
+     "ziel": "kind",
      "sfx": [
       "wisch"
      ]
     },
     {
-     "bei": "Leute",
+     "bei": "drei",
+     "einblendung": {
+      "typ": "zahl",
+      "wert": "3",
+      "zeile": "FINGER",
+      "farbe": "rot",
+      "dauer_s": 1.4
+     },
+     "sfx": [
+      "schreck*0.4"
+     ]
+    },
+    {
+     "bei": "Finger",
+     "wer": "kind",
+     "pose": "zeigt",
+     "einblendung": null
+    },
+    {
+     "bei": "anderen",
      "kamera": "halbnah",
      "ziel": "menge3",
      "wer": "menge",
@@ -263,32 +285,19 @@
      "gleichzeitig": true
     },
     {
-     "bei": "sehen",
+     "bei": "starren",
      "kamera": "nah",
-     "ziel": "menge5"
-    },
-    {
-     "bei": "alle",
-     "wer": "menge",
-     "pose": "zeigt",
-     "gleichzeitig": true,
+     "ziel": "menge5",
      "sfx": [
       "psst*0.5"
      ]
     },
     {
      "bei": "Werk",
-     "kamera": "weit"
-    },
-    {
-     "bei": "hinauf",
-     "kamera": "nah",
-     "ziel": "kind",
-     "wer": "kind",
-     "blick": "hoch",
-     "sfx": [
-      "schreck*0.5"
-     ]
+     "kamera": "weit",
+     "wer": "menge",
+     "pose": "zeigt",
+     "gleichzeitig": true
     }
    ]
   },
@@ -369,14 +378,14 @@
   {
    "id": "s06",
    "ort": "kantine",
-   "text": "Du isst ein Brot. Der Automat summt. Sonst ist alles still.",
-   "spannung": 0,
+   "text": "Der Automat gibt einen Becher aus. Du hast nichts gedrückt.",
+   "spannung": 1,
    "uhr": "23:40",
-   "puls": 75,
+   "puls": 82,
    "figuren": [
     {
      "wer": "mika",
-     "x": 0.35,
+     "x": 0.3,
      "pose": "sitzt",
      "mimik": "muede"
     }
@@ -387,20 +396,6 @@
      "kamera": "weit"
     },
     {
-     "bei": "isst",
-     "kamera": "halbnah",
-     "ziel": "mika",
-     "wer": "mika",
-     "pose": "haelt",
-     "mimik": "froh"
-    },
-    {
-     "bei": "Brot",
-     "sfx": [
-      "pop"
-     ]
-    },
-    {
      "bei": "Automat",
      "kamera": "detail",
      "ziel": "automat",
@@ -409,16 +404,30 @@
      ]
     },
     {
-     "bei": "Sonst",
-     "kamera": "weit",
+     "bei": "Becher",
+     "sfx": [
+      "klick"
+     ],
+     "effekt": "wackeln"
+    },
+    {
+     "bei": "Du",
+     "kamera": "halbnah",
+     "ziel": "mika",
      "wer": "mika",
-     "pose": "lauscht",
+     "pose": "weicht",
      "mimik": "skeptisch"
     },
     {
-     "bei": "still",
+     "bei": "nichts",
      "kamera": "nah",
      "ziel": "mika",
+     "mimik": "angst"
+    },
+    {
+     "bei": "gedrückt",
+     "kamera": "detail",
+     "ziel": "automat",
      "sfx": [
       "tropfen"
      ]
@@ -556,17 +565,19 @@
   {
    "id": "s09",
    "ort": "wasserturm",
-   "text": "Auf dem Wasserturm zählst du Stufen. Siebenundvierzig. Unten rührt sich nichts.",
-   "spannung": 1,
+   "text": "Die Leute am Zaun sind weg. Das Tor steht offen.",
+   "spannung": 2,
    "uhr": "02:00",
-   "puls": 100,
+   "puls": 105,
    "wetter": "regen",
+   "nach": 0.5,
    "figuren": [
     {
      "wer": "mika",
-     "x": 0.4,
+     "x": 0.35,
      "pose": "steht",
-     "mimik": "ernst"
+     "mimik": "ernst",
+     "blick": "runter"
     }
    ],
    "beats": [
@@ -575,42 +586,37 @@
      "kamera": "weit"
     },
     {
-     "bei": "Stufen",
-     "kamera": "detail",
-     "ziel": "leiter",
-     "sfx": [
-      "schritte"
-     ]
-    },
-    {
-     "bei": "Siebenundvierzig",
-     "einblendung": {
-      "typ": "zahl",
-      "wert": "47",
-      "zeile": "Stufen",
-      "farbe": "eis",
-      "dauer_s": 1.4
-     },
-     "wer": "mika",
-     "pose": "haelt"
-    },
-    {
-     "bei": "Unten",
-     "einblendung": null,
+     "bei": "Leute",
      "kamera": "halbnah",
      "ziel": "mika",
      "wer": "mika",
-     "pose": "lauscht",
-     "blick": "runter"
+     "pose": "lauscht"
     },
     {
-     "bei": "nichts",
+     "bei": "weg",
      "kamera": "nah",
      "ziel": "mika",
-     "mimik": "ernst",
+     "mimik": "angst",
      "sfx": [
       "atem"
      ]
+    },
+    {
+     "bei": "Tor",
+     "kamera": "weit",
+     "wer": "mika",
+     "pose": "zeigt",
+     "sfx": [
+      "knarren"
+     ]
+    },
+    {
+     "bei": "offen",
+     "kamera": "ganznah",
+     "ziel": "mika",
+     "mimik": "schock",
+     "effekt": "stille",
+     "dauer": 0.6
     }
    ]
   },
@@ -680,9 +686,9 @@
   {
    "id": "s11",
    "ort": "leitstelle",
-   "text": "Weit weg sitzt eine Frau mit Headset. Sie rührt sich nicht.",
+   "text": "Weit weg schaltet eine Frau ihr Funkgerät aus. Es ist elf nach drei.",
    "spannung": 2,
-   "uhr": "02:50",
+   "uhr": "03:11",
    "nach": 0.6,
    "figuren": [
     {
@@ -709,20 +715,32 @@
      "ziel": "brandt"
     },
     {
-     "bei": "Headset",
+     "bei": "aus",
      "kamera": "detail",
-     "ziel": "monitor"
+     "ziel": "monitor",
+     "wer": "brandt",
+     "pose": "drueckt",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "aus",
+      "dauer_s": 1.6
+     },
+     "sfx": [
+      "klick"
+     ]
     },
     {
-     "bei": "rührt",
+     "bei": "elf",
+     "einblendung": null,
+     "kamera": "nah",
+     "ziel": "brandt",
      "wer": "brandt",
      "pose": "sitzt",
      "mimik": "ernst"
     },
     {
-     "bei": "nicht",
-     "kamera": "nah",
-     "ziel": "brandt",
+     "bei": "drei",
      "effekt": "stille",
      "dauer": 0.8
     }

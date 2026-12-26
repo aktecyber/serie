@@ -87,6 +87,30 @@
       },
       "geaendert": "Komplett neu in Format 2: gezeichnete Figuren mit Mimik, beleuchtete Orte, Uhr und Puls, drei Stimmen, eigene Musik; Du-Erzaehler, 18 Szenen, 11 Orte, 12 Einblendungen; Wendung (Leitstelle aus, Stimme aus Rohr vier); Titelmuster du_situation.",
       "hypothese": "Der neue Format-2-Stil (lesbare Figuren, Schnitt alle 1,3 s, Wendung) bringt Folge 1 innerhalb von 24 Stunden ueber 5000 Aufrufe.",
+      "ergebnis": {
+        "aufrufe": 72,
+        "likes": 2,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics",
+        "urteil": "Hypothese verfehlt (72 statt ueber 5000 Aufrufe nach 45 Stunden). Besser als Fassung 3 (16), aber weit unter Ziel. Mittelteil (Dorf, Kantine, Wasserturm) ohne Ereignis, Wendung nur durch Funkdisplay erklaert.",
+        "video_id_oeffentlich": "-68nCsndKqg"
+      }
+    },
+    {
+      "episode": 1,
+      "fassung": 5,
+      "datum": "2026-12-26",
+      "video_id": "sciNO6xgVCs",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 190,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 18,
+        "titelmuster": "verbot",
+        "cliffhanger": "stimme"
+      },
+      "geaendert": "Vier Mittelszenen neu mit Ereignis statt Leerlauf (s04 Kind zeigt drei Finger, s06 Automat gibt ungefragt Becher aus, s09 Leute weg und Tor offen, s11 Zuschauer sieht Leitstelle abschalten, Stimme kommt trotzdem); Titelmuster du_situation -> verbot.",
+      "hypothese": "Ereignisse im Mittelteil und die vorgezogene Wendung (Zuschauer sieht Abschalten vor Mika) halten die Zuschauer laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]

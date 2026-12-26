@@ -23,7 +23,7 @@
       "max": 24
     },
     "titelmuster": {
-      "wert": "du_situation",
+      "wert": "verbot",
       "optionen": [
         "du_situation",
         "verbot",
