@@ -22,6 +22,7 @@ Einzige Quelle für Figuren und Regeln der Welt. Öffentlich: hier steht nur, wa
 - **Frau Brandt** (Stimme im Funk, Leitstelle): ruhig, freundlich, sagt nie ganz die Wahrheit.  Graue Haare, Headset, Brille, in der sich immer das Licht spiegelt: Ihre Augen sieht man nie. Ziel unbekannt.
 - **Rohr 4** (Gegenspieler): etwas, das im Werk lebt. Wird nie ganz gezeigt, nur Augen, lange Finger, ein Grinsen oder Geräusche.
 - **Dorfbewohner** (stumm, meist als Menge, auch ein Kind in gelber Jacke): blasse Leute aus dem Dorf unterhalb des Werks mit leuchtenden Augen. Stehen am Zaun oder auf der Straße. Sprechen nie, wissen aber etwas.
+- **Der Falsche** (falscher Nachtwächter): trägt Mikas Anzug und Helm, schwarze Augen, Mikas Gesicht und Stimme. Taucht nach Mikas Antwort in Nacht 1 auf, ahmt ihn nach, bleibt zunächst hinter ihm.
 - Weitere Figuren kommen nur nach Eintrag hier.
 
 ## Erzählregeln

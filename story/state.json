@@ -1,22 +1,25 @@
 {
-  "last_episode": 1,
+  "last_episode": 2,
   "open_decision": {
     "frage": "Was tust du?",
-    "A": "Du antwortest leise.",
-    "B": "Du schaltest das Funkgerät aus."
+    "A": "Du gehst durch die Tür.",
+    "B": "Du schlägst sie zu."
   },
   "relationships": {
     "mika": "Nachtwächter im Wasserwerk Nordhang, erste Nacht",
-    "stimme_rohr4": "imitiert die Funkstellenstimme, kommt aus Rohr vier"
+    "stimme_rohr4": "imitierte die Funkstellenstimme; in Nacht 2 ruft die Stimme aus dem Funk, nicht aus dem Rohr",
+    "falscher_nachtwaechter": "Doppelgänger in Mikas Anzug, schwarze Augen; hat Mikas Stimme seit der Antwort in Nacht 1"
   },
   "versuche": {
-    "1": 5
+    "1": 5,
+    "2": 1
   },
   "notes": [
     "Folge 1 hochgeladen (Video-ID nXFHKWSuMRk), zunächst privat; Nutzer schaltet sie manuell frei.",
     "Neufassung 22.12.: Folge 1 (Video-ID 0tIIVI63cA0) neu hochgeladen, Versuch 2 von 5; Vorversion snvdnCml3Vs hatte 8 Aufrufe und ist privat. Geaendert: Titelmuster frage.",
     "Neufassung 23.12.: Folge 1 (Video-ID k4YRiAC10Z8), Versuch 3 von 5; Vorversion 0tIIVI63cA0 hatte 11 Aufrufe und ist privat. Geaendert: Titelmuster, Hook, dichtere Szenen, schnellerer Schnitt.",
     "Neufassung 24.12.: Folge 1 (Video-ID -68nCsndKqg), Versuch 4 von 5, erstmals komplett in Format 2; Vorversion k4YRiAC10Z8 hatte 16 Aufrufe und ist privat. Geaendert: neuer Stil, Wendung (Leitstelle aus), Titelmuster du_situation.",
-    "Neufassung 26.12.: Folge 1 (Video-ID sciNO6xgVCs), Versuch 5 von 5; Vorversion -68nCsndKqg hatte 72 Aufrufe und ist privat. Geaendert: Mittelteil mit Ereignissen, Leitstelle schaltet sichtbar ab, Titelmuster verbot. Ab jetzt WEITER: diese Fassung bleibt oben."
+    "Neufassung 26.12.: Folge 1 (Video-ID sciNO6xgVCs), Versuch 5 von 5; Vorversion -68nCsndKqg hatte 72 Aufrufe und ist privat. Geaendert: Mittelteil mit Ereignissen, Leitstelle schaltet sichtbar ab, Titelmuster verbot. Ab jetzt WEITER: diese Fassung bleibt oben.",
+    "27.12.: Folge 1 Fassung 5 hatte 221 Aufrufe (WEITER, bleibt oben). Keine gültigen Stimmen, Option A (leise antworten) umgesetzt. Folge 2 hochgeladen (Video-ID ArCU-ktNC9E), Fassung 1."
   ]
 }

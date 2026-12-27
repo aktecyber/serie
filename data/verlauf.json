@@ -111,6 +111,29 @@
       },
       "geaendert": "Vier Mittelszenen neu mit Ereignis statt Leerlauf (s04 Kind zeigt drei Finger, s06 Automat gibt ungefragt Becher aus, s09 Leute weg und Tor offen, s11 Zuschauer sieht Leitstelle abschalten, Stimme kommt trotzdem); Titelmuster du_situation -> verbot.",
       "hypothese": "Ereignisse im Mittelteil und die vorgezogene Wendung (Zuschauer sieht Abschalten vor Mika) halten die Zuschauer laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 221,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 21 Stunden",
+        "urteil": "Hypothese verfehlt (221 statt ueber 5000 nach 21 Stunden), aber hoechster Wert aller Fassungen. Fassung 5 bleibt oben (WEITER)."
+      }
+    },
+    {
+      "episode": 2,
+      "fassung": 1,
+      "datum": "2026-12-27",
+      "video_id": "ArCU-ktNC9E",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 178,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 18,
+        "titelmuster": "verbot",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Neue Folge 2: Option A (keine gueltigen Stimmen, spannendere Option). Neue Orte mikas_zimmer, schacht_oben; Regel 2; Figur falscher Nachtwaechter; Zuschauer sieht ihn vor Mika.",
+      "hypothese": "Wissensvorsprung (falscher Nachtwaechter hinter Mika) und Titel mit Verbot halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]
