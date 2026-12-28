@@ -1,5 +1,5 @@
 {
-  "video_id": "ArCU-ktNC9E",
+  "video_id": "vEoZXQjPPwo",
   "episode": 2,
   "episodes": [
     {
@@ -86,6 +86,16 @@
       "ersetzt": true,
       "ersetzt_am": "2026-12-28T06:07:10Z",
       "grund": "unter 5000 Aufrufe, Neufassung"
+    },
+    {
+      "episode": 2,
+      "video_id": "vEoZXQjPPwo",
+      "options": [
+        "A",
+        "B"
+      ],
+      "privacy": "public",
+      "time": "2026-12-28T06:07:54Z"
     }
   ],
   "options": [
