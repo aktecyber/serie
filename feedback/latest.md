@@ -1,16 +1,18 @@
-# Feedback Folge 1, Fassung 5 (Stand 27.12.2026)
-- Aufrufe 221, Likes 1, Kommentare 1 nach 21 Stunden. Analytics nicht verfuegbar.
-- Fall: WEITER (Fassung 5 von 5 bleibt oben, nichts privat). Keine gueltigen Stimmen, Option A umgesetzt.
-- Hypothese Fassung 5 (ueber 5000 Aufrufe): verfehlt, aber 221 statt 72, bester Wert bisher.
+# Feedback Folge 2, Fassung 1 (Stand 28.12.2026)
+- Aufrufe 67, Likes 0, Kommentare 1 nach 21,6 Stunden. Analytics nicht verfuegbar.
+- Fall: NEUFASSUNG (Fassung 2 von 5). Fassung 1 ist privat.
+- Hypothese Fassung 1 (ueber 5000 Aufrufe): verfehlt.
 
 ## Was besser sein soll
-1. Reichweite insgesamt zu gering (221): Titel/erstes Bild muessen staerker ziehen.
-2. Kaum Kommentare: Wahl nicht zugespitzt genug.
-3. Folge 2 knapp unter 80 s (79,3 s): Laenge im Zielbereich halten.
+1. Hook: erstes Bild war Mika im Zimmer, kein Moment der Gefahr (s01).
+2. Der Falsche erscheint erst nach 60 s; Wissensvorsprung kommt zu spaet (s09).
+3. Uebung in der Tuer-Szene ohne Ereignis, Kantine/Flur wiederholen Bilder (s05, s06).
+4. Wenige Kommentare: Wahl zwischen Tuer oeffnen und zuschlagen bleibt austauschbar.
 
 ## Was ich geaendert habe
-- Neue Folge 2 (Nacht 2): Regel 2, Doppelgaenger hinter Mika sichtbar (Wissensvorsprung), Wendung Stimme nicht aus Rohr vier.
-- Titelmuster verbot beibehalten, Hook 3 Woerter.
+- Neuer Hook im Rohrkeller (Funkgeraet ruft mit deiner Stimme), danach Zurueckspulen.
+- Falscher macht die Tuerenuebung nach, steht im Lagerkeller (neuer Ort) und geht im Gleichschritt.
+- Titelmuster verbot -> du_situation.
 
 ## Erwartete Wirkung
-Wissensvorsprung und neue Orte halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.
+Gefahr im ersten Bild und frueher Wissensvorsprung; Ziel ueber 5000 Aufrufe in 24 Stunden.

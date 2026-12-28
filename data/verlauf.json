@@ -134,6 +134,29 @@
       },
       "geaendert": "Neue Folge 2: Option A (keine gueltigen Stimmen, spannendere Option). Neue Orte mikas_zimmer, schacht_oben; Regel 2; Figur falscher Nachtwaechter; Zuschauer sieht ihn vor Mika.",
       "hypothese": "Wissensvorsprung (falscher Nachtwaechter hinter Mika) und Titel mit Verbot halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 67,
+        "likes": 0,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 21,6 Stunden",
+        "urteil": "Hypothese verfehlt (67 statt ueber 5000). Fassung 1 privat, Neufassung."
+      }
+    },
+    {
+      "episode": 2,
+      "fassung": 2,
+      "datum": "2026-12-28",
+      "video_id": "vEoZXQjPPwo",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 180,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 19,
+        "titelmuster": "du_situation",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Neuer Hook (Funkgeraet ruft mit deiner Stimme, Rohrkeller) mit Zurueckspulen; Falscher schon ab Tuerenuebung sichtbar (s06), Brot im neuen Ort Lagerkeller (s07), Gleichschritt im Flur (s10); Titel Du-Situation.",
+      "hypothese": "Staerkerer Hook und frueher Wissensvorsprung halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]

@@ -18,12 +18,12 @@
       "max": 35
     },
     "szenenzahl": {
-      "wert": 18,
+      "wert": 19,
       "min": 12,
       "max": 24
     },
     "titelmuster": {
-      "wert": "verbot",
+      "wert": "du_situation",
       "optionen": [
         "du_situation",
         "verbot",
@@ -32,7 +32,7 @@
       ]
     },
     "cliffhanger": {
-      "wert": "stimme",
+      "wert": "entdeckung",
       "optionen": [
         "geraeusch",
         "stimme",
