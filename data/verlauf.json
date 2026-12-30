@@ -157,6 +157,29 @@
       },
       "geaendert": "Neuer Hook (Funkgeraet ruft mit deiner Stimme, Rohrkeller) mit Zurueckspulen; Falscher schon ab Tuerenuebung sichtbar (s06), Brot im neuen Ort Lagerkeller (s07), Gleichschritt im Flur (s10); Titel Du-Situation.",
       "hypothese": "Staerkerer Hook und frueher Wissensvorsprung halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 110,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 45 Stunden",
+        "urteil": "Hypothese verfehlt (110 statt ueber 5000). Etwas besser als Fassung 1 (67), Hook mit Stimme hat nichts bewegt. Fassung 3."
+      }
+    },
+    {
+      "episode": 2,
+      "fassung": 3,
+      "datum": "2026-12-30",
+      "video_id": "hOg7BTIEqMA",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 180,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 19,
+        "titelmuster": "frage",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Hook zeigt den Falschen im ersten Bild (Hinter dir steht einer, in deinem Anzug); Zurueckspulen mit Uhr; Dorf-Szene: Kind zeigt auf dich und hinter dich; Kantinen-Automat statt leerer Schluessel-Szene; s16 ohne zweite Enthuellung; Titel frage.",
+      "hypothese": "Gefahr im ersten Bild (Doppelgaenger hinter Mika) und zwei neue Ereignis-Szenen halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]
