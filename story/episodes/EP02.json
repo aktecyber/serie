@@ -2,17 +2,17 @@
  "format": 2,
  "serie": "Nachtschicht 100",
  "folge": 2,
- "titel": "Wer hat deine Tür geöffnet? | Nacht 2",
+ "titel": "Er trägt deinen Anzug und deine Stimme | Nacht 2",
  "nacht": {
   "nr": 2,
   "von": 100
  },
  "neu": [
-  "Orte: mikas_zimmer, schacht_oben",
+  "Orte: mikas_zimmer, schacht_oben, wasserturm",
   "Regel 2: nur durch selbst geöffnete Türen",
   "Figur: der falsche Nachtwächter",
   "Wendung: Die Stimme kommt nicht aus Rohr vier, sondern von einem Doppelgänger, der durch Mikas Antwort seine Stimme hat",
-  "Neufassung 3: Hook zeigt den Falschen hinter dir, Dorf-Kind zeigt hinter dich, Kantinen-Automat, Ort kantine"
+  "Neufassung 4: Wasserturm (Licht im Dorf aus, Falscher kommt), Frau Brandt streitet den Funkruf ab, Foto zeigt dich mit ihm"
  ],
  "szenen": [
   {
@@ -527,18 +527,24 @@
   },
   {
    "id": "s09",
-   "ort": "pumpenhalle",
-   "text": "Rohr vier schweigt. Seit gestern klopft es nicht mehr.",
-   "rohr4": "zu",
-   "spannung": 1,
+   "ort": "wasserturm",
+   "text": "Vom Wasserturm siehst du das Dorf. Ein Licht nach dem anderen geht aus.",
+   "spannung": 2,
    "uhr": "00:50",
-   "puls": 98,
+   "puls": 104,
    "figuren": [
     {
      "wer": "mika",
-     "x": 0.25,
-     "pose": "schleicht",
-     "mimik": "ernst"
+     "x": 0.3,
+     "pose": "steht",
+     "mimik": "ernst",
+     "blick": "runter"
+    },
+    {
+     "wer": "falsch",
+     "x": 1.15,
+     "pose": "steht",
+     "mimik": "leer"
     }
    ],
    "beats": [
@@ -547,40 +553,40 @@
      "kamera": "weit"
     },
     {
-     "bei": "Rohr",
-     "kamera": "detail",
-     "ziel": "rohr4"
-    },
-    {
-     "bei": "schweigt",
-     "effekt": "stille",
-     "dauer": 0.8,
-     "einblendung": {
-      "typ": "zahl",
-      "wert": "24 Std",
-      "zeile": "RUHE",
-      "farbe": "eis",
-      "dauer_s": 1.6
-     }
-    },
-    {
-     "bei": "gestern",
+     "bei": "Dorf",
      "kamera": "halbnah",
      "ziel": "mika",
-     "einblendung": null,
      "wer": "mika",
      "mimik": "skeptisch"
     },
     {
-     "bei": "mehr",
-     "wer": "mika",
-     "pose": "steht",
-     "mimik": "neutral",
+     "bei": "Licht",
+     "kamera": "detail",
+     "ziel": "turm",
      "sfx": [
-      "tropfen"
+      "tick"
+     ]
+    },
+    {
+     "bei": "anderen",
+     "licht": "aus",
+     "sfx": [
+      "licht_aus"
+     ],
+     "wer": "mika",
+     "mimik": "angst"
+    },
+    {
+     "bei": "aus",
+     "kamera": "weit",
+     "wer": "falsch",
+     "nach": 0.78,
+     "sfx": [
+      "schritte*0.5"
      ]
     }
-   ]
+   ],
+   "nach": 0.9
   },
   {
    "id": "s10",
@@ -764,11 +770,11 @@
   {
    "id": "s13",
    "ort": "pumpenhalle",
-   "text": "Rohr vier bleibt zu. Die Stimme kommt von woanders.",
+   "text": "Ich habe nicht gerufen. Bleiben Sie, wo Sie sind.",
    "rohr4": "zu",
    "spannung": 3,
    "puls": 146,
-   "nach": 0.6,
+   "nach": 0.8,
    "figuren": [
     {
      "wer": "mika",
@@ -781,28 +787,27 @@
    "beats": [
     {
      "bei": "start",
-     "kamera": "weit"
-    },
-    {
-     "bei": "Rohr",
      "kamera": "detail",
-     "ziel": "rohr4"
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "spricht",
+      "dauer_s": 3.4
+     },
+     "sfx": [
+      "funk_an"
+     ]
     },
     {
-     "bei": "zu",
-     "effekt": "stille",
-     "dauer": 0.8,
-     "einblendung": null
-    },
-    {
-     "bei": "Stimme",
+     "bei": "nicht",
      "kamera": "nah",
      "ziel": "mika",
      "wer": "mika",
-     "mimik": "leer"
+     "mimik": "schock"
     },
     {
-     "bei": "woanders",
+     "bei": "Bleiben",
      "kamera": "weit",
      "wer": "mika",
      "pose": "weicht",
@@ -811,12 +816,14 @@
       "atem"
      ]
     }
-   ]
+   ],
+   "sprecher": "brandt",
+   "tempo": "ruhig"
   },
   {
    "id": "s14",
    "ort": "flur",
-   "text": "Der Schaltraum liegt hinter der Flurtür. Du hast sie heute nicht geöffnet.",
+   "text": "Es war nicht Frau Brandt. Der Schaltraum liegt hinter der Flurtür.",
    "spannung": 3,
    "uhr": "03:16",
    "puls": 154,
@@ -834,6 +841,14 @@
      "kamera": "weit"
     },
     {
+     "bei": "Brandt",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "leer",
+     "einblendung": null
+    },
+    {
      "bei": "Schaltraum",
      "kamera": "detail",
      "ziel": "ende"
@@ -845,34 +860,16 @@
      "sfx": [
       "klopfen*0.5"
      ]
-    },
-    {
-     "bei": "nicht",
-     "einblendung": {
-      "typ": "regel",
-      "nummer": 2,
-      "text": "Geh nur durch Türen, die du selbst geöffnet hast.",
-      "tempo": 0.3,
-      "dauer_s": 2.2
-     }
-    },
-    {
-     "bei": "geöffnet",
-     "kamera": "nah",
-     "ziel": "mika",
-     "wer": "mika",
-     "mimik": "skeptisch",
-     "einblendung": null
     }
    ]
   },
   {
    "id": "s15",
    "ort": "flur",
-   "text": "Dein Schlüssel dreht sich im Schloss. Von innen.",
+   "text": "Vor der Tür liegt ein Foto. Du, von hinten. Er steht neben dir.",
    "spannung": 3,
    "puls": 162,
-   "nach": 0.7,
+   "nach": 0.9,
    "figuren": [
     {
      "wer": "mika",
@@ -888,27 +885,43 @@
      "ziel": "tuer"
     },
     {
-     "bei": "Schlüssel",
+     "bei": "Foto",
+     "einblendung": {
+      "typ": "foto",
+      "unterschrift": "NACHT 2 - 03:16",
+      "figuren": [
+       {
+        "wer": "mika"
+       },
+       {
+        "wer": "falsch"
+       }
+      ],
+      "dauer_s": 3.4
+     },
      "sfx": [
-      "klick"
+      "papier"
      ]
     },
     {
-     "bei": "Schloss",
-     "effekt": "wackeln",
-     "sfx": [
-      "klick"
-     ]
+     "bei": "hinten",
+     "effekt": "wackeln"
     },
     {
-     "bei": "innen",
-     "kamera": "nah",
-     "ziel": "mika",
-     "wer": "mika",
-     "mimik": "angst",
+     "bei": "neben",
+     "effekt": "stille",
+     "dauer": 0.7,
      "sfx": [
       "schreck*0.5"
      ]
+    },
+    {
+     "bei": "dir",
+     "einblendung": null,
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst"
     }
    ]
   },

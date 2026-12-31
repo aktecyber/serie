@@ -1,19 +1,19 @@
 {
   "werte": {
     "hook_woerter": 4,
-    "erste_aktion_s": 0.31,
+    "erste_aktion_s": 1.09,
     "laengste_einstellung_s": 3.0,
-    "sek_pro_schnitt": 1.22,
-    "sek_pro_aktion": 0.98,
-    "regel_ab_s": 15.4,
+    "sek_pro_schnitt": 1.24,
+    "sek_pro_aktion": 1.04,
+    "regel_ab_s": 16.4,
     "einblendungen": 7,
-    "orte": 8,
+    "orte": 9,
     "mimik": 8,
-    "posen": 13,
+    "posen": 11,
     "puls_spanne": 105,
     "spannung_max": 3.0,
-    "stille_momente": 6,
-    "dauer_s": 91.6
+    "stille_momente": 5,
+    "dauer_s": 95.6
   },
   "maengel": []
 }

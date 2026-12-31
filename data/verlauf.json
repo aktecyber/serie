@@ -180,6 +180,29 @@
       },
       "geaendert": "Hook zeigt den Falschen im ersten Bild (Hinter dir steht einer, in deinem Anzug); Zurueckspulen mit Uhr; Dorf-Szene: Kind zeigt auf dich und hinter dich; Kantinen-Automat statt leerer Schluessel-Szene; s16 ohne zweite Enthuellung; Titel frage.",
       "hypothese": "Gefahr im ersten Bild (Doppelgaenger hinter Mika) und zwei neue Ereignis-Szenen halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 30,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 21,4 Stunden",
+        "urteil": "Hypothese verfehlt (30 statt ueber 5000). Gefahr im ersten Bild hat nichts bewegt; Aufrufe sinken (110 -> 30). Fassung 4."
+      }
+    },
+    {
+      "episode": 2,
+      "fassung": 4,
+      "datum": "2026-12-31",
+      "video_id": "QsWA_7f5cZo",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 180,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 19,
+        "titelmuster": "nacht_nummer",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Neuer Ort Wasserturm (Dorf-Lichter gehen aus, Falscher kommt ins Bild); Frau Brandt streitet den Funkruf ab (statt leerer Pumpenhalle); Foto vor der Tuer zeigt dich mit dem Falschen (statt Karte); Titel nacht_nummer.",
+      "hypothese": "Neuer Ort, Brandt-Widerspruch und Foto-Schreck halten laenger; Titel mit Nacht-Bezug und Anzug/Stimme klickt mehr; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]
