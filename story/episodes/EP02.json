@@ -2,7 +2,7 @@
  "format": 2,
  "serie": "Nachtschicht 100",
  "folge": 2,
- "titel": "Er trägt deinen Anzug und deine Stimme | Nacht 2",
+ "titel": "Du bist nachts allein. Aber jemand geht mit | Nacht 2",
  "nacht": {
   "nr": 2,
   "von": 100
@@ -12,13 +12,13 @@
   "Regel 2: nur durch selbst geöffnete Türen",
   "Figur: der falsche Nachtwächter",
   "Wendung: Die Stimme kommt nicht aus Rohr vier, sondern von einem Doppelgänger, der durch Mikas Antwort seine Stimme hat",
-  "Neufassung 4: Wasserturm (Licht im Dorf aus, Falscher kommt), Frau Brandt streitet den Funkruf ab, Foto zeigt dich mit ihm"
+  "Neufassung 5: Hook mit dem Foto (du zweimal), Mikas Zimmer mit warmem Bett, Frau Brandt warnt vorab im Funkbüro, Titel du_situation"
  ],
  "szenen": [
   {
    "id": "s01",
    "ort": "flur",
-   "text": "Hinter dir steht einer. In deinem Anzug.",
+   "text": "Auf dem Foto stehst du zweimal.",
    "tempo": "schnell",
    "spannung": 3,
    "uhr": "03:16",
@@ -28,39 +28,39 @@
     {
      "wer": "mika",
      "x": 0.25,
-     "pose": "steht",
-     "mimik": "neutral",
-     "blick": "links"
-    },
-    {
-     "wer": "falsch",
-     "x": 0.78,
-     "pose": "steht",
-     "mimik": "leer"
+     "pose": "weicht",
+     "mimik": "schock",
+     "blick": "rechts"
     }
    ],
    "beats": [
     {
      "bei": "start",
-     "kamera": "weit"
-    },
-    {
-     "bei": "Hinter",
-     "kamera": "halbnah",
-     "ziel": "falsch",
+     "kamera": "detail",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "foto",
+      "unterschrift": "NACHT 2 - 03:16",
+      "figuren": [
+       {
+        "wer": "mika"
+       },
+       {
+        "wer": "falsch"
+       }
+      ],
+      "dauer_s": 2.4
+     },
      "sfx": [
-      "psst*0.5"
+      "papier"
      ]
     },
     {
-     "bei": "einer",
-     "kamera": "nah",
-     "ziel": "falsch"
+     "bei": "Foto",
+     "effekt": "wackeln"
     },
     {
-     "bei": "Anzug",
-     "kamera": "ganznah",
-     "ziel": "falsch",
+     "bei": "zweimal",
      "effekt": "rot",
      "sfx": [
       "schreck*0.6"
@@ -71,7 +71,7 @@
   {
    "id": "s02",
    "ort": "mikas_zimmer",
-   "text": "Sechs Stunden früher. Das Funkgerät flüstert, seit du geantwortet hast.",
+   "text": "Sechs Stunden früher. Seit gestern flüstert das Funkgerät deinen Namen.",
    "tempo": "schnell",
    "spannung": 3,
    "uhr": "21:20",
@@ -121,14 +121,14 @@
      ]
     },
     {
-     "bei": "geantwortet",
+     "bei": "gestern",
      "kamera": "nah",
      "ziel": "mika",
      "wer": "mika",
      "mimik": "schock"
     },
     {
-     "bei": "hast",
+     "bei": "Namen",
      "kamera": "halbnah",
      "ziel": "mika",
      "wer": "mika",
@@ -410,68 +410,18 @@
   },
   {
    "id": "s07",
-   "ort": "lagerkeller",
-   "text": "Im Lagerkeller liegt dein Brot. Jemand hat abgebissen.",
+   "ort": "mikas_zimmer",
+   "text": "Du öffnest selbst eine Tür. Dahinter liegt dein Zimmer. Dein Bett ist warm.",
    "spannung": 2,
    "uhr": "23:30",
-   "puls": 84,
+   "puls": 90,
    "figuren": [
     {
      "wer": "mika",
      "x": 0.3,
-     "pose": "leuchtet",
-     "mimik": "ernst",
+     "pose": "schleicht",
+     "mimik": "skeptisch",
      "haelt": "taschenlampe"
-    },
-    {
-     "wer": "falsch",
-     "x": 0.88,
-     "pose": "steht",
-     "mimik": "leer",
-     "sichtbar": false
-    }
-   ],
-   "beats": [
-    {
-     "bei": "start",
-     "kamera": "weit"
-    },
-    {
-     "bei": "Brot",
-     "kamera": "detail",
-     "ziel": "regal"
-    },
-    {
-     "bei": "Jemand",
-     "kamera": "nah",
-     "ziel": "mika",
-     "wer": "mika",
-     "mimik": "skeptisch"
-    },
-    {
-     "bei": "abgebissen",
-     "kamera": "weit",
-     "wer": "falsch",
-     "sichtbar": true,
-     "sfx": [
-      "schreck*0.4"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "s08",
-   "ort": "kantine",
-   "text": "Der Automat gibt einen Becher aus. Du hast nichts gedrückt.",
-   "spannung": 2,
-   "uhr": "00:10",
-   "puls": 94,
-   "figuren": [
-    {
-     "wer": "mika",
-     "x": 0.3,
-     "pose": "steht",
-     "mimik": "neutral"
     },
     {
      "wer": "falsch",
@@ -487,43 +437,92 @@
      "kamera": "weit"
     },
     {
-     "bei": "Automat",
-     "kamera": "detail",
-     "ziel": "automat",
-     "sfx": [
-      "summen"
-     ]
-    },
-    {
-     "bei": "Becher",
-     "kamera": "detail",
-     "ziel": "automat",
-     "sfx": [
-      "klick"
-     ]
-    },
-    {
-     "bei": "Du",
+     "bei": "öffnest",
      "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "greift",
+     "sfx": [
+      "knarren"
+     ]
+    },
+    {
+     "bei": "Zimmer",
+     "kamera": "weit",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Bett",
+     "kamera": "detail",
+     "ziel": "bett",
+     "sfx": [
+      "atem*0.5"
+     ]
+    },
+    {
+     "bei": "warm",
+     "kamera": "weit",
+     "wer": "falsch",
+     "sichtbar": true,
+     "sfx": [
+      "schreck*0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "ort": "funkbuero",
+   "text": "Heute Nacht bleiben Sie leise, Mika. Egal, was Sie hören.",
+   "spannung": 2,
+   "uhr": "00:10",
+   "puls": 96,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "lauscht",
+     "mimik": "ernst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "funkanlage",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "spricht",
+      "dauer_s": 3.6
+     },
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "leise",
+     "kamera": "nah",
      "ziel": "mika",
      "wer": "mika",
      "mimik": "skeptisch"
     },
     {
-     "bei": "nichts",
-     "effekt": "stille",
-     "dauer": 0.6
-    },
-    {
-     "bei": "gedrückt",
-     "kamera": "weit",
-     "wer": "falsch",
-     "sichtbar": true,
+     "bei": "hören",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst",
      "sfx": [
-      "schreck*0.4"
+      "kratzen*0.4"
      ]
     }
-   ]
+   ],
+   "sprecher": "brandt",
+   "tempo": "ruhig",
+   "nach": 0.6
   },
   {
    "id": "s09",

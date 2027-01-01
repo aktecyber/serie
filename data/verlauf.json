@@ -203,6 +203,29 @@
       },
       "geaendert": "Neuer Ort Wasserturm (Dorf-Lichter gehen aus, Falscher kommt ins Bild); Frau Brandt streitet den Funkruf ab (statt leerer Pumpenhalle); Foto vor der Tuer zeigt dich mit dem Falschen (statt Karte); Titel nacht_nummer.",
       "hypothese": "Neuer Ort, Brandt-Widerspruch und Foto-Schreck halten laenger; Titel mit Nacht-Bezug und Anzug/Stimme klickt mehr; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 23,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 21,5 Stunden",
+        "urteil": "Hypothese verfehlt (23 statt ueber 5000). Neuer Ort, Brandt-Widerspruch und Foto-Schreck haben nichts bewegt; Aufrufe sinken weiter (110 -> 30 -> 23). Fassung 5 (letzte), Titelmuster nacht_nummer zurueckgestellt."
+      }
+    },
+    {
+      "episode": 2,
+      "fassung": 5,
+      "datum": "2027-01-01",
+      "video_id": "kwUXsSeQmC4",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 180,
+        "regelkarte_spaetestens_sekunde": 26,
+        "szenenzahl": 19,
+        "titelmuster": "du_situation",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Hook neu: Foto mit dir und dem Falschen im ersten Bild (Auf dem Foto stehst du zweimal); s07 Mikas Zimmer mit warmem Bett statt Brot im Lagerkeller; s08 Frau Brandt warnt im Funkbuero statt Automat; Titel du_situation.",
+      "hypothese": "Das Foto-Raetsel im ersten Bild und die Brandt-Warnung als Saat halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]

@@ -23,7 +23,7 @@
       "max": 24
     },
     "titelmuster": {
-      "wert": "nacht_nummer",
+      "wert": "du_situation",
       "optionen": [
         "du_situation",
         "verbot",
