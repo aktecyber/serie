@@ -1,0 +1,196 @@
+{
+  "nXFHKWSuMRk": {
+    "folge": 1,
+    "upload_nr": 1,
+    "stand": "2027-01-02",
+    "video_id": "nXFHKWSuMRk",
+    "available": false
+  },
+  "snvdnCml3Vs": {
+    "folge": 1,
+    "upload_nr": 2,
+    "stand": "2027-01-02",
+    "video_id": "snvdnCml3Vs",
+    "available": true,
+    "views": 12,
+    "estimatedMinutesWatched": 1,
+    "averageViewDuration": 11,
+    "averageViewPercentage": 10.13,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.6,
+      "bei_25": 0.1,
+      "bei_50": 0.1,
+      "bei_75": 0.1,
+      "bei_100": 0.1,
+      "groesster_einbruch_bei": 0.1,
+      "einbruch_staerke": 0.2
+    }
+  },
+  "0tIIVI63cA0": {
+    "folge": 1,
+    "upload_nr": 3,
+    "stand": "2027-01-02",
+    "video_id": "0tIIVI63cA0",
+    "available": true,
+    "views": 10,
+    "estimatedMinutesWatched": 3,
+    "averageViewDuration": 47,
+    "averageViewPercentage": 43.56,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "k4YRiAC10Z8": {
+    "folge": 1,
+    "upload_nr": 4,
+    "stand": "2027-01-02",
+    "video_id": "k4YRiAC10Z8",
+    "available": true,
+    "views": 17,
+    "estimatedMinutesWatched": 8,
+    "averageViewDuration": 80,
+    "averageViewPercentage": 74.23,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0
+  },
+  "-68nCsndKqg": {
+    "folge": 1,
+    "upload_nr": 5,
+    "stand": "2027-01-02",
+    "video_id": "-68nCsndKqg",
+    "available": true,
+    "views": 73,
+    "estimatedMinutesWatched": 13,
+    "averageViewDuration": 25,
+    "averageViewPercentage": 28.78,
+    "likes": 2,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.483,
+      "bei_25": 0.31,
+      "bei_50": 0.207,
+      "bei_75": 0.172,
+      "bei_100": 0.103,
+      "groesster_einbruch_bei": 0.01,
+      "einbruch_staerke": 0.172
+    }
+  },
+  "sciNO6xgVCs": {
+    "folge": 1,
+    "upload_nr": 6,
+    "stand": "2027-01-02",
+    "video_id": "sciNO6xgVCs",
+    "available": true,
+    "views": 230,
+    "estimatedMinutesWatched": 62,
+    "averageViewDuration": 33,
+    "averageViewPercentage": 39.47,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.573,
+      "bei_25": 0.417,
+      "bei_50": 0.34,
+      "bei_75": 0.301,
+      "bei_100": 0.165,
+      "groesster_einbruch_bei": 0.06,
+      "einbruch_staerke": 0.175
+    }
+  },
+  "ArCU-ktNC9E": {
+    "folge": 2,
+    "upload_nr": 1,
+    "stand": "2027-01-02",
+    "video_id": "ArCU-ktNC9E",
+    "available": true,
+    "views": 66,
+    "estimatedMinutesWatched": 14,
+    "averageViewDuration": 31,
+    "averageViewPercentage": 39.98,
+    "likes": 0,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.739,
+      "bei_25": 0.478,
+      "bei_50": 0.391,
+      "bei_75": 0.261,
+      "bei_100": 0.043,
+      "groesster_einbruch_bei": 0.08,
+      "einbruch_staerke": 0.087
+    }
+  },
+  "vEoZXQjPPwo": {
+    "folge": 2,
+    "upload_nr": 2,
+    "stand": "2027-01-02",
+    "video_id": "vEoZXQjPPwo",
+    "available": true,
+    "views": 110,
+    "estimatedMinutesWatched": 22,
+    "averageViewDuration": 24,
+    "averageViewPercentage": 29.54,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.667,
+      "bei_25": 0.354,
+      "bei_50": 0.229,
+      "bei_75": 0.146,
+      "bei_100": 0.042,
+      "groesster_einbruch_bei": 0.09,
+      "einbruch_staerke": 0.104
+    }
+  },
+  "hOg7BTIEqMA": {
+    "folge": 2,
+    "upload_nr": 3,
+    "stand": "2027-01-02",
+    "video_id": "hOg7BTIEqMA",
+    "available": true,
+    "views": 29,
+    "estimatedMinutesWatched": 6,
+    "averageViewDuration": 29,
+    "averageViewPercentage": 35.62,
+    "likes": 1,
+    "shares": 0,
+    "subscribersGained": 0,
+    "retention": {
+      "bei_10": 0.538,
+      "bei_25": 0.308,
+      "bei_50": 0.308,
+      "bei_75": 0.308,
+      "bei_100": 0.154,
+      "groesster_einbruch_bei": 0.06,
+      "einbruch_staerke": 0.231
+    }
+  },
+  "QsWA_7f5cZo": {
+    "folge": 2,
+    "upload_nr": 4,
+    "stand": "2027-01-02",
+    "video_id": "QsWA_7f5cZo",
+    "available": false
+  },
+  "kwUXsSeQmC4": {
+    "folge": 2,
+    "upload_nr": 5,
+    "stand": "2027-01-02",
+    "video_id": "kwUXsSeQmC4",
+    "available": false
+  },
+  "YuMXOW0azOk": {
+    "folge": 3,
+    "upload_nr": 1,
+    "stand": "2027-01-02",
+    "video_id": "YuMXOW0azOk",
+    "available": false
+  }
+}
