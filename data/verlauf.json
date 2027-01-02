@@ -226,6 +226,29 @@
       },
       "geaendert": "Hook neu: Foto mit dir und dem Falschen im ersten Bild (Auf dem Foto stehst du zweimal); s07 Mikas Zimmer mit warmem Bett statt Brot im Lagerkeller; s08 Frau Brandt warnt im Funkbuero statt Automat; Titel du_situation.",
       "hypothese": "Das Foto-Raetsel im ersten Bild und die Brandt-Warnung als Saat halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
+      "ergebnis": {
+        "aufrufe": 68,
+        "likes": 1,
+        "kommentare": 1,
+        "hinweis": "ohne Analytics, nach 21,3 Stunden",
+        "urteil": "Hypothese verfehlt (68 statt ueber 5000). Foto-Raetsel im ersten Bild hat wenig bewegt (30 -> 68 gegenueber Fassung 4). Titelmuster du_situation zurueckgestellt. Fassung 5 bleibt oben (WEITER)."
+      }
+    },
+    {
+      "episode": 3,
+      "fassung": 1,
+      "datum": "2027-01-02",
+      "video_id": "YuMXOW0azOk",
+      "stellschrauben": {
+        "hook_max_woerter": 7,
+        "sprechwoerter": 170,
+        "regelkarte_spaetestens_sekunde": 17,
+        "szenenzahl": 19,
+        "titelmuster": "verbot",
+        "cliffhanger": "entdeckung"
+      },
+      "geaendert": "Neue Folge 3 (WEITER, Option A): Regel drei mit Schluessel, vier neue Orte (Hof, Kantine, Lagerkeller, Rohrkeller), Wendung Funk aus, Stimme an der Tuer; Titelmuster verbot (stand bei Folge 1 Fassung 5 mit 221 Aufrufen am besten).",
+      "hypothese": "Verbot-Titel plus Hook 'Frau Brandt klopft. Im Werk.' und mehr Ortswechsel halten laenger; Ziel ueber 5000 Aufrufe in 24 Stunden.",
       "ergebnis": null
     }
   ]

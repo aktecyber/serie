@@ -1,0 +1,1116 @@
+{
+ "format": 2,
+ "serie": "Nachtschicht 100",
+ "folge": 3,
+ "titel": "Schließ jede Tür ab. Auch die siebte | Nacht 3",
+ "nacht": {
+  "nr": 3,
+  "von": 100
+ },
+ "neu": [
+  "Orte: hof_nebel, kantine, lagerkeller, rohrkeller",
+  "Regel 3: jede selbst geöffnete Tür abschließen",
+  "Gegenstand: Schlüssel",
+  "Wendung: Frau Brandt klopft im Werk, doch die Leitstelle ist aus, die Stimme kommt von Rohr vier"
+ ],
+ "szenen": [
+  {
+   "id": "s01",
+   "ort": "schaltraum",
+   "text": "Frau Brandt klopft. Im Werk.",
+   "tempo": "schnell",
+   "spannung": 3,
+   "uhr": "03:12",
+   "puls": 158,
+   "licht": "flackern",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.22,
+     "pose": "weicht",
+     "mimik": "schock",
+     "blick": "rechts",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "fenster",
+     "sfx": [
+      "klopfen"
+     ]
+    },
+    {
+     "bei": "klopft",
+     "effekt": "wackeln",
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "Werk",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "aus",
+      "dauer_s": 2.2
+     },
+     "sfx": [
+      "schreck*0.6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "ort": "hof_nebel",
+   "text": "Du bist gestern durch die Tür gegangen. Dahinter lag der Hof. Sechs Uhr.",
+   "tempo": "schnell",
+   "spannung": 2,
+   "uhr": "06:00",
+   "puls": 112,
+   "uebergang": "zurueck",
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "geht",
+     "mimik": "skeptisch"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit",
+     "einblendung": {
+      "typ": "uhr",
+      "von": "03:12",
+      "bis": "06:00",
+      "rueck": true,
+      "dauer": 1.6
+     }
+    },
+    {
+     "bei": "Tür",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "sfx": [
+      "tuer_zu"
+     ]
+    },
+    {
+     "bei": "Hof",
+     "kamera": "weit",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Sechs",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "muede"
+    },
+    {
+     "bei": "lag",
+     "wer": "mika",
+     "pose": "steht"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "ort": "dorf_strasse",
+   "text": "Im Dorf hält das Kind in Gelb einen Schlüssel hoch.",
+   "spannung": 1,
+   "uhr": "21:45",
+   "puls": 92,
+   "figuren": [
+    {
+     "wer": "menge",
+     "n": 8,
+     "x": 0.62
+    },
+    {
+     "wer": "kind",
+     "x": 0.88,
+     "pose": "steht",
+     "mimik": "neutral"
+    },
+    {
+     "wer": "mika",
+     "x": -0.1,
+     "pose": "geht",
+     "mimik": "skeptisch"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "start",
+     "wer": "mika",
+     "nach": 0.3,
+     "pose": "geht"
+    },
+    {
+     "bei": "Kind",
+     "kamera": "nah",
+     "ziel": "kind",
+     "wer": "kind",
+     "mimik": "neutral"
+    },
+    {
+     "bei": "hält",
+     "wer": "kind",
+     "pose": "zeigt",
+     "haelt": "schluessel",
+     "sfx": [
+      "klick*0.5"
+     ]
+    },
+    {
+     "bei": "Schlüssel",
+     "kamera": "detail",
+     "ziel": "kind",
+     "sfx": [
+      "psst*0.5"
+     ]
+    },
+    {
+     "bei": "hoch",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch",
+     "blick": "rechts"
+    },
+    {
+     "bei": "Dorf",
+     "wer": "mika",
+     "pose": "steht"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "ort": "schaltraum",
+   "text": "Auf dem Pult liegt ein Zettel. Darauf klebt ein Schlüssel. Regel drei.",
+   "spannung": 1,
+   "uhr": "22:00",
+   "puls": 84,
+   "requisiten": [
+    {
+     "id": "zettel1",
+     "typ": "zettel",
+     "anker": "zettel",
+     "groesse": 1.35
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "steht",
+     "mimik": "neutral"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Pult",
+     "kamera": "detail",
+     "ziel": "pult"
+    },
+    {
+     "bei": "Zettel",
+     "kamera": "detail",
+     "ziel": "zettel1",
+     "sfx": [
+      "papier"
+     ]
+    },
+    {
+     "bei": "Schlüssel",
+     "sfx": [
+      "klick"
+     ],
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "Regel",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "greift",
+     "mimik": "ernst"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "ort": "schaltraum",
+   "text": "Schließ jede Tür ab, die du geöffnet hast.",
+   "spannung": 1,
+   "puls": 86,
+   "nach": 0.4,
+   "requisiten": [
+    {
+     "id": "zettel1",
+     "typ": "zettel",
+     "anker": "zettel",
+     "groesse": 1.35
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "greift",
+     "mimik": "ernst"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "zettel1",
+     "einblendung": {
+      "typ": "regel",
+      "nummer": 3,
+      "text": "Schließ jede Tür ab, die du geöffnet hast.",
+      "tempo": 0.34
+     }
+    },
+    {
+     "bei": "Tür",
+     "sfx": [
+      "knarren"
+     ]
+    },
+    {
+     "bei": "ab",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "geöffnet",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "zeigt"
+    },
+    {
+     "bei": "hast",
+     "sfx": [
+      "stempel"
+     ],
+     "effekt": "wackeln",
+     "einblendung": null
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "ort": "flur",
+   "text": "Du zählst sieben Türen. Fünf sind schon abgeschlossen.",
+   "spannung": 2,
+   "uhr": "22:40",
+   "puls": 88,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.25,
+     "pose": "geht",
+     "mimik": "skeptisch"
+    },
+    {
+     "wer": "falsch",
+     "x": 1.12,
+     "pose": "greift",
+     "mimik": "leer"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "zählst",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "sfx": [
+      "schritte"
+     ]
+    },
+    {
+     "bei": "sieben",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "tick"
+     ]
+    },
+    {
+     "bei": "Fünf",
+     "kamera": "weit",
+     "wer": "falsch",
+     "nach": 0.85,
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "abgeschlossen",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst",
+     "blick": "rechts"
+    },
+    {
+     "bei": "Türen",
+     "wer": "mika",
+     "pose": "lauscht"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "ort": "kantine",
+   "text": "In der Kantine fällt ein Schlüssel aus dem Automaten. Nummer sieben.",
+   "spannung": 2,
+   "uhr": "23:20",
+   "puls": 94,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "steht",
+     "mimik": "skeptisch"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Kantine",
+     "kamera": "detail",
+     "ziel": "automat"
+    },
+    {
+     "bei": "fällt",
+     "sfx": [
+      "klick",
+      "pop"
+     ],
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Automaten",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "greift"
+    },
+    {
+     "bei": "Nummer",
+     "kamera": "detail",
+     "ziel": "mika",
+     "wer": "mika",
+     "haelt": "schluessel",
+     "sfx": [
+      "tick"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "ort": "funkbuero",
+   "text": "Sieben Türen, Mika. Die siebte schließen Sie zuletzt.",
+   "sprecher": "brandt",
+   "tempo": "ruhig",
+   "spannung": 2,
+   "uhr": "00:15",
+   "puls": 96,
+   "nach": 0.6,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "lauscht",
+     "mimik": "ernst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "funkanlage",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "spricht",
+      "dauer_s": 3.6
+     },
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "Mika",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "siebte",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "ernst"
+    },
+    {
+     "bei": "zuletzt",
+     "sfx": [
+      "kratzen*0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "ort": "lagerkeller",
+   "text": "Im Lagerkeller schließt du Tür fünf ab. Hinter dir klickt ein zweites Schloss.",
+   "spannung": 2,
+   "uhr": "01:10",
+   "puls": 104,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "schleicht",
+     "mimik": "ernst",
+     "haelt": "taschenlampe"
+    },
+    {
+     "wer": "falsch",
+     "x": 0.9,
+     "pose": "steht",
+     "mimik": "leer",
+     "sichtbar": false
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "schließt",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "greift",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Hinter",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst",
+     "sfx": [
+      "psst*0.5"
+     ]
+    },
+    {
+     "bei": "klickt",
+     "kamera": "detail",
+     "ziel": "lampe",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Schloss",
+     "kamera": "weit",
+     "wer": "falsch",
+     "sichtbar": true,
+     "sfx": [
+      "schreck*0.5"
+     ]
+    },
+    {
+     "bei": "Lagerkeller",
+     "wer": "mika",
+     "pose": "schleicht"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "ort": "rohrkeller",
+   "text": "Tür sechs liegt am Rohrkeller. Aus dem Rohr tropft es. Du schließt ab.",
+   "rohr4": "augen",
+   "spannung": 2,
+   "uhr": "02:00",
+   "puls": 116,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "schleicht",
+     "mimik": "angst",
+     "haelt": "taschenlampe"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Rohrkeller",
+     "kamera": "detail",
+     "ziel": "rohr4"
+    },
+    {
+     "bei": "tropft",
+     "sfx": [
+      "tropfen"
+     ],
+     "effekt": "flackern"
+    },
+    {
+     "bei": "Du",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "leuchtet"
+    },
+    {
+     "bei": "ab",
+     "wer": "mika",
+     "pose": "greift",
+     "rohr4": "zu",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Tür",
+     "wer": "mika",
+     "mimik": "ernst"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "ort": "schaltraum",
+   "text": "Eine Tür fehlt noch. Die Flurtür, durch die du gegangen bist.",
+   "spannung": 2,
+   "uhr": "02:50",
+   "puls": 124,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.3,
+     "pose": "steht",
+     "mimik": "ernst",
+     "haelt": "schluessel"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Eine",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "Flurtür",
+     "kamera": "detail",
+     "ziel": "mika",
+     "wer": "mika",
+     "haelt": "schluessel",
+     "sfx": [
+      "tick"
+     ]
+    },
+    {
+     "bei": "gegangen",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "ort": "flur",
+   "text": "Schließen Sie die siebte Tür nicht vor drei Uhr zwölf. Bitte.",
+   "sprecher": "brandt",
+   "tempo": "ruhig",
+   "spannung": 3,
+   "uhr": "03:05",
+   "puls": 138,
+   "nach": 0.6,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "steht",
+     "mimik": "ernst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "spricht",
+      "dauer_s": 3.6
+     },
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "nicht",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Bitte",
+     "kamera": "weit",
+     "wer": "mika",
+     "pose": "weicht",
+     "mimik": "angst"
+    },
+    {
+     "bei": "Schließen",
+     "wer": "mika",
+     "pose": "lauscht"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "ort": "flur",
+   "text": "Um drei Uhr elf schaltet die Leitstelle ab. Das Funkgerät wird still.",
+   "spannung": 3,
+   "uhr": "03:11",
+   "puls": 146,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "steht",
+     "mimik": "angst",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "an",
+      "dauer_s": 3.0
+     }
+    },
+    {
+     "bei": "schaltet",
+     "kamera": "detail",
+     "ziel": "mika",
+     "sfx": [
+      "funk_an"
+     ]
+    },
+    {
+     "bei": "ab",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "aus",
+      "dauer_s": 3.0
+     },
+     "sfx": [
+      "rauschen"
+     ]
+    },
+    {
+     "bei": "still",
+     "effekt": "stille",
+     "dauer": 0.7,
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "leer",
+     "einblendung": null
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "ort": "flur",
+   "text": "Du steckst Schlüssel sieben ins Schloss. Dahinter klopft es.",
+   "spannung": 3,
+   "uhr": "03:12",
+   "puls": 154,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "greift",
+     "mimik": "ernst",
+     "haelt": "schluessel"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "steckst",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "klick"
+     ]
+    },
+    {
+     "bei": "Schloss",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "angst"
+    },
+    {
+     "bei": "klopft",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "klopfen"
+     ],
+     "effekt": "wackeln"
+    },
+    {
+     "bei": "Dahinter",
+     "wer": "mika",
+     "pose": "weicht",
+     "mimik": "schock"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "ort": "flur",
+   "text": "Es klopft dreimal. Langsam. Wie jemand, der Zeit hat.",
+   "spannung": 3,
+   "puls": 158,
+   "nach": 0.5,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "weicht",
+     "mimik": "angst",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "halbnah",
+     "ziel": "mika"
+    },
+    {
+     "bei": "dreimal",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "klopfen"
+     ]
+    },
+    {
+     "bei": "Langsam",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Zeit",
+     "effekt": "stille",
+     "dauer": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "ort": "flur",
+   "text": "Mika, ich bin es. Brandt. Bitte machen Sie auf.",
+   "sprecher": "rohr4",
+   "tempo": "ruhig",
+   "spannung": 3,
+   "puls": 164,
+   "nach": 0.8,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "weicht",
+     "mimik": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "rauschen*0.6"
+     ]
+    },
+    {
+     "bei": "Brandt",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "skeptisch"
+    },
+    {
+     "bei": "auf",
+     "kamera": "halbnah",
+     "ziel": "mika",
+     "wer": "mika",
+     "pose": "lauscht",
+     "mimik": "angst"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "ort": "flur",
+   "text": "Das Funkgerät ist aus. Die Stimme kommt von der anderen Seite der Tür.",
+   "spannung": 3,
+   "puls": 170,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "weicht",
+     "mimik": "schock",
+     "haelt": "funkgeraet"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "mika",
+     "einblendung": {
+      "typ": "funk",
+      "anzeige": "LEITSTELLE",
+      "status": "aus",
+      "dauer_s": 3.0
+     }
+    },
+    {
+     "bei": "aus",
+     "effekt": "rot",
+     "sfx": [
+      "schreck*0.6"
+     ]
+    },
+    {
+     "bei": "Stimme",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock",
+     "einblendung": null
+    },
+    {
+     "bei": "Seite",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "kratzen*0.5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "ort": "flur",
+   "text": "Die Klinke senkt sich langsam. Von der anderen Seite.",
+   "spannung": 3,
+   "puls": 174,
+   "nach": 0.7,
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "zittert",
+     "mimik": "angst",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "detail",
+     "ziel": "tuer"
+    },
+    {
+     "bei": "Klinke",
+     "sfx": [
+      "knarren"
+     ],
+     "effekt": "wackeln"
+    },
+    {
+     "bei": "langsam",
+     "kamera": "ganznah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock"
+    },
+    {
+     "bei": "Seite",
+     "kamera": "weit",
+     "wer": "mika",
+     "pose": "weicht"
+    },
+    {
+     "bei": "senkt",
+     "wer": "mika",
+     "mimik": "angst"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "ort": "flur",
+   "text": "Unter der Tür schiebt sich ein Zettel durch.",
+   "spannung": 3,
+   "puls": 176,
+   "nach": 1.3,
+   "requisiten": [
+    {
+     "id": "zettel2",
+     "typ": "zettel",
+     "x": 0.6,
+     "y": 1540,
+     "groesse": 1.0
+    }
+   ],
+   "figuren": [
+    {
+     "wer": "mika",
+     "x": 0.2,
+     "pose": "haende_hoch",
+     "mimik": "schock",
+     "blick": "rechts"
+    }
+   ],
+   "beats": [
+    {
+     "bei": "start",
+     "kamera": "weit"
+    },
+    {
+     "bei": "Tür",
+     "kamera": "detail",
+     "ziel": "tuer",
+     "sfx": [
+      "papier"
+     ]
+    },
+    {
+     "bei": "Zettel",
+     "kamera": "detail",
+     "ziel": "zettel2",
+     "effekt": "stille",
+     "dauer": 0.8
+    },
+    {
+     "bei": "durch",
+     "kamera": "nah",
+     "ziel": "mika",
+     "wer": "mika",
+     "mimik": "schock",
+     "effekt": "wackeln",
+     "sfx": [
+      "schreck*0.6"
+     ]
+    }
+   ]
+  }
+ ],
+ "wahl": {
+  "frage": "Was tust du?",
+  "optionen": [
+   {
+    "text": "Du öffnest die Tür",
+    "sprich": "Du öffnest die Tür.",
+    "bild": {
+     "pose": "greift",
+     "mimik": "angst"
+    }
+   },
+   {
+    "text": "Du drehst den Schlüssel",
+    "sprich": "Du drehst den Schlüssel.",
+    "bild": {
+     "pose": "drueckt",
+     "mimik": "ernst"
+    }
+   }
+  ]
+ }
+}

@@ -1,19 +1,21 @@
 {
-  "last_episode": 2,
+  "last_episode": 3,
   "open_decision": {
     "frage": "Was tust du?",
-    "A": "Du gehst durch die Tür.",
-    "B": "Du schlägst sie zu."
+    "A": "Du öffnest die Tür.",
+    "B": "Du drehst den Schlüssel."
   },
   "relationships": {
     "mika": "Nachtwächter im Wasserwerk Nordhang, erste Nacht",
     "stimme_rohr4": "imitierte die Funkstellenstimme; in Nacht 2 ruft die Stimme aus dem Funk, nicht aus dem Rohr",
-    "falscher_nachtwaechter": "Doppelgänger in Mikas Anzug, schwarze Augen; hat Mikas Stimme seit der Antwort in Nacht 1",
-    "brandt": "warnt in Nacht 2 vorab (leise bleiben), streitet später den Funkruf ab"
+    "falscher_nachtwaechter": "schließt heimlich Türen ab, folgt Mika durch das Werk",
+    "brandt": "warnt in Nacht 3, die siebte Tür erst nach 03:12 abzuschließen; die Leitstelle ist aus, als es klopft",
+    "rohr4_stimme": "ahmt Frau Brandt hinter der siebten Tür nach; ein Zettel schiebt sich durch"
   },
   "versuche": {
     "1": 5,
-    "2": 5
+    "2": 5,
+    "3": 1
   },
   "notes": [
     "Folge 1 hochgeladen (Video-ID nXFHKWSuMRk), zunächst privat; Nutzer schaltet sie manuell frei.",
@@ -25,6 +27,7 @@
     "28.12.: Folge 2 Fassung 1 hatte 67 Aufrufe (privat). Neufassung: Folge 2 (Video-ID vEoZXQjPPwo), Versuch 2 von 5. Geaendert: Hook, Falscher frueh sichtbar, Ort Lagerkeller, Gleichschritt im Flur, Titelmuster du_situation.",
     "Neufassung 30.12.: Folge 2 (Video-ID hOg7BTIEqMA) neu hochgeladen, Versuch 3 von 5; Vorversion vEoZXQjPPwo hatte 110 Aufrufe und ist privat. Geaendert: Hook zeigt den Falschen, Dorf-Kind, Kantine, Titelmuster frage.",
     "Neufassung 31.12.: Folge 2 (Video-ID QsWA_7f5cZo), Versuch 4 von 5; Vorversion hOg7BTIEqMA hatte 30 Aufrufe und ist privat. Geaendert: Wasserturm, Brandt streitet Funkruf ab, Foto mit dem Falschen, Titel nacht_nummer.",
-    "Neufassung 01.01.2027: Folge 2 (Video-ID kwUXsSeQmC4), Versuch 5 von 5; Vorversion QsWA_7f5cZo hatte 23 Aufrufe und ist privat. Geaendert: Foto-Hook, Mikas Zimmer, Brandt warnt im Funkbuero, Titelmuster du_situation. Ab jetzt WEITER: diese Fassung bleibt oben."
+    "Neufassung 01.01.2027: Folge 2 (Video-ID kwUXsSeQmC4), Versuch 5 von 5; Vorversion QsWA_7f5cZo hatte 23 Aufrufe und ist privat. Geaendert: Foto-Hook, Mikas Zimmer, Brandt warnt im Funkbuero, Titelmuster du_situation. Ab jetzt WEITER: diese Fassung bleibt oben.",
+    "02.01.2027: Folge 2 Fassung 5 hatte 68 Aufrufe (WEITER, bleibt oben). Keine gueltigen Stimmen, Option A (Tuer oeffnen) umgesetzt. Folge 3 hochgeladen (Video-ID YuMXOW0azOk), Fassung 1."
   ]
 }

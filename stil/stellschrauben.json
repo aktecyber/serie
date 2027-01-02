@@ -7,13 +7,13 @@
       "max": 10
     },
     "sprechwoerter": {
-      "wert": 190,
+      "wert": 170,
       "min": 150,
       "max": 280,
       "hinweis": "ca. 2,1 Woerter pro Sekunde"
     },
     "regelkarte_spaetestens_sekunde": {
-      "wert": 26,
+      "wert": 17,
       "min": 6,
       "max": 35
     },
@@ -23,7 +23,7 @@
       "max": 24
     },
     "titelmuster": {
-      "wert": "du_situation",
+      "wert": "verbot",
       "optionen": [
         "du_situation",
         "verbot",
