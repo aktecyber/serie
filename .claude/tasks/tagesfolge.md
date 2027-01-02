@@ -39,6 +39,10 @@ Wird von `.claude/tasks/morgen.md` benutzt. Technik und alle Listen: `schema/sce
 ## Neues bauen
 Fehlt ein Ort, ein Gegenstand, eine Pose oder eine Einblendung, darf sie gebaut werden: `render/orte.py`, `render/figuren.py`, `render/dinge.py`, `render/ton.py`. Muster der vorhandenen Klassen übernehmen, in `schema/backgrounds.json` und `schema/scene_format.md` eintragen, neue Figuren und Orte zuerst in `story/bible.md` (nur Öffentliches). Danach Tests und Bildreihe. Höchstens ein neuer Baustein pro Folge.
 
+## Erstes Bild
+Im allerersten Bild ist die Gefahr schon zu sehen, mit Figur oder großer Einblendung. Nie ein leerer Raum, ein Fenster oder nur eine Tür. Große Einblendungen wie die Uhr verdecken höchstens zwei Sekunden lang das Bild.
+Beats stehen in Textreihenfolge und haben einen Sinn. Keine Beats nur ergänzen, um die Prüfung zu bestehen.
+
 ## Prüfschleife (Pflicht, bis alles stimmt)
 1. `python3 scripts/validate_scene.py story/episodes/EPnn.json` → OK
 2. `python3 scripts/qualitaet.py story/episodes/EPnn.json` → keine Mängel, oder jeder verbleibende Mangel ist begründet
@@ -48,4 +52,11 @@ Fehlt ein Ort, ein Gegenstand, eine Pose oder eine Einblendung, darf sie gebaut 
 ## Veröffentlichungsdaten `veroeffentlichung/EPnn.json`
 - `titel`: höchstens 60 Zeichen, Du-Situation oder Verbot, neugierig, ohne Auflösung, endet mit „| Nacht n“. Muster laut `stellschrauben.json` (`titelmuster`).
 - `beschreibung`: 2–3 Sätze ohne Auflösung, Abstimmung mit „A: …“ und „B: …“, Satz „Fiktive Horror-Serie, komplett KI-generiert (Grafik und Stimmen). Stimmen: Thorsten-Voice und Kerstin (CC0).“, 5 Hashtags.
-- `tags`, `kommentar` (Frage, A, B, „Der meistgelikte Kommentar entscheidet Nacht n+1.“), `publish_at`.
+- `tags`, `kommentar`, `publish_at`.
+- `kommentar`: kurze, zugespitzte Frage zur Lage (nicht nur „Was tust du?“), dann A und B, dann „Schreib A oder B und like die Antwort, die du willst. Der meistgelikte Kommentar entscheidet Nacht n+1.“ Keinen Satz doppelt.
+
+## Mehr Kommentare und Likes
+- Die Wahl muss Streit auslösen: Für beide Wege gibt es einen guten Grund, und beide kosten etwas.
+- Ein Rätsel im Bild verstecken, das man nur beim zweiten Ansehen findet, und im Kommentar danach fragen.
+- Jede Folge ist ohne Vorwissen verständlich, macht aber neugierig auf die früheren Nächte.
+- Nur ehrlich: keine gekauften oder selbst erfundenen Likes, Aufrufe, Kommentare oder Stimmen.

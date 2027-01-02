@@ -11,7 +11,7 @@ Liegt nach `git pull` die Datei `aufgabe/probelauf.flag` im Repo, gilt **nur Abs
    `pip install --break-system-packages -q cairocffi opencv-python-headless numpy scipy Pillow soundfile huggingface_hub requests piper-tts faster-whisper`
    `pip install --break-system-packages -q torch --index-url https://download.pytorch.org/whl/cpu`
    `pip install --break-system-packages -q "git+https://github.com/semidark/misaki.git@6d252a2e02f3b030f22f56686f1a73786c16ffc8" "git+https://github.com/semidark/kokoro.git"`
-3. Lies: `story/bible.md`, `story/state.json`, `story/recap.md`, `votes/published.json`, `votes/latest.json`, `data/stats.json`, `data/analytics.json`, `data/verlauf.json`, `feedback/latest.md`, `stil/stellschrauben.json`. `schema/scene_format.md` und `.claude/tasks/tagesfolge.md` erst, wenn geschrieben wird.
+3. Lies: `story/bible.md`, `story/state.json`, `story/recap.md`, `votes/published.json`, `votes/latest.json`, `data/stats.json`, `data/analytics.json`, `data/analytics_alle.json`, `data/verlauf.json`, `feedback/latest.md`, `stil/stellschrauben.json`. `schema/scene_format.md` und `.claude/tasks/tagesfolge.md` erst, wenn geschrieben wird.
 4. Ist heute (Europa/Berlin) schon ein Video eingetragen (letzter nicht ersetzter Eintrag in `votes/published.json`, `time` von heute): nichts tun, Bericht "bereits erledigt".
 
 ## 1. Lage
@@ -22,14 +22,17 @@ Liegt nach `git pull` die Datei `aufgabe/probelauf.flag` im Repo, gilt **nur Abs
 - `views` < 5000 und `state.versuche[<folge>]` < 5 (fehlt = 1) → **NEUFASSUNG** (höchstens 5 Fassungen je Folge).
 - `views` < 5000 und Versuche ≥ 5 → **WEITER**: Nur die beste der fünf Fassungen bleibt öffentlich, die anderen vier sind privat (Wunsch des Nutzers vom 02.01.2027, Ablauf in Abschnitt 5b). Entschieden wird mit den vorhandenen Stimmen (`votes/latest.json`), ohne gültige Stimmen mit der spannenderen Option. In `state.notes` vermerken.
 
+**Stimmen:** Schon ein einziger gültiger Kommentar zählt (`per_option` in `votes/latest.json`, auch bei `low_confidence`): Die Option mit den meisten Likes, sonst den meisten Kommentaren, wird umgesetzt. Dann steht in der Beschreibung der neuen Folge: "Ihr habt entschieden: …". Nie behaupten, es sei abgestimmt worden, wenn es keine Stimmen gab.
+
 ## 2. Auswerten: Was muss besser werden?
 Hat die letzte Folge noch kein `"format": 2`, ist sie im alten Stil: Punkt 2 und 3 überspringen, der Mangel ist der alte Stil, die Neufassung wird komplett in Format 2 geschrieben.
 1. `data/verlauf.json`: beim letzten Eintrag `ergebnis` ausfüllen (Aufrufe, Likes, Kommentare, bei `analytics.available` auch averageViewPercentage, averageViewDuration, retention). Hatte er eine `hypothese`: `ergebnis.urteil` schreiben. Hat sich die Zielzahl nicht verbessert, Schraube zurückstellen.
 2. **Messen:** `python3 scripts/qualitaet.py story/episodes/EP<nr>.json --out feedback/qualitaet.json`
 3. **Hinsehen:** `python3 scripts/bildreihe.py story/episodes/EP<nr>.json --out /tmp/alt.png --anzahl 40`, mit Read ansehen, gegen die Checkliste in `stil/referenz_notizen.md` halten. Sei streng: Such die drei langweiligsten Stellen.
-4. **Zuschauer:** Analytics lesen, falls da. Kommentare nur als Themen, keine Namen.
+4. **Zuschauer:** `data/analytics_alle.json` lesen: Sehdauer aller Videos der letzten 14 Tage. Die neueste Fassung hat oft noch keine Zahlen, dann zählen die älteren. Vergleichen: Welche Fassung wurde am längsten geschaut, und was hatte sie anders? Fehlende Ergebnisse älterer Einträge in `data/verlauf.json` nachtragen. Kommentare nur als Themen, keine Namen.
 5. Mängelliste (3–8 Punkte, nach Wirkung sortiert, mit Szenen-id) in `feedback/latest.md` unter "Was besser sein soll".
-6. Was ändern?
+6. **Auf der besten Fassung aufbauen:** `python3 scripts/beste_fassung.py --folge <nr>` (auch bei Exit 1 stehen die Zahlen da). Grundlage der Neufassung ist die Fassung mit den meisten Aufrufen, nicht automatisch die letzte. Die alte Folgen-Datei steht in der Git-Historie (`git log -- story/episodes/EP<nr>.json`). Was dort gut lief (Anfang, Titel), bleibt erhalten oder wird geschärft.
+   Was ändern?
    - **Mit Bindungszahlen:** genau eine Änderung, passend zur schwächsten Zahl. `bei_10` unter 0,7 → Hook (erste Szene neu). Einbruch in der Mitte → Szenen an dieser Stelle neu oder streichen. `averageViewPercentage` unter 60 → kürzen. Gute Bindung, aber wenige Aufrufe → Titel und erstes Bild. Wenige Kommentare → Wahl zuspitzen. Außerdem möglich: Look-, Ton- und Muster-Schrauben in `stil/stellschrauben.json`, Code in `render/*` innerhalb von `techniker_guard.json`.
    - **Ohne Bindungszahlen:** die drei wichtigsten Mängel beheben. Das müssen sichtbare Verbesserungen sein (neue Szenen, bessere Bilder, stärkerer Hook), dazu ein anderer Titel.
 7. Neue Werte in `stil/stellschrauben.json`, neuer Eintrag in `data/verlauf.json` (`fassung`, `geaendert`, `hypothese` mit Zielzahl, `ergebnis`: null). `feedback/latest.md` (höchstens 25 Zeilen): Zahlen, Urteil, Was besser sein soll, Was ich geändert habe, Erwartung.
@@ -40,7 +43,7 @@ Jede Folge ab jetzt ist Format 2 (gezeichnete Figuren, Aktionen auf dem Wort, Uh
 Geschrieben wird nach `.claude/tasks/tagesfolge.md`, mit der Prüfschleife dort:
 - **ERFOLG:** Gewinner aus `votes/latest.json` umsetzen, auch wenn es schlecht für Mika ausgeht. Folge = `last_episode + 1`.
 - **WEITER:** nächste Folge wie bei ERFOLG.
-- **NEUFASSUNG:** gleiche Folgennummer, gleicher Kern der Geschichte, gleiche zwei Optionen (bei alten Folgen in die Du-Form gebracht). Alles andere darf besser werden, auch die Wendung darf schärfer werden. Unterscheidet sich die neue Fassung in weniger als drei Szenen sichtbar von der alten, nicht hochladen, sondern weiter verbessern.
+- **NEUFASSUNG:** gleiche Folgennummer, gleicher Kern der Geschichte, gleiche zwei Optionen (bei alten Folgen in die Du-Form gebracht). Alles andere darf besser werden, auch die Wendung darf schärfer werden. Unterscheidet sich die neue Fassung in weniger als acht Szenen sichtbar von jeder früheren Fassung, oder ist die erste Szene gleich (YouTube kann fast gleiche Neu-Uploads als Spam werten), nicht hochladen, sondern weiter verbessern.
 
 `publish_at` = heute 09:00 Europa/Berlin als UTC-ISO:
 `python3 -c "from datetime import datetime;from zoneinfo import ZoneInfo;t=datetime.now(ZoneInfo('Europe/Berlin')).replace(hour=9,minute=0,second=0,microsecond=0);print(t.astimezone(ZoneInfo('UTC')).strftime('%Y-%m-%dT%H:%M:%SZ'))"`

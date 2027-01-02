@@ -87,6 +87,17 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(res["averageViewPercentage"], 51.2)
         self.assertEqual(res["retention"]["groesster_einbruch_bei"], 0.29)
 
+    def test_alle_holt_auch_ersetzte_und_behaelt_alte_werte(self):
+        import fetch_analytics
+        from datetime import date
+        pub = {"episodes": [{"episode": 1, "video_id": "alt", "time": "2026-12-01T06:00:00Z"}, {"episode": 2, "video_id": "a", "time": "2026-12-30T06:00:00Z", "ersetzt": True},
+                            {"episode": 2, "video_id": "b", "time": "2027-01-01T06:00:00Z"}]}
+        rufe = []
+        res = fetch_analytics.alle(pub, {"a": {"available": True, "views": 5}}, lambda v, s: rufe.append(v) or {"video_id": v, "available": False}, date(2027, 1, 2))
+        self.assertEqual(rufe, ["a", "b"])
+        self.assertEqual(res["a"]["views"], 5)
+        self.assertEqual(res["b"]["upload_nr"], 2)
+
     def test_unavailable_when_no_rows(self):
         import fetch_analytics
         self.assertFalse(fetch_analytics.build("X", {"rows": [], "columnHeaders": []}, [])["available"])

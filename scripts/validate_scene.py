@@ -115,6 +115,8 @@ def technik(ep):
                     k = regie.finde(woerter, bei, cur)
                     if k is None:
                         e(wo, f"Wortanker '{bei}' steht nicht im Text")
+                    elif k < cur:
+                        e(wo, f"Wortanker '{bei}' kommt im Text vor dem vorigen Beat: Beats nach Textreihenfolge sortieren")
                     else:
                         cur = k
                 if b.get("wer") and b["wer"] not in fids | rids:
@@ -156,6 +158,10 @@ def dramaturgie(ep, pfad):
     hook = re.split(r"[.!?|]", sz[0].get("text", ""))[0].split()
     if len(hook) > sk.get("hook_max_woerter", {}).get("wert", 7):
         err.append(f"Erster Satz hat {len(hook)} Woerter, erlaubt sind {sk.get('hook_max_woerter', {}).get('wert', 7)}")
+    figs = {f.get("id") or f.get("wer") for f in sz[0].get("figuren", []) or []} | {r.get("id", r.get("typ")) for r in sz[0].get("requisiten", []) or []}
+    erste = [b for b in sz[0].get("beats", []) if b.get("bei", "start") == "start"]
+    if not any(b.get("einblendung") or b.get("rohr4") for b in erste) and any(b.get("kamera") and b.get("ziel") and b["ziel"] not in figs for b in erste):
+        err.append("Erstes Bild zeigt nur einen leeren Ort: Figur, Gegenstand oder Einblendung ins erste Bild")
     erz = [s for s in sz if s.get("sprecher", "erzaehler") == "erzaehler"]
     if not any(re.search(r"\b(du|dein|deine|deinen|deiner|dich|dir)\b", s.get("text", ""), re.I) for s in sz[:2]):
         err.append("Die ersten zwei Szenen sprechen den Zuschauer nicht mit du/dein an")

@@ -2,6 +2,7 @@
 """Holt YouTube-Analytics (Sehdauer, Zuschauerbindung) der letzten Folge. Laeuft in GitHub Actions.
 
 Live:    python3 scripts/fetch_analytics.py --video-id ID --published 2026-12-21 --out data/analytics.json
+Alle:    python3 scripts/fetch_analytics.py --alle votes/published.json --out data/analytics_alle.json   (Videos der letzten 14 Tage, auch private)
 Offline: python3 scripts/fetch_analytics.py --fixture tests/fixtures/analytics_sample.json --out /tmp/a.json
 Schreibt nur Zahlen. YouTube liefert Analytics oft erst nach 1-2 Tagen; dann steht "available": false.
 """
@@ -12,7 +13,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 API = "https://youtubeanalytics.googleapis.com/v2/reports"
@@ -61,13 +62,52 @@ def build(video_id, summary, retention_rows):
     return out
 
 
+def faellig(published, heute, tage=14):
+    """Alle Videos der letzten Tage als (Eintrag, Startdatum), auch ersetzte und private."""
+    ab = (heute - timedelta(days=tage)).isoformat()
+    return [(e, e["time"][:10]) for e in published.get("episodes", []) if e.get("video_id") and e.get("time", "")[:10] >= ab]
+
+
+def alle(published, bisher, holen, heute):
+    """Ergaenzt je Video die neuesten Zahlen. Aeltere Werte bleiben, wenn nichts Neues kommt."""
+    out = dict(bisher)
+    nr = {}
+    for e in published.get("episodes", []):
+        nr[e["episode"]] = nr.get(e["episode"], 0) + 1
+        e["_upload"] = nr[e["episode"]]
+    for e, start in faellig(published, heute):
+        try:
+            neu = holen(e["video_id"], start)
+        except urllib.error.HTTPError as x:
+            neu = {"video_id": e["video_id"], "available": False, "fehler": f"HTTP {x.code}"}
+        alt = out.get(e["video_id"], {})
+        if neu.get("available") or not alt.get("available"):
+            out[e["video_id"]] = {"folge": e["episode"], "upload_nr": e["_upload"], "stand": heute.isoformat(), **neu}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video-id", default="")
     ap.add_argument("--published", default="")
     ap.add_argument("--fixture")
+    ap.add_argument("--alle", help="votes/published.json")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.alle:
+        ch, heute, ziel = os.environ.get("YOUTUBE_EXPECTED_CHANNEL_ID", ""), date.today(), Path(a.out)
+        if not ch:
+            sys.exit("YOUTUBE_EXPECTED_CHANNEL_ID noetig")
+        tok, end = token(), heute.isoformat()
+
+        def holen(vid, start):
+            return build(vid, query(tok, ch, vid, start, end, ",".join(METRICS)),
+                         query(tok, ch, vid, start, end, "audienceWatchRatio", "elapsedVideoTimeRatio").get("rows", []))
+        bisher = json.loads(ziel.read_text(encoding="utf-8")) if ziel.exists() else {}
+        res = alle(json.loads(Path(a.alle).read_text(encoding="utf-8")), bisher, holen, heute)
+        ziel.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("Analytics:", sum(bool(x.get("available")) for x in res.values()), "von", len(res), "Videos mit Zahlen, mit Abbruchkurve:", sum("retention" in x for x in res.values()))
+        return
     if a.fixture:
         f = json.loads(Path(a.fixture).read_text(encoding="utf-8"))
         res = build(f["video_id"], f["summary"], f["retention"]["rows"])
