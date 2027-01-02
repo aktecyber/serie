@@ -94,11 +94,9 @@
         "A",
         "B"
       ],
-      "privacy": "private",
+      "privacy": "public",
       "time": "2026-12-28T06:07:54Z",
-      "ersetzt": true,
-      "ersetzt_am": "2026-12-30T06:06:49Z",
-      "grund": "unter 5000 Aufrufe, Neufassung"
+      "beste": true
     },
     {
       "episode": 2,
@@ -133,8 +131,11 @@
         "A",
         "B"
       ],
-      "privacy": "public",
-      "time": "2027-01-01T06:07:36Z"
+      "privacy": "private",
+      "time": "2027-01-01T06:07:36Z",
+      "ersetzt": true,
+      "ersetzt_am": "2027-01-02T10:28:02Z",
+      "grund": "andere Fassung war besser"
     },
     {
       "episode": 3,
