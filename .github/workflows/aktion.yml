@@ -1,6 +1,6 @@
 name: Aktion
 
-# Stellt die letzte Folge auf privat, wenn die Claude-Morgenaufgabe den Branch "aktion" mit aktion/aktion.json pusht.
+# Stellt die letzte Fassung auf privat oder laesst nur die beste Fassung einer Folge oeffentlich, wenn die Claude-Morgenaufgabe den Branch "aktion" mit aktion/aktion.json pusht.
 # Loescht nie ein Video. Zugangsdaten nur aus Secrets.
 on:
   push:
@@ -22,6 +22,7 @@ jobs:
         with:
           ref: aktion
       - name: Aktuelle Veröffentlichungsliste von main holen
+        id: liste
         run: |
           git fetch origin main
           mkdir -p votes
@@ -36,13 +37,14 @@ jobs:
           pip install -q requests
           python scripts/video_aktion.py
       - name: Eintrag nach main übernehmen
+        if: always() && steps.liste.outcome == 'success'
         run: |
           git config user.name "serie-bot"; git config user.email "serie-bot@users.noreply.github.com"
           cp votes/published.json /tmp/published.json
           git checkout -q -f main && git pull -q --rebase origin main
           cp /tmp/published.json votes/published.json
           git add votes/published.json
-          git diff --cached --quiet || (git commit -q -m "Folge auf privat gestellt" && git push origin main)
+          git diff --cached --quiet || (git commit -q -m "Sichtbarkeit der Fassungen geaendert" && git push origin main)
       - name: Branch aufräumen
         if: always()
         run: git push origin --delete aktion || true

@@ -10,7 +10,7 @@ Deutsche Regeln-Horror-Serie als Zeichentrick im Hochformat (1080x1920). 100 Nä
 | danach | Video hochladen, geplant für 9:00 | Actions `upload.yml` |
 | nach 9:00 | Abstimmungs-Kommentar setzen | Actions `kommentar.yml` |
 
-Unter 5.000 Aufrufen wird die Folge analysiert, verbessert und neu hochgeladen (bis zu 5 Fassungen, die vorige wird privat).
+Unter 5.000 Aufrufen wird die Folge analysiert, verbessert und neu hochgeladen (bis zu 5 Fassungen, die vorige wird privat). Nach der fünften bleibt nur die beste öffentlich.
 
 ## Aufbau
 - `render/regie.py` Zeitplan: Aktionen liegen auf dem gesprochenen Wort, automatische Schnitte, Uhr und Puls

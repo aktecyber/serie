@@ -20,7 +20,7 @@ Liegt nach `git pull` die Datei `aufgabe/probelauf.flag` im Repo, gilt **nur Abs
 - `age_hours` < 10 → nichts tun, Bericht "zu früh".
 - `views` ≥ 5000 → **ERFOLG**.
 - `views` < 5000 und `state.versuche[<folge>]` < 5 (fehlt = 1) → **NEUFASSUNG** (höchstens 5 Fassungen je Folge).
-- `views` < 5000 und Versuche ≥ 5 → **WEITER**: Die fünfte Fassung bleibt oben, nichts wird privat gestellt. Entschieden wird mit den vorhandenen Stimmen (`votes/latest.json`), ohne gültige Stimmen mit der spannenderen Option. In `state.notes` vermerken.
+- `views` < 5000 und Versuche ≥ 5 → **WEITER**: Nur die beste der fünf Fassungen bleibt öffentlich, die anderen vier sind privat (Wunsch des Nutzers vom 02.01.2027, Ablauf in Abschnitt 5b). Entschieden wird mit den vorhandenen Stimmen (`votes/latest.json`), ohne gültige Stimmen mit der spannenderen Option. In `state.notes` vermerken.
 
 ## 2. Auswerten: Was muss besser werden?
 Hat die letzte Folge noch kein `"format": 2`, ist sie im alten Stil: Punkt 2 und 3 überspringen, der Mangel ist der alte Stil, die Neufassung wird komplett in Format 2 geschrieben.
@@ -56,6 +56,13 @@ Nach 08:50 Uhr Berlin: `publish_at` weglassen.
 Erst wenn Abschnitt 4 bestanden ist (löschen gibt es nicht):
 1. Worktree von HEAD, darin `aktion/aktion.json` mit `{"aktion": "privat", "video_id": "<last.video_id>", "grund": "unter 5000 Aufrufe, Neufassung"}`, `git add -f aktion`, committen, `git push -f origin HEAD:refs/heads/aktion`.
 2. Bis zu 3 Minuten warten, bis der Branch `aktion` verschwunden ist (`git ls-remote origin refs/heads/aktion`). `git fetch origin main` und prüfen, dass der alte Eintrag `ersetzt: true` hat. Sonst nicht hochladen, Bericht "Privat-Aktion fehlgeschlagen".
+
+## 5b. Nur bei WEITER: beste Fassung online lassen
+Erst wenn Abschnitt 4 bestanden ist. Auch das Öffentlichstellen der besten Fassung ist hier ausdrücklich gewollt.
+1. `python3 scripts/beste_fassung.py --folge <last.episode>` nennt die Fassung mit den meisten Aufrufen. Exit 1 (Messung fehlt): nichts umstellen, mit Abschnitt 6 weiter, im Bericht nennen.
+2. Wie in 5.1 den Branch `aktion` pushen, mit `{"aktion": "beste", "folge": <last.episode>, "video_id": "<beste>"}`. Auch wenn die fünfte die beste ist.
+3. Warten wie in 5.2, dann in `votes/published.json` prüfen: Die beste Fassung hat `beste: true`, alle anderen dieser Folge haben `ersetzt: true`. Sonst nicht hochladen, Bericht "Beste-Fassung-Aktion fehlgeschlagen".
+4. In `story/state.json` (`notes`) vermerken, welche Fassung mit wie vielen Aufrufen gewonnen hat. Wich ihre Handlung von der fünften ab, `story/recap.md` an die Fassung anpassen, die online ist.
 
 ## 6. Hochladen
 `python3 scripts/produce.py story/episodes/EPnn.json veroeffentlichung/EPnn.json --nur-uebergabe`

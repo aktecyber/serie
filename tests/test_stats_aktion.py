@@ -48,6 +48,33 @@ class AktionTests(unittest.TestCase):
         with self.assertRaises(video_aktion.AktionError):
             self._run({"aktion": "privat", "video_id": "ALT"}, {"video_id": "NEU"})
 
+    def _folge(self, n=5):
+        return {"video_id": f"v{n}", "episode": 3, "episodes": [{"episode": 2, "video_id": "x", "privacy": "public"}] + [
+            {"episode": 3, "video_id": f"v{i}", "privacy": "private", "ersetzt": True, "ersetzt_am": "t", "grund": "g"} for i in range(1, n)]
+            + [{"episode": 3, "video_id": f"v{n}", "privacy": "public"}]}
+
+    def test_beste_bleibt_rest_privat(self):
+        pub, rufe = self._folge(), []
+        video_aktion.beste(pub, {"folge": 3, "video_id": "v2"}, lambda v, z: rufe.append((v, z)) or "ok")
+        self.assertEqual(rufe[0], ("v2", "public"))
+        self.assertEqual(sorted(rufe[1:]), [(v, "private") for v in ("v1", "v3", "v4", "v5")])
+        self.assertEqual([e["video_id"] for e in pub["episodes"] if not e.get("ersetzt")], ["x", "v2"])
+        self.assertEqual(pub["video_id"], "v2")
+
+    def test_beste_erst_ab_fuenf_und_nur_eigene(self):
+        for pub, vid in ((self._folge(4), "v2"), (self._folge(), "x")):
+            with self.assertRaises(video_aktion.AktionError):
+                self._run({"aktion": "beste", "folge": 3, "video_id": vid}, pub)
+
+
+class BesteFassungTests(unittest.TestCase):
+    def test_hoechste_aufrufzahl_gewinnt(self):
+        import beste_fassung
+        pub = {"episodes": [{"episode": 1, "video_id": v} for v in "ab"]}
+        st = [{"video_id": v, "visible": True, "views": n, "likes": 0, "age_hours": h} for v, n, h in (("a", 1, 2), ("a", 60, 21), ("a", 110, 45), ("b", 68, 21))]
+        self.assertEqual(beste_fassung.waehle(1, pub, st)["beste"], "a")
+        self.assertIsNone(beste_fassung.waehle(1, pub, st[:3])["beste"])
+
 
 
 class AnalyticsTests(unittest.TestCase):
